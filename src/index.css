@@ -320,39 +320,9 @@ main {
   }
 }
 
-/* Photographs: the one section that leaves the text column. */
-.section-wide {
-  grid-template-columns: 1fr;
-}
-
-.section-wide .section-body {
-  max-width: none;
-}
-
-.section-wide .lede {
-  max-width: var(--measure);
-}
-
-.gallery {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  columns: 3 260px;
-  column-gap: 1.25rem;
-}
-
-.gallery li {
-  break-inside: avoid;
-  margin: 0 0 1.25rem;
-}
-
+/* Photographs used as part of the page. */
 .photo {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--ink);
-  cursor: zoom-in;
+  margin: 2rem 0 0;
 }
 
 .photo img {
@@ -361,89 +331,59 @@ main {
   height: auto;
 }
 
-.photo:hover img {
-  opacity: 0.92;
+.photo figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
-.photo-title {
-  margin: 0.4rem 0 0;
-  font-style: italic;
-  font-size: 1rem;
+.now-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem);
+  gap: 2.5rem;
+  align-items: start;
 }
 
-.lightbox {
-  width: 100vw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: rgba(28, 42, 33, 0.97);
+.photo-tall {
+  margin: 0.3rem 0 0;
+}
+
+/* A full-bleed band: the one photograph that leaves the text column. */
+.band {
+  margin: 0 calc(-1 * var(--gutter));
+  background: var(--ink);
   color: var(--lichen);
 }
 
-.lightbox::backdrop {
-  background: rgba(28, 42, 33, 0.9);
-}
-
-.lightbox figure {
+.band .photo {
   margin: 0;
-  height: calc(100dvh - 4.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem var(--gutter) 0;
 }
 
-.lightbox img {
-  max-width: 100%;
-  max-height: calc(100% - 2.5rem);
-  width: auto;
-  height: auto;
-  object-fit: contain;
+.band .photo img {
+  max-height: 72vh;
+  object-fit: cover;
 }
 
-.lightbox figcaption {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 60rem;
-  margin-top: 0.75rem;
-  font-size: 1rem;
-}
-
-.lightbox-count {
+.band-note {
+  margin: 0;
+  padding: 1rem var(--gutter) 1.25rem;
   font-family: var(--narrow);
-  font-size: 0.875rem;
-  opacity: 0.75;
-  white-space: nowrap;
+  font-size: 0.95rem;
 }
 
-.lightbox-controls {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  height: 4.5rem;
-  align-items: center;
-}
-
-.lightbox-controls button {
-  font-family: var(--narrow);
-  font-size: 1rem;
+.band-note a {
   color: var(--lichen);
-  background: transparent;
-  border: 1px solid rgba(237, 241, 234, 0.45);
-  padding: 0.45rem 1rem;
-  cursor: pointer;
 }
 
-.lightbox-controls button:hover {
-  border-color: var(--lichen);
-}
+@media (max-width: 720px) {
+  .now-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 
-.more {
-  margin: 0.5rem 0 0;
+  .photo-tall img {
+    max-height: 60vh;
+    width: auto;
+    max-width: 100%;
+  }
 }
