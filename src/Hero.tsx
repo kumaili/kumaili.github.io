@@ -17,8 +17,34 @@ const RIBS = [
 const LEFT = 'M256 451C108 355 132 151 256 62Z'
 const RIGHT = 'M256 62C380 151 404 355 256 451Z'
 const podAt = (x: number, ground: number, sx: number, sy: number) => `translate(${x - 256 * sx} ${ground - 330 * sy}) scale(${sx} ${sy})`
-const FAR = [[960, 830, 0.24, 1.0], [1140, 834, 0.3, 1.35], [1350, 828, 0.26, 1.15], [1600, 832, 0.31, 1.5], [1800, 830, 0.26, 1.1]]
-const MID = [[1230, 900, 0.44, 2.2], [1450, 896, 0.54, 2.7], [1650, 904, 0.42, 2.0]]
+// three spires grouped at the right, their tips kept below the sign and clear of the atom
+const MID = [[1640, 905, 0.36, 1.65], [1760, 910, 0.44, 1.95], [1868, 905, 0.33, 1.5]]
+// the sun, with the atom round it, sits lower and further in than the sign
+const SUN = [1350, 560]
+// The atom, drawn as physics has it: not orbits but an orbital. These points are
+// sampled from the probability density |psi|^2 of the hydrogen 3d(z^2) orbital,
+// psi ~ r^2 e^(-r/3) (3cos^2(theta) - 1) in Bohr radii, by rejection sampling, then
+// projected as seen from a little above: two lobes along the axis, a ring round the waist.
+const ORBITAL = (() => {
+  let seed = 23
+  const r = () => {
+    seed = (seed * 16807) % 2147483647
+    return (seed - 1) / 2147483646
+  }
+  const L = 24, max = 100, k = 11 // box half-width, density bound, pixels per Bohr radius
+  const pts: { x: number; y: number; g: number; a: number }[] = []
+  const tilt = 0.32, ct = Math.cos(tilt), st = Math.sin(tilt) // seen from a little above, so the ring reads as a ring
+  while (pts.length < 1800) {
+    const x = (r() * 2 - 1) * L, y = (r() * 2 - 1) * L, z = (r() * 2 - 1) * L
+    const rr = Math.hypot(x, y, z)
+    if (rr === 0) continue
+    const c = z / rr
+    const density = rr ** 4 * Math.exp((-2 * rr) / 3) * (3 * c * c - 1) ** 2
+    if (r() * max < density) pts.push({ x: SUN[0] + x * k, y: SUN[1] - (z * ct - y * st) * k, g: pts.length % 3, a: 0.35 + r() * 0.5 })
+  }
+  return pts
+})()
+
 // Bioluminescence, placed once from a fixed seed: pores glowing on the spires, and
 // spores drifting up through the haze.
 function seeded(seed: number) {
@@ -32,33 +58,28 @@ const GLOW = (() => {
   // the pod's half-width at a height of its own outline (62 at the tip, 451 at the base)
   const half = (y: number) => 128 * Math.pow(Math.sin((Math.PI * (y - 62)) / 389), 0.85)
   const pores = MID.flatMap(([x, g, sx, sy]) =>
-    Array.from({ length: 22 }, () => {
+    Array.from({ length: 10 }, () => {
       const ly = 110 + r() * 215
       const lx = 256 + (r() * 2 - 1) * half(ly) * 0.8
       return { cx: x + (lx - 256) * sx, cy: g + (ly - 330) * sy, rad: 1.6 + r() * 2.4, teal: r() < 0.6, d: 3 + r() * 6, t: -r() * 9 }
     }),
   )
-  const spores = Array.from({ length: 46 }, () => ({ cx: 700 + r() * 1250, cy: 640 + r() * 440, rad: 1 + r() * 2.2, teal: r() < 0.5, d: 16 + r() * 22, t: -r() * 38, drift: (r() - 0.5) * 120 }))
+  const spores = Array.from({ length: 16 }, () => ({ cx: 1500 + r() * 420, cy: 700 + r() * 380, rad: 1 + r() * 2.2, teal: r() < 0.5, d: 16 + r() * 22, t: -r() * 38, drift: (r() - 0.5) * 120 }))
   // more spores leaving each pod's tip as it opens
   MID.forEach(([x, g, , sy]) => {
     const tipY = g - (330 - 62) * sy
-    for (let k = 0; k < 9; k++) spores.push({ cx: x + (r() - 0.5) * 40, cy: tipY + 20 + r() * 60, rad: 1 + r() * 1.8, teal: r() < 0.6, d: 9 + r() * 9, t: -r() * 18, drift: (r() - 0.5) * 220 })
+    for (let k = 0; k < 5; k++) spores.push({ cx: x + (r() - 0.5) * 40, cy: tipY + 20 + r() * 60, rad: 1 + r() * 1.8, teal: r() < 0.6, d: 9 + r() * 9, t: -r() * 18, drift: (r() - 0.5) * 220 })
   })
   return { pores, spores }
 })()
 
-// the root system the package draws as a rhizome, turned to grow down from a tower's foot
-const rootsAt = (x: number, ground: number, s: number) => `translate(${x} ${ground}) scale(${s} ${-s}) translate(-256 -448)`
-
-// The landing, from KAIROS elements: the Vermilion Noir sky under a slow shimmer;
-// the atom (the orbit motif) alive, its rings rippling like membranes round a
-// nucleus of cells (the colony); towers grown from the seed-pod form that slowly
-// open along their midribs, light spilling out and spores rising; roots
-// at their feet, the small human figure among them; the mycelium breathing in the
-// ground; fog flowing; a slow pass of light and dark. The Urdu name hangs as a long
-// neon sign on the right. It reacts: layers follow the pointer at different
-// depths, scrolling pulls them apart and lifts the text away, hovering the sign
-// makes it stutter. The site's motion switch stops all of it.
+// The landing, from KAIROS elements, each part in its own space: the long neon
+// name alone at the top right; below and inside it, the sun with an atom drawn as
+// an orbital (a hydrogen 3d(z^2) probability cloud, shimmering); three spires grown from the
+// seed-pod form grouped at the right edge, slowly opening with light inside, a few
+// spores rising; haze and fog over it all. It reacts: layers follow the pointer at
+// different depths, scrolling pulls them apart and lifts the text away, hovering
+// the sign makes it stutter. The site's motion switch stops all of it.
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
   const kickRef = useRef<() => void>(() => {})
@@ -121,13 +142,11 @@ export default function Hero() {
                 <stop offset=".7" stopColor="#f7c663" stopOpacity=".35" />
                 <stop offset="1" stopColor="#f7c663" stopOpacity="0" />
               </radialGradient>
-              {/* the atom's rings ripple slowly, like membranes */}
-              <filter id="membrane" x="-10%" y="-10%" width="120%" height="120%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9">
-                  <animate attributeName="baseFrequency" dur="24s" values="0.016;0.024;0.016" repeatCount="indefinite" />
-                </feTurbulence>
-                <feDisplacementMap in="SourceGraphic" scale="16" />
-              </filter>
+              <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#100b0d" stopOpacity="0" />
+                <stop offset=".45" stopColor="#100b0d" stopOpacity=".85" />
+                <stop offset="1" stopColor="#100b0d" />
+              </linearGradient>
               <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6" /></filter>
               {/* a slow liquid shimmer, like air over heat */}
               <filter id="flow" x="-5%" y="-5%" width="110%" height="110%">
@@ -140,41 +159,30 @@ export default function Hero() {
             {/* the sky: the Vermilion Noir atmosphere, its sun at 1390, 430 */}
             <g className="p p-sky">
               <g className="sky flowing">
-                <image href={asset('atmosphere--vermilion-noir--1920.webp')} x="-60" y="-40" width="2040" height="1160" preserveAspectRatio="none" />
+                <image href={asset('atmosphere--vermilion-noir--1920.webp')} x="-387" y="0" width="2400" height="1400" preserveAspectRatio="none" />
               </g>
             </g>
             {/* night falling over the sky, violet at the top */}
             <rect width="1920" height="1080" fill="url(#nightfall)" />
-            {/* the atom, alive: rings that ripple like membranes round a nucleus of cells */}
+            {/* the atom: a hydrogen 3d(z\u00b2) orbital, a cloud of probability round the nucleus */}
             <g className="p p-orbits">
               <g className="orb o1">
-                <g transform="translate(1010 50) scale(1.484)">
-                  <g className="rings" filter="url(#membrane)">
-                    <ellipse cx="256" cy="256" rx="208" ry="72" transform="rotate(-32 256 256)" />
-                    <ellipse cx="256" cy="256" rx="208" ry="72" transform="rotate(32 256 256)" />
-                    <ellipse cx="256" cy="256" rx="208" ry="72" transform="rotate(90 256 256)" />
+                {[0, 1, 2].map((g) => (
+                  <g key={g} className={`cloud c${g}`}>
+                    {ORBITAL.filter((p) => p.g === g).map((p, i) => (
+                      <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="1.4" opacity={p.a.toFixed(2)} />
+                    ))}
                   </g>
-                  <path d="M423 146 A 208 72 -32 0 0 330 120" className="trail" />
-                  <circle cx="423" cy="146" r="8" fill="#E6D9C6" className="electron" />
-                </g>
-                <g className="nucleus" style={{ transformOrigin: '1390px 430px' }}>
-                  <image href={asset('colony--engraved.svg')} x="1300" y="340" width="180" height="180" />
-                </g>
+                ))}
+                {/* the nucleus: far too large to be to scale, but kept small */}
+                <circle cx={SUN[0]} cy={SUN[1]} r="2.5" className="nucleus-pt" />
               </g>
               {/* the index previews each page's motif in the sun's place */}
               {PAGES.map((p) => (
                 <g key={p.key} className={`orb pv${preview === p.key ? ' is-on' : ''}`}>
-                  <image href={asset(p.motif)} x="1090" y="130" width="600" height="600" />
+                  <image href={asset(p.motif)} x={SUN[0] - 220} y={SUN[1] - 220} width="440" height="440" />
                 </g>
               ))}
-            </g>
-            {/* far off, the grown towers half lost in haze */}
-            <g className="p p-far">
-              <g className="far" filter="url(#soft)">
-                {FAR.map(([x, g, sx, sy], i) => (
-                  <path key={i} d={POD} transform={podAt(x, g, sx, sy)} fill="#6a2420" opacity=".42" />
-                ))}
-              </g>
             </g>
             <rect width="1920" height="1080" fill="url(#haze)" />
             {/* three grown towers: pod bodies with their ribs, roots at their feet, the figure among them */}
@@ -206,26 +214,14 @@ export default function Hero() {
                   <circle key={i} cx={p.cx} cy={p.cy} r={p.rad} className={p.teal ? 'teal' : 'amber'} style={{ animationDuration: `${p.d}s`, animationDelay: `${p.t}s` }} />
                 ))}
               </g>
-              <g className="roots">
-                {MID.map(([x, g, , sy], i) => (
-                  <image key={i} href={asset('rhizome--vermilion-noir.svg')} width="512" height="512" transform={rootsAt(x, g + 10, 0.18 + sy * 0.08)} />
-                ))}
-              </g>
-              <g transform="translate(1060 900) scale(0.95) translate(-132 -437)" opacity=".85">
-                <circle cx="132" cy="411" r="5" fill="#E6D9C6" />
-                <path d="M132 418V437 M132 421L125 430 M132 421L139 430" stroke="#E6D9C6" strokeWidth="3" strokeLinecap="round" />
-              </g>
             </g>
             <rect y="720" width="1920" height="360" fill="url(#haze)" opacity=".75" />
+            <rect y="840" width="1920" height="240" fill="url(#ground)" />
             {/* spores drifting up through the haze */}
             <g className="p p-spores">
               {GLOW.spores.map((p, i) => (
                 <circle key={i} cx={p.cx} cy={p.cy} r={p.rad} className={`spore ${p.teal ? 'teal' : 'amber'}`} style={{ animationDuration: `${p.d}s`, animationDelay: `${p.t}s`, ['--drift' as string]: `${p.drift}px` }} />
               ))}
-            </g>
-            {/* life in the ground: the mycelium, breathing */}
-            <g className="p p-ground">
-              <g className="myc"><image href={asset('mycelium--engraved.svg')} x="480" y="420" width="1300" height="1300" /></g>
             </g>
           </svg>
           {/* light and dark: a slow shadow passing over, and back */}
@@ -233,8 +229,6 @@ export default function Hero() {
           <span className="fog f1" />
           <span className="fog f2" />
           <span className="fog f3" />
-          <span className="fog f4" />
-          <span className="fog f5" />
           <span className="sun-glow" />
           <span className="tint" />
           <span className="scene-shade" />
