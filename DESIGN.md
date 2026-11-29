@@ -100,13 +100,14 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - **Type:** Bricolage Grotesque (display and small labels, width 75–100) + Newsreader (text, optical sizes, italics for genera).
 - **Motion** (all off under prefers-reduced-motion):
   - **Hero:** glowing nodes, light pulses travelling along strong links, a fading ember cursor trail, and two ambient light blooms drifting slowly.
-  - **Name:** the Urdu name is written in ember behind the Latin one, then fades.
+  - **Name:** the Urdu name is written in ember above the Latin one, then fades.
   - **Reveal:** headings, figures and photos come into focus once from a blur.
   - **Figures:** the river draws itself; the translocation moves trace; matrix rows and pipeline steps light up in turn; winter bars grow; the frost rings grow outward from 1961 to 2025.
 
 ## Revision 6: the name in Nastaliq
 
 - The Latin name is fixed from the first frame, with no entrance animation.
-- Behind it, سید علی کمیل رضا is written in Nastaliq as if by a pen: a hot point of light moves along each letter from right to left, leaving orange ink, one word at a time, with dots added after each word. The finished name rests for a moment, then blurs away and leaves the Latin name alone. Pointing at or tapping the name writes it again.
-- The face is Gulzar (SIL Open Font License). `tools/nastaliq_name.py` shapes it once with HarfBuzz and works out the pen path: it rasterises each word, takes the skeleton of the letters (the centreline a pen would follow) and the ink width along it, and orders the strokes right to left. The result is `src/data/nastaliq.json` (about 29 kB), so visitors never download an Urdu font. A canvas reveals the letter shapes along that path.
+- In the space above it, سید علی کمیل رضا is written in Nastaliq in ember light, one word at a time, right to left. The ink runs along each letter behind a front that leans down to the left, the way Nastaliq falls; fresh ink burns pale and cools to ember; dots go on after each word's letters, as a writer adds them. The finished name rests for a moment, then blurs away. Pointing at or tapping the name writes it again.
+- An earlier try that walked a pen point along each letter's skeleton was dropped: branch order made hairlines and ascenders appear on their own, as stray streaks.
+- The face is Gulzar (SIL Open Font License). `tools/nastaliq_name.py` shapes it once with HarfBuzz, rasterises each word, takes the skeleton of the letters (the centreline) and the ink width along it, and separates dots from letter bodies by size. The result is `src/data/nastaliq.json` (about 29 kB), so visitors never download an Urdu font.
 - Reduced motion leaves the Urdu name out.

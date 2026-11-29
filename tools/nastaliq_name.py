@@ -13,6 +13,7 @@ Output JSON (SVG user units, y down):
            A stroke is a flat list [x, y, r, x, y, r, ...]: the centreline of the
            letter and the half-width of the ink there. Bodies come first, right to
            left; dots and marks follow, as a writer adds them after the word.
+  marks:   for each word, the index of its first dot or mark stroke.
 """
 import io, json, sys
 import numpy as np
@@ -86,19 +87,22 @@ def strokes_for(mask):
     pts = set(zip(*np.nonzero(skel)))
     nb = {p: [(p[0] + dr, p[1] + dc) for dr, dc in N8 if (p[0] + dr, p[1] + dc) in pts] for p in pts}
     lab, n = ndimage.label(skel, structure=np.ones((3, 3)))
-    area = mask.sum()
     comps = []
     for k in range(1, n + 1):
         cp = set(zip(*np.nonzero(lab == k)))
-        cols = [p[1] for p in cp]
-        rmax = int(max(dist[p] for p in cp)) + 1
-        ink = (ndimage.binary_dilation(lab == k, iterations=rmax) & mask).sum()
-        comps.append((cp, max(cols), ink))
-    bodies = sorted([c for c in comps if c[2] > 0.06 * area], key=lambda c: -c[1])
-    marks = sorted([c for c in comps if c[2] <= 0.06 * area], key=lambda c: -c[1])
+        cols = [p[1] for p in cp]; rows = [p[0] for p in cp]
+        rmax = max(dist[p] for p in cp)
+        # extent of the ink in font units: dots and small marks are compact
+        size = (max(max(cols) - min(cols), max(rows) - min(rows)) + 2 * rmax) / SCALE
+        comps.append((cp, max(cols), size))
+    bodies = sorted([c for c in comps if c[2] > 400], key=lambda c: -c[1])
+    marks = sorted([c for c in comps if c[2] <= 400], key=lambda c: -c[1])
 
     out = []
-    for cp, _, _ in bodies + marks:
+    nbody = None
+    for ci, (cp, _, _) in enumerate(bodies + marks):
+        if ci == len(bodies):
+            nbody = len(out)
         # start where the pen would: the rightmost end point (top-most on ties)
         ends = [p for p in cp if len(nb[p]) == 1] or list(cp)
         start = max(ends, key=lambda p: (p[1], -p[0]))
@@ -125,12 +129,14 @@ def strokes_for(mask):
             x, y = to_svg(p)
             flat += [round(x), round(y), round((dist[p] + 1.5) / SCALE)]
         strokes.append(flat)
-    return strokes
+    return strokes, (len(out) if nbody is None else nbody)
 
 
 nwords = TEXT.count(" ") + 1
-words = [strokes_for(raster(w)) for w in range(nwords)]
-json.dump({"viewBox": vb, "glyphs": paths, "words": words}, open(out_json, "w"), separators=(",", ":"))
+res = [strokes_for(raster(w)) for w in range(nwords)]
+words = [r[0] for r in res]
+marks = [r[1] for r in res]
+json.dump({"viewBox": vb, "glyphs": paths, "words": words, "marks": marks}, open(out_json, "w"), separators=(",", ":"))
 print("viewBox", vb, "strokes per word", [len(w) for w in words], "points", sum(len(s) // 3 for w in words for s in w))
 
 if out_svg:

@@ -367,10 +367,9 @@ h1 {
   max-width: 9ch;
 }
 
-/* The name in Urdu, written in ember light behind the Latin name, then let go. */
+/* The name in Urdu, written in ember light above the Latin name, then let go. */
 .ink-name {
   position: relative;
-  isolation: isolate;
   margin: 0 0 1.1rem;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
@@ -378,31 +377,29 @@ h1 {
 
 .ink-name h1 {
   position: relative;
-  z-index: 1;
   margin: 0;
 }
 
 .ink {
   position: absolute;
-  z-index: 0;
-  left: -1.6rem;
-  top: 50%;
-  width: clamp(21rem, 58vw, 52rem);
+  left: -0.3rem;
+  bottom: calc(100% - 0.4rem);
+  width: clamp(17rem, 44vw, 40rem);
   aspect-ratio: 4683 / 1957;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-52%);
-  filter: drop-shadow(0 0 8px rgba(255, 107, 61, 0.65)) drop-shadow(0 0 34px rgba(255, 107, 61, 0.4)) blur(0);
+  transform-origin: 70% 100%;
+  filter: drop-shadow(0 0 5px rgba(255, 107, 61, 0.45)) drop-shadow(0 0 22px rgba(255, 107, 61, 0.25)) blur(0);
 }
 
 .ink.is-on {
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .ink.is-on.is-gone {
   opacity: 0;
-  transform: translateY(-52%) scale(1.05);
-  filter: drop-shadow(0 0 8px rgba(255, 107, 61, 0.65)) drop-shadow(0 0 34px rgba(255, 107, 61, 0.4)) blur(10px);
+  transform: translateY(-6%) scale(1.03);
+  filter: drop-shadow(0 0 5px rgba(255, 107, 61, 0.45)) drop-shadow(0 0 22px rgba(255, 107, 61, 0.25)) blur(8px);
   transition:
     opacity 1.6s ease,
     transform 1.6s ease,
@@ -1316,6 +1313,10 @@ figcaption .source,
   .hero-text {
     order: -1;
     margin-bottom: 1.2rem;
+  }
+
+  .ink-name {
+    margin-top: 6.4rem;
   }
 
   .nav {
