@@ -7,6 +7,7 @@ import winters from './data/winters.json'
 
 const STUDY = [2019, 2020, 2021, 2022, 2023]
 const MONTHS = [
+  { label: 'Oct', day: 8 },
   { label: 'Nov', day: 17 },
   { label: 'Dec', day: 47 },
   { label: 'Jan', day: 78 },
@@ -48,7 +49,7 @@ export function FrostRings() {
       const cy = size / 2
       const n = frost.winters.length
       const r0 = size * 0.1
-      const rMax = size * 0.47
+      const rMax = size * 0.42
       const dr = (rMax - r0) / n
       geo.current = { cx, cy, r0, dr, size }
       // The season runs clockwise from the top; a small gap marks summer.
@@ -95,7 +96,22 @@ export function FrostRings() {
         const a = a0 + m.day * per
         ctx.fillText(m.label, cx + Math.cos(a) * (rMax + 14), cy + Math.sin(a) * (rMax + 14))
       })
-      ctx.fillText('1961', cx, cy - r0 + 6)
+      // Year labels down the summer gap.
+      ctx.font = `${size < 420 ? 8 : 10}px "Martian Mono Variable", monospace`
+      ;[1961, 1980, 2000].forEach((yr) => {
+        const i = frost.winters.findIndex((wt) => wt.w === yr)
+        if (i >= 0) ctx.fillText(String(yr), cx, cy - (r0 + i * dr + dr / 2))
+      })
+      ctx.fillText('2025', cx, cy - (rMax + 9))
+      // Thin gold rims on the sampled winters, so the gap marks connect to their rings.
+      frost.winters.forEach((wt, i) => {
+        if (!STUDY.includes(wt.w)) return
+        ctx.strokeStyle = 'rgba(167,122,24,0.75)'
+        ctx.lineWidth = 0.8
+        ctx.beginPath()
+        ctx.arc(cx, cy, r0 + (i + 1) * dr, a0, a0 + span)
+        ctx.stroke()
+      })
     }
     draw()
     const ro = new ResizeObserver(draw)
@@ -126,15 +142,25 @@ export function FrostRings() {
   }
 
   return (
-    <figure className="figure plate">
+    <figure className="figure plate wide">
       <canvas
         ref={ref}
         className="rings"
         role="img"
         aria-label="Sixty-five winters in Jena, 1961 to 2025, as rings. Frost hours have become fewer; the five sampled winters, 2019 to 2023, are marked in gold."
         onPointerMove={onMove}
+        onPointerDown={onMove}
         onPointerLeave={() => setHover(null)}
       />
+      <div className="ramp-key" aria-hidden="true">
+        <span>Hours below 0 °C that day</span>
+        {[1, 6, 12, 18, 24].map((h) => (
+          <span key={h} className="ramp-step">
+            <span className="ramp-sw" style={{ background: frostColor(h) ?? 'transparent' }} />
+            {h}
+          </span>
+        ))}
+      </div>
       <figcaption>
         <span className="tag tag-measured">measured</span> <b>Fig. 7</b> Sixty-five winters in Jena. Each ring is one
         winter, 15 October to 20 March, from 1961 at the centre to 2025 at the edge; darker means more hours below 0 °C
@@ -146,7 +172,7 @@ export function FrostRings() {
               {hover.h === 1 ? 'hour' : 'hours'}
             </>
           ) : (
-            <>Point at a ring to read a day.</>
+            <>Point at or tap a ring to read a day.</>
           )}
         </span>
         <span className="source">Data: ERA5-Land hourly 2 m temperature, grid cell 51.0° N 11.5° E.</span>
@@ -181,9 +207,8 @@ export function StudyWinters() {
       </ul>
       <figcaption>
         <span className="tag tag-measured">measured</span> <b>Fig. 8</b> Frost hours, October to March, in the five
-        winters I sampled.{' '}
-        <span className="cold">Light: before 1 January</span>; <span className="warm">dark: after</span>. A winter is
-        named by the year of its spring.
+        winters I sampled. Light: before 1 January; dark: after. A winter is named by the year of its spring. All five
+        had fewer frost hours than the 1961–1990 average of about 1,330.
       </figcaption>
     </figure>
   )

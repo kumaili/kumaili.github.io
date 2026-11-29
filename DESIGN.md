@@ -81,3 +81,14 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
   - frost hours before and after 1 January for 2019–2023;
   - December–February means: −0.2 °C (1961–90), 1.3 °C (1996–2025).
 - **Left out at the owner's request:** the urban-design studies and the microbial dark-matter review.
+
+## Revision 4: fixes from an outside visual audit
+- **Fig. 4:** date labels no longer collide; on phones the figure scrolls sideways instead of shrinking to 5 px text.
+- **Fig. 1:** nodes and edges are stronger (node #6f93a1, edges at 45%), and four genera are named at rest. The hint reads "Point at or tap".
+- **Phones:** the name and intro come before the figure.
+- **Fig. 7:** smaller radius (no clipping), October label, year labels 1961/1980/2000/2025, thin gold rims on the sampled winters, a five-step colour key, and tap support. Wide on desktop.
+- **Width means temperature only:** headings and table heads are back to 100%; no width classes on Literata text; one explanation in the figure key.
+- **Mono text has a 12 px floor;** plate captions are aligned; project labels are lighter; headings are clearer.
+- **Fig. 3:** CG moved off the river, north arrow added, chemotype key spelled out.
+- **Fig. 8 caption** notes that all five sampled winters had fewer frost hours than the 1961–1990 average.
+- **Night horizon** without the brown smear; a smaller *Preglow* in Next.

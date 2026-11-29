@@ -142,19 +142,25 @@ export function SiteMap() {
           </text>
         </g>
         <g className="garden">
-          <rect x="176" y="104" width="22" height="9" rx="2" />
-          <line x1="187" y1="104" x2="187" y2="113" />
-          <text x="202" y="112">CG</text>
+          <rect x="150" y="100" width="22" height="9" rx="2" />
+          <line x1="161" y1="100" x2="161" y2="109" />
+          <text x="176" y="108">CG</text>
         </g>
         <g className="garden">
           <rect x="34" y="104" width="22" height="9" rx="2" />
           <line x1="45" y1="104" x2="45" y2="113" />
           <text x="34" y="98">MG</text>
         </g>
-        <line className="link" x1="58" y1="108" x2="174" y2="108" />
-        <text className="dist" x="116" y="103" textAnchor="middle">
+        <line className="link" x1="58" y1="106" x2="148" y2="105" />
+        <text className="dist" x="103" y="100" textAnchor="middle">
           1.5 km
         </text>
+        <g className="north">
+          <path d="M28 40 l6 -16 l6 16 l-6 -4 z" />
+          <text x="34" y="54" textAnchor="middle">
+            N
+          </text>
+        </g>
         <g className="scale">
           <line x1="24" y1="284" x2="94" y2="284" />
           <text x="24" y="276">about 1 km</text>
@@ -162,8 +168,7 @@ export function SiteMap() {
       </svg>
       <figcaption>
         <span className="tag tag-design">study design</span> <b>Fig. 3</b> Where. Four wild populations grow in sandy
-        soil between cobblestones along the Saale, 0.6 to 3.1 km apart. <span className="key-a" /> and{' '}
-        <span className="key-b" /> mark their two glucosinolate chemotypes. Split rectangles: the two gardens of the soil
+        soil between cobblestones along the Saale, 0.6 to 3.1 km apart. Filled markers (JT, SW1) and open markers (NG2, Woe) show their two glucosinolate chemotypes. Split rectangles: the two gardens of the soil
         experiment, each holding both soils. Schematic, not to scale.
       </figcaption>
     </figure>
@@ -174,6 +179,7 @@ export function SiteMap() {
 export function Translocation() {
   return (
     <figure className="figure">
+      <div className="scroll-x">
       <svg viewBox="0 0 600 180" className="transloc" role="img" aria-labelledby="tl-t">
         <title id="tl-t">
           Two accessions in two inoculated soils were moved on 28 November 2022 so that each garden held both soils, and
@@ -213,17 +219,17 @@ export function Translocation() {
         </g>
         <g className="tick">
           <line x1="497" y1="68" x2="497" y2="82" />
-          <text x="497" y="100" textAnchor="middle">
+          <text x="503" y="100" textAnchor="end">
             15 Feb
           </text>
-          <text x="497" y="60" textAnchor="middle" className="cold">
+          <text x="503" y="60" textAnchor="end" className="cold">
             11 weeks
           </text>
         </g>
         <g className="tick">
           <line x1="588" y1="68" x2="588" y2="82" />
           <text x="590" y="100" textAnchor="end">
-            25 Mar 2023
+            25 Mar
           </text>
           <text x="590" y="60" textAnchor="end" className="warm">
             17 weeks
@@ -233,6 +239,7 @@ export function Translocation() {
           two accessions (Col-0, NG2) × two soils × two gardens; 8 plants per tray half
         </text>
       </svg>
+      </div>
       <figcaption>
         <span className="tag tag-design">study design</span> <b>Fig. 4</b> Separating soil from site. Plants in two
         inoculated soils were moved so that each garden held both, then sampled in winter and in spring. The paper asks
@@ -254,7 +261,7 @@ export function ChamberProgramme() {
           </span>
           <span className="stage winter">
             <b className="cold">Winter</b>
-            <span className="cold">8 h light, 5.5 or 3.5 °C by day, 2 weeks</span>
+            <span>8 h light, 5.5 or 3.5 °C by day, 2 weeks</span>
           </span>
           <span className="stage spring">
             <b className="warm">Spring</b>
@@ -272,7 +279,6 @@ export function ChamberProgramme() {
       <figcaption>
         <span className="tag tag-design">study design</span> <b>Fig. 5</b> The chamber programme behind five
         experiments: two winter severities, natural accessions, hormone mutants, co-cultivation and UV-treated soil.
-        Narrow type is cold.
       </figcaption>
     </figure>
   )
@@ -300,7 +306,7 @@ export function Pipeline() {
         ))}
       </ol>
       <figcaption>
-        <span className="tag tag-design">method</span> <b>Fig. 6</b> From leaf to model. Most of the work sat in the
+        <span className="tag tag-design">study design</span> <b>Fig. 6</b> From leaf to model. Most of the work sat in the
         sixth step: catching weak plate rows, cross-talk between samples and mislabelled tubes before they became
         findings.
       </figcaption>

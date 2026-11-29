@@ -156,7 +156,8 @@ export default function App() {
             <p className="key">
               Figures here are tagged by what they show: <span className="tag tag-measured">measured</span>{' '}
               <span className="tag tag-design">study design</span>{' '}
-              <span className="tag tag-illustrative">illustrative</span>. No unpublished results.
+              <span className="tag tag-illustrative">illustrative</span>. No unpublished results. In figure labels,
+              narrow type means cold.
             </p>
             <StudyMatrix />
             <SiteMap />
@@ -195,7 +196,7 @@ export default function App() {
               <div>
                 <dt>Mean December–February temperature</dt>
                 <dd>
-                  <span className="cold">−0.2 °C</span> in 1961–1990, <span className="warm">1.3 °C</span> in 1996–2025
+                  −0.2 °C in 1961–1990, 1.3 °C in 1996–2025
                 </dd>
               </div>
               <div>

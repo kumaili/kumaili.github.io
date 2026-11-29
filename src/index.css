@@ -147,7 +147,7 @@ figcaption .source,
 }
 
 .mono {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--soft);
 }
 
@@ -155,7 +155,7 @@ figcaption .source,
 .tag {
   display: inline-block;
   padding: 0.05rem 0.4rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   vertical-align: 0.1em;
   border: 1px solid currentColor;
@@ -207,11 +207,10 @@ figcaption .source,
   position: absolute;
   right: var(--gutter);
   bottom: clamp(2rem, 6vh, 4rem);
-  max-width: 34ch;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.72rem;
-  line-height: 1.55;
+  max-width: 36ch;
+  font-family: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--soft);
 }
 
@@ -347,7 +346,7 @@ main {
   margin: 0;
   font-weight: 600;
   font-size: 2rem;
-  font-stretch: 75%;
+  font-stretch: 100%;
   line-height: 1.1;
   align-self: start;
 }
@@ -426,7 +425,7 @@ main {
 .project h3 {
   margin: 0 0 0.3rem;
   font-weight: 600;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
 }
 
 .project p {
@@ -439,31 +438,24 @@ main {
   grid-template-columns: 6.5rem 1fr;
   margin: 0;
   max-width: 34rem;
-  border: 1px solid var(--rule);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
 .label dt,
 .label dd {
   margin: 0;
-  padding: 0.25rem 0.5rem;
+  padding: 0.1rem 0;
 }
 
 .label dt {
   color: var(--soft);
-  border-right: 1px solid var(--rule);
-}
-
-.label dt:not(:first-of-type),
-.label dt:not(:first-of-type) + dd {
-  border-top: 1px solid var(--rule);
 }
 
 .sub {
   margin: 2.2rem 0 0.6rem;
   font-weight: 600;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
 }
 
 .papers li {
@@ -507,7 +499,7 @@ figcaption .source,
 .readout {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .readout {
@@ -539,14 +531,12 @@ figcaption .source,
   font-family: var(--display);
   font-weight: 600;
   font-size: 0.8rem;
-  font-stretch: 85%;
   border-bottom: 2px solid var(--fg);
 }
 
 .matrix tbody th {
   font-family: var(--display);
   font-weight: 600;
-  font-stretch: 85%;
   white-space: nowrap;
 }
 
@@ -815,7 +805,7 @@ figcaption .source,
 .strip-key {
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--soft);
 }
 
@@ -829,7 +819,7 @@ figcaption .source,
 }
 
 .figure.plate {
-  padding: 1rem;
+  padding: 0;
 }
 
 .figure.plate figcaption {
@@ -851,7 +841,7 @@ figcaption .source,
 .stats dt {
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--soft);
 }
 
@@ -859,8 +849,8 @@ figcaption .source,
   margin: 0.2rem 0 0;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.25;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 .winters li {
@@ -874,7 +864,6 @@ figcaption .source,
 .w-year {
   font-family: var(--display);
   font-weight: 600;
-  font-stretch: 85%;
 }
 
 .w-bar {
@@ -894,7 +883,7 @@ figcaption .source,
   grid-column: 2;
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--soft);
 }
 
@@ -911,7 +900,7 @@ figcaption .source,
   grid-row: span 2;
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   padding-top: 0.25rem;
   color: var(--soft);
 }
@@ -960,7 +949,7 @@ figcaption .source,
 
 /* Horizons: the only gradients, where the hour changes. */
 .horizon {
-  height: 12vh;
+  height: 10vh;
 }
 
 .horizon-dusk {
@@ -968,7 +957,8 @@ figcaption .source,
 }
 
 .horizon-night {
-  background: linear-gradient(var(--granite), rgba(238, 122, 78, 0.3) 50%, var(--saale-night));
+  height: 8vh;
+  background: linear-gradient(var(--granite), #6b4a44 45%, var(--saale-night));
 }
 
 /* Night. */
@@ -986,7 +976,7 @@ figcaption .source,
   padding: 1rem var(--gutter) 0;
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--soft);
 }
 
@@ -1005,7 +995,7 @@ figcaption .source,
   padding: 2rem var(--gutter) 3rem;
   font-family: var(--data);
   font-stretch: 90%;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--soft);
 }
 
@@ -1025,7 +1015,7 @@ figcaption .source,
 
   .hero {
     min-height: auto;
-    padding-top: 4.2rem;
+    padding-top: 5.4rem;
     justify-content: flex-start;
   }
 
@@ -1086,5 +1076,88 @@ figcaption .source,
 
   .p-when {
     grid-row: auto;
+  }
+}
+
+/* Audit additions. */
+.scroll-x {
+  overflow-x: auto;
+}
+
+.sitemap .north path {
+  fill: var(--saale-night);
+}
+
+.ramp-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.8rem;
+  margin-top: 0.4rem;
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.75rem;
+  color: var(--granite);
+}
+
+.ramp-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ramp-sw {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--frost);
+}
+
+[data-tone='dusk'] .section-aside {
+  max-width: 15rem;
+}
+
+@media (min-width: 1100px) {
+  .figure.wide {
+    width: calc(100% + 3rem + 18rem);
+    max-width: 60rem;
+  }
+
+  .figure.wide .rings {
+    width: min(100%, 42rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-text {
+    order: -1;
+    margin-bottom: 1.2rem;
+  }
+
+  .network {
+    height: 38svh;
+  }
+
+  .section h2 {
+    order: -2;
+  }
+
+  .section-aside {
+    order: -1;
+  }
+
+  .matrix-wrap {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  .matrix tbody th {
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+  }
+
+  .transloc {
+    min-width: 34rem;
   }
 }
