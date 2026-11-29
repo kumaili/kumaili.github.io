@@ -1,0 +1,391 @@
+import { useEffect, useRef, useState } from 'react'
+
+// Real genera found on leaves. The links between them are illustrative:
+// they are drawn the way a co-occurrence network looks, not from data.
+const MODULES: { genera: string[]; anchor: [number, number] }[] = [
+  {
+    // The hub module, echoing the thesis result around Sphingomonas.
+    genera: ['Sphingomonas', 'Methylobacterium', 'Hymenobacter', 'Aureimonas', 'Pedobacter', 'Massilia', 'Spirosoma', 'Belnapia', 'Deinococcus'],
+    anchor: [0.63, 0.42],
+  },
+  {
+    genera: ['Pseudomonas', 'Pantoea', 'Erwinia', 'Xanthomonas', 'Flavobacterium', 'Chryseobacterium', 'Duganella', 'Janthinobacterium', 'Variovorax'],
+    anchor: [0.85, 0.66],
+  },
+  {
+    genera: ['Frigoribacterium', 'Curtobacterium', 'Rathayibacter', 'Plantibacter', 'Microbacterium', 'Clavibacter', 'Arthrobacter', 'Williamsia', 'Kineococcus', 'Nocardioides'],
+    anchor: [0.42, 0.3],
+  },
+  {
+    genera: ['Rhizobium', 'Brevundimonas', 'Caulobacter', 'Novosphingobium', 'Sphingobium', 'Acidovorax', 'Polaromonas', 'Rhodococcus', 'Bacillus', 'Paenibacillus'],
+    anchor: [0.8, 0.28],
+  },
+]
+
+const HUB = 'Sphingomonas'
+
+const COLORS = {
+  edge: 'rgba(61, 106, 52, 0.3)',
+  edgeLit: 'rgba(61, 106, 52, 0.85)',
+  node: '#9DB6C1',
+  nodeLit: '#3D6A34',
+  hub: '#D9A22A',
+  label: '#1C2A21',
+}
+
+type Node = {
+  name: string
+  module: number
+  x: number
+  y: number
+  vx: number
+  vy: number
+  r: number
+  phase: number
+  ox: number
+  oy: number
+}
+
+type Edge = [number, number]
+
+// Small seeded random so the network is the same on every visit.
+function rng(seed: number) {
+  let s = seed
+  return () => {
+    s = (s * 1664525 + 1013904223) % 4294967296
+    return s / 4294967296
+  }
+}
+
+function buildGraph() {
+  const rand = rng(20261129)
+  const nodes: Node[] = []
+  MODULES.forEach((m, mi) => {
+    m.genera.forEach((name) => {
+      const ox = (rand() - 0.5) * 0.12
+      const oy = (rand() - 0.5) * 0.12
+      nodes.push({
+        name,
+        module: mi,
+        ox,
+        oy,
+        x: 0,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        r: name === HUB ? 9 : 3.2 + rand() * 2.6,
+        phase: rand() * Math.PI * 2,
+      })
+    })
+  })
+  const edges: Edge[] = []
+  const hub = nodes.findIndex((n) => n.name === HUB)
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const same = nodes[i].module === nodes[j].module
+      const p = same ? 0.34 : 0.025
+      if (rand() < p) edges.push([i, j])
+    }
+  }
+  // The hub links to most of its own module.
+  nodes.forEach((n, i) => {
+    if (i !== hub && n.module === nodes[hub].module && !edges.some(([a, b]) => (a === hub && b === i) || (a === i && b === hub))) {
+      if (rand() < 0.85) edges.push([hub, i])
+    }
+  })
+  return { nodes, edges, hub }
+}
+
+export default function Network() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [selected, setSelected] = useState<number | null>(null)
+  const selectedRef = useRef<number | null>(null)
+  const graphRef = useRef(buildGraph())
+  const [, force] = useState(0)
+
+  selectedRef.current = selected
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const { nodes, edges } = graphRef.current
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    let w = 0
+    let h = 0
+    let narrow = false
+    const pointer = { x: -9999, y: -9999, active: false }
+    let hover: number | null = null
+    let raf = 0
+    let visible = true
+    let t = 0
+
+    // Anchors are in a 0..1 box; on phones the network moves up and spreads wider.
+    const anchorOf = (n: Node): [number, number] => {
+      const [ax, ay] = MODULES[n.module].anchor
+      return narrow ? [0.06 + ax * 0.72, ay * 1.05] : [ax, ay]
+    }
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      w = rect.width
+      h = rect.height
+      narrow = w < 720
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+
+    const neighbours = (i: number) => {
+      const s = new Set<number>()
+      edges.forEach(([a, b]) => {
+        if (a === i) s.add(b)
+        if (b === i) s.add(a)
+      })
+      return s
+    }
+
+    const step = () => {
+      t += 1
+      // Positions are kept in pixels once sized.
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]
+        const [ax, ay] = anchorOf(n)
+        // Pull toward the module's home, with a slow drift.
+        const dx = ax * w + Math.cos(t * 0.004 + n.phase) * 14 - n.x
+        const dy = ay * h + Math.sin(t * 0.005 + n.phase) * 10 - n.y
+        n.vx += dx * 0.0009
+        n.vy += dy * 0.0009
+        // Keep nodes apart.
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j]
+          const ex = n.x - m.x
+          const ey = n.y - m.y
+          const d2 = ex * ex + ey * ey + 0.01
+          if (d2 < (narrow ? 3600 : 8100)) {
+            const f = 18 / d2
+            n.vx += ex * f
+            n.vy += ey * f
+            m.vx -= ex * f
+            m.vy -= ey * f
+          }
+        }
+        // Lean away from the pointer.
+        if (pointer.active) {
+          const px = n.x - pointer.x
+          const py = n.y - pointer.y
+          const pd2 = px * px + py * py
+          if (pd2 < 140 * 140) {
+            const f = (1 - Math.sqrt(pd2) / 140) * 0.9
+            const pd = Math.sqrt(pd2) + 0.01
+            n.vx += (px / pd) * f
+            n.vy += (py / pd) * f
+          }
+        }
+      }
+      // Springs along links.
+      edges.forEach(([a, b]) => {
+        const p = nodes[a]
+        const q = nodes[b]
+        const ex = q.x - p.x
+        const ey = q.y - p.y
+        const d = Math.sqrt(ex * ex + ey * ey) + 0.01
+        const rest = narrow ? 38 : Math.max(70, w / 17)
+        const f = ((d - rest) / d) * 0.0025
+        p.vx += ex * f
+        p.vy += ey * f
+        q.vx -= ex * f
+        q.vy -= ey * f
+      })
+      // Soft walls keep the network, and the hub's label, inside the frame.
+      const padX = 24
+      const padRight = 110
+      const padY = narrow ? 24 : 110
+      nodes.forEach((n) => {
+        if (n.x < padX) n.vx += (padX - n.x) * 0.02
+        if (n.x > w - padRight) n.vx -= (n.x - (w - padRight)) * 0.02
+        if (n.y < padY) n.vy += (padY - n.y) * 0.02
+        if (n.y > h - 24) n.vy -= (n.y - (h - 24)) * 0.02
+        n.vx *= 0.9
+        n.vy *= 0.9
+        n.x += n.vx
+        n.y += n.vy
+      })
+    }
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h)
+      const sel = selectedRef.current
+      const focus = sel ?? hover
+      const lit = focus !== null ? neighbours(focus) : null
+
+      edges.forEach(([a, b]) => {
+        const on = focus !== null && (a === focus || b === focus)
+        ctx.strokeStyle = on ? COLORS.edgeLit : COLORS.edge
+        ctx.lineWidth = on ? 1.4 : 0.8
+        ctx.beginPath()
+        ctx.moveTo(nodes[a].x, nodes[a].y)
+        ctx.lineTo(nodes[b].x, nodes[b].y)
+        ctx.stroke()
+      })
+
+      nodes.forEach((n, i) => {
+        const isHub = n.name === HUB
+        const on = i === focus || (lit?.has(i) ?? false)
+        const dim = focus !== null && !on
+        ctx.globalAlpha = dim ? 0.35 : 1
+        ctx.fillStyle = isHub ? COLORS.hub : on ? COLORS.nodeLit : COLORS.node
+        ctx.beginPath()
+        ctx.arc(n.x, n.y, n.r * (narrow ? 1 : 1.35) + (i === focus ? 2 : 0), 0, Math.PI * 2)
+        ctx.fill()
+        ctx.globalAlpha = 1
+        if (isHub || i === focus || (focus !== null && lit?.has(i))) {
+          ctx.font = `italic ${i === focus || isHub ? 15 : 13}px Spectral, Georgia, serif`
+          ctx.fillStyle = COLORS.label
+          ctx.globalAlpha = i === focus || isHub ? 1 : 0.75
+          ctx.fillText(n.name, n.x + n.r + 5, n.y + 4)
+          ctx.globalAlpha = 1
+        }
+      })
+    }
+
+    const loop = () => {
+      if (visible) {
+        step()
+        draw()
+      }
+      raf = requestAnimationFrame(loop)
+    }
+
+    resize()
+    // Place nodes at their homes in pixels.
+    nodes.forEach((n) => {
+      const [ax, ay] = anchorOf(n)
+      n.x = (ax + n.ox) * w
+      n.y = (ay + n.oy) * h
+      n.vx = 0
+      n.vy = 0
+    })
+
+    if (reduce) {
+      for (let i = 0; i < 400; i++) step()
+      draw()
+    } else {
+      raf = requestAnimationFrame(loop)
+    }
+
+    const nearest = (x: number, y: number, max = 22) => {
+      let best: number | null = null
+      let bd = max * max
+      nodes.forEach((n, i) => {
+        const d = (n.x - x) ** 2 + (n.y - y) ** 2
+        if (d < bd) {
+          bd = d
+          best = i
+        }
+      })
+      return best
+    }
+
+    const local = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      return [e.clientX - rect.left, e.clientY - rect.top] as const
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const [x, y] = local(e)
+      pointer.x = x
+      pointer.y = y
+      pointer.active = true
+      hover = nearest(x, y)
+      canvas.style.cursor = hover !== null ? 'pointer' : 'default'
+      if (reduce) draw()
+    }
+    const onLeave = () => {
+      pointer.active = false
+      hover = null
+      if (reduce) draw()
+    }
+    const onDown = (e: PointerEvent) => {
+      const [x, y] = local(e)
+      const hit = nearest(x, y, 30)
+      setSelected((cur) => (hit === null || hit === cur ? null : hit))
+    }
+
+    const ro = new ResizeObserver(() => {
+      resize()
+      if (reduce) {
+        for (let i = 0; i < 200; i++) step()
+        draw()
+      }
+    })
+    ro.observe(canvas)
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && !document.hidden
+    })
+    io.observe(canvas)
+    const onVis = () => {
+      visible = !document.hidden
+    }
+    document.addEventListener('visibilitychange', onVis)
+    canvas.addEventListener('pointermove', onMove)
+    canvas.addEventListener('pointerleave', onLeave)
+    canvas.addEventListener('pointerdown', onDown)
+
+    // Redraw when the selection changes under reduced motion.
+    const redraw = () => reduce && draw()
+    const unsub = window.setInterval(redraw, 250)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      window.clearInterval(unsub)
+      document.removeEventListener('visibilitychange', onVis)
+      canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointerleave', onLeave)
+      canvas.removeEventListener('pointerdown', onDown)
+    }
+  }, [])
+
+  const { nodes, edges } = graphRef.current
+  const partners = selected === null ? 0 : edges.filter(([a, b]) => a === selected || b === selected).length
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      setSelected((s) => (s === null ? 0 : (s + 1) % nodes.length))
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setSelected((s) => (s === null ? nodes.length - 1 : (s - 1 + nodes.length) % nodes.length))
+    } else if (e.key === 'Escape') {
+      setSelected(null)
+    }
+    force((x) => x + 1)
+  }
+
+  return (
+    <>
+      <canvas
+        ref={canvasRef}
+        className="network"
+        tabIndex={0}
+        role="img"
+        aria-label="An illustrative network of bacteria found on leaves, centred on Sphingomonas. Use the arrow keys to step through the bacteria."
+        onKeyDown={onKey}
+      />
+      <p className="network-status" aria-live="polite">
+        {selected === null ? (
+          <>Tap a microbe to see its partners.</>
+        ) : (
+          <>
+            <i>{nodes[selected].name}</i>, linked to {partners} {partners === 1 ? 'other' : 'others'}. Tap it again to let go.
+          </>
+        )}
+      </p>
+    </>
+  )
+}

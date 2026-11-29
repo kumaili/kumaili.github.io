@@ -1,0 +1,52 @@
+# Design plan: kumaili.github.io
+
+**Subject:** Syed Ali Komail Raza is a microbial ecologist whose PhD followed leaf bacteria through winter, and who now builds data pipelines and software.
+**Audience:** hiring managers, PIs and collaborators arriving from a CV or LinkedIn.
+**Job:** in 30 seconds, show who they are, what they can build, and what they care about, with links to the evidence.
+
+## The one memorable thing
+The hero is a **living co-occurrence network of leaf bacteria**. It is the kind of network the thesis built, and drawn around a yellow *Sphingomonas* hub, echoing the real finding that a group of bacteria around *Sphingomonas* recurred across datasets.
+- It drifts slowly.
+- Bacteria lean away from the cursor or finger.
+- Tapping a microbe lights up its partners and names it.
+- It is labelled as illustrative: the genera are real leaf bacteria, but the links are drawn for illustration.
+- Everything else on the page stays quiet.
+
+## Colour (winter leaf, not cream or black)
+| Name | Hex | Use |
+|---|---|---|
+| Lichen | #EDF1EA | Page background (pale grey-green) |
+| Leaf ink | #1C2A21 | Text (green-black, the shade under a leaf) |
+| Chlorophyll | #3D6A34 | Links and network edges |
+| Sphingomonas yellow | #D9A22A | The hub only; *Sphingomonas* colonies are yellow-pigmented |
+| Frost | #9DB6C1 | Quiet secondary nodes and rules |
+
+## Type
+- **Spectral** (serif, scholarly, made for screens): name, headings and prose. Body line-height 1.6, measure about 64ch.
+- **IBM Plex Sans Condensed**: the narrow technical voice for stacks, dates and the network labels. Sentence case, no tracked caps.
+- Both are self-hosted (fontsource), so no Google Fonts call. This matters for GDPR in Germany.
+
+## Layout
+```
+┌──────────────────────────────────────────────┐
+│ (network canvas, ~88vh, full bleed)          │
+│                                  nav: Work Research Contact
+│                                              │
+│  Syed Ali Komail Raza                        │
+│  I make messy biological data usable …       │
+│  caption: what you're looking at, how to use │
+└──────────────────────────────────────────────┘
+  left-aligned single column, 64ch, generous left margin on desktop
+  Work      : list rows (title · one line · stack · link), not cards
+  Research  : thesis in 3 sentences, the Sphingomonas finding, papers
+  Now       : alternative feed, carbon capture, resilient systems
+  Contact   : LinkedIn, GitHub, email (when provided)
+```
+- Everything is left-aligned; there are no centred sections.
+- Section headings sit in a narrow left column on wide screens, and stack above the content on phones.
+
+## Review against the defaults
+- **No cards, no gradients:** projects are plain rows with a rule under each.
+- **No eyebrow labels:** none in caps, no numbered markers.
+- **One motion moment:** the network. Sections don't animate in. With reduced motion, the network is drawn once, still.
+- **The palette comes from the subject** (a leaf in winter plus a pigmented bacterium), not a stock combination.
