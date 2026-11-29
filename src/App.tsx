@@ -1,4 +1,3 @@
-import Gallery from './Gallery'
 import Network from './Network'
 import { now, person, projects, research } from './content'
 
@@ -10,7 +9,6 @@ function Hero() {
         <a href="#work">Work</a>
         <a href="#research">Research</a>
         <a href="#now">Now</a>
-        <a href="#photographs">Photos</a>
         <a href="#contact">Contact</a>
       </nav>
       <div className="hero-text">
@@ -25,9 +23,42 @@ function Hero() {
   )
 }
 
-function Section({ id, title, wide, children }: { id: string; title: string; wide?: boolean; children: React.ReactNode }) {
+const photo = (slug: string, size: number) => `${import.meta.env.BASE_URL}photos/${slug}-${size}.webp`
+
+// One of my own photographs, used as part of the page rather than in a gallery.
+function Photo({ slug, sizes, w, h, alt, title, className }: {
+  slug: string
+  sizes: number[]
+  w: number
+  h: number
+  alt: string
+  title?: string
+  className?: string
+}) {
   return (
-    <section id={id} className={wide ? 'section section-wide' : 'section'} aria-labelledby={`${id}-h`}>
+    <figure className={`photo ${className ?? ''}`}>
+      <img
+        src={photo(slug, sizes[0])}
+        srcSet={sizes.map((s) => `${photo(slug, s)} ${s}w`).join(', ')}
+        sizes="(max-width: 720px) 100vw, 40vw"
+        width={w}
+        height={h}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+      {title && (
+        <figcaption>
+          <i>{title}</i>
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="section" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{title}</h2>
       <div className="section-body">{children}</div>
     </section>
@@ -67,6 +98,14 @@ export default function App() {
             One result: a group of bacteria around <i>Sphingomonas</i>, the yellow node at the top of this page, kept
             turning up together in four or five of six datasets.
           </p>
+          <Photo
+            slug="weed"
+            sizes={[800, 1000]}
+            w={1000}
+            h={498}
+            title="Weed"
+            alt="A small plant flowering in the moss between granite cobblestones."
+          />
           <h3 className="sub">Papers</h3>
           <ul className="papers">
             {research.papers.map((p) => (
@@ -82,23 +121,39 @@ export default function App() {
         </Section>
 
         <Section id="now" title="Now">
-          <dl className="now">
-            {now.map((n) => (
-              <div key={n.topic}>
-                <dt>{n.topic}</dt>
-                <dd>{n.text}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="now-wrap">
+            <dl className="now">
+              {now.map((n) => (
+                <div key={n.topic}>
+                  <dt>{n.topic}</dt>
+                  <dd>{n.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <Photo
+              slug="preglow"
+              sizes={[800, 1600]}
+              w={5616}
+              h={9984}
+              title="Preglow"
+              alt="Bare branches and the edge of a glass balcony in silhouette against an orange and teal sky before sunrise."
+              className="photo-tall"
+            />
+          </div>
         </Section>
 
-        <Section id="photographs" title="Photographs" wide>
-          <p className="lede">Taken over the years on a Fujifilm X-Pro3. Tap one to see it larger.</p>
-          <Gallery />
-          <p className="more">
-            More photographs on <a href={person.vsco}>VSCO</a>.
+        <div className="band">
+          <Photo
+            slug="small-flowers"
+            sizes={[800, 1600]}
+            w={4992}
+            h={2808}
+            alt="Thin stems with tiny white flowers against a dark background."
+          />
+          <p className="band-note">
+            I also take photographs. More on <a href={person.vsco}>VSCO</a>.
           </p>
-        </Section>
+        </div>
 
         <Section id="contact" title="Contact">
           <p>
