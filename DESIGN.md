@@ -106,7 +106,7 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 
 ## Revision 6: the name in Nastaliq
 
-- The Latin name is fixed from the first frame, with no entrance animation.
+- The Latin name sits on one line in dark yellow (the Sphingomonas gold). Its letters arrive from the left, one after another, while the Urdu is written from the right; the size is capped so it never wraps.
 - In the space above it, سید علی کمیل رضا is written in Nastaliq in ember light, one word at a time, right to left. The ink runs along each letter behind a front that leans down to the left, the way Nastaliq falls; fresh ink burns pale and cools to ember; dots go on after each word's letters, as a writer adds them. The finished name rests for a moment, then blurs away. Pointing at or tapping the name writes it again.
 - An earlier try that walked a pen point along each letter's skeleton was dropped: branch order made hairlines and ascenders appear on their own, as stray streaks.
 - The face is Gulzar (SIL Open Font License). `tools/nastaliq_name.py` shapes it once with HarfBuzz, rasterises each word, takes the skeleton of the letters (the centreline) and the ink width along it, and separates dots from letter bodies by size. The result is `src/data/nastaliq.json` (about 29 kB), so visitors never download an Urdu font.

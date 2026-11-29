@@ -364,7 +364,6 @@ h1 {
   font-stretch: 75%;
   line-height: 0.9;
   letter-spacing: -0.02em;
-  max-width: 9ch;
 }
 
 /* The name in Urdu, written in ember light above the Latin name, then let go. */
@@ -378,6 +377,24 @@ h1 {
 .ink-name h1 {
   position: relative;
   margin: 0;
+  white-space: nowrap;
+  color: var(--sphingo);
+  /* one line always: set letter by letter, the name is about 6.9 times its size wide */
+  font-size: min(clamp(3rem, 7.4vw, 6.4rem), calc((100vw - 2 * var(--gutter)) / 7.1));
+}
+
+/* Letters arrive from the left, one after another. */
+.ink-name .ch {
+  display: inline-block;
+  animation: from-left 0.9s var(--ease) calc(0.2s + var(--i) * 0.045s) both;
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-0.55em);
+    filter: blur(6px);
+  }
 }
 
 .ink {
