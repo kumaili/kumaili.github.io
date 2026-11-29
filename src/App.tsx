@@ -95,6 +95,9 @@ export default function App() {
         <Section id="photographs" title="Photographs" wide>
           <p className="lede">Taken over the years on a Fujifilm X-Pro3. Tap one to see it larger.</p>
           <Gallery />
+          <p className="more">
+            More photographs on <a href={person.vsco}>VSCO</a>.
+          </p>
         </Section>
 
         <Section id="contact" title="Contact">
@@ -113,6 +116,9 @@ export default function App() {
             </li>
             <li>
               <a href={person.github}>GitHub</a>
+            </li>
+            <li>
+              <a href={person.vsco}>VSCO</a>
             </li>
           </ul>
         </Section>
