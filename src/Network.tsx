@@ -6,11 +6,11 @@ const MODULES: { genera: string[]; anchor: [number, number] }[] = [
   {
     // The hub module, echoing the thesis result around Sphingomonas.
     genera: ['Sphingomonas', 'Methylobacterium', 'Hymenobacter', 'Aureimonas', 'Pedobacter', 'Massilia', 'Spirosoma', 'Belnapia', 'Deinococcus'],
-    anchor: [0.63, 0.42],
+    anchor: [0.63, 0.38],
   },
   {
     genera: ['Pseudomonas', 'Pantoea', 'Erwinia', 'Xanthomonas', 'Flavobacterium', 'Chryseobacterium', 'Duganella', 'Janthinobacterium', 'Variovorax'],
-    anchor: [0.85, 0.66],
+    anchor: [0.86, 0.52],
   },
   {
     genera: ['Frigoribacterium', 'Curtobacterium', 'Rathayibacter', 'Plantibacter', 'Microbacterium', 'Clavibacter', 'Arthrobacter', 'Williamsia', 'Kineococcus', 'Nocardioides'],
@@ -25,7 +25,9 @@ const MODULES: { genera: string[]; anchor: [number, number] }[] = [
 const HUB = 'Sphingomonas'
 
 const COLORS = {
-  edge: 'rgba(61, 106, 52, 0.3)',
+  edge: 'rgba(61, 106, 52, 0.28)',
+  hull: 'rgba(61, 106, 52, 0.04)',
+  halo: '#edf1ea',
   edgeLit: 'rgba(61, 106, 52, 0.85)',
   node: '#9DB6C1',
   nodeLit: '#3D6A34',
@@ -46,7 +48,8 @@ type Node = {
   oy: number
 }
 
-type Edge = [number, number]
+// [from, to, weight]: weight 2 draws a stronger co-occurrence.
+type Edge = [number, number, number]
 
 // Small seeded random so the network is the same on every visit.
 function rng(seed: number) {
@@ -84,13 +87,13 @@ function buildGraph() {
     for (let j = i + 1; j < nodes.length; j++) {
       const same = nodes[i].module === nodes[j].module
       const p = same ? 0.34 : 0.025
-      if (rand() < p) edges.push([i, j])
+      if (rand() < p) edges.push([i, j, same && rand() < 0.4 ? 2 : 1])
     }
   }
   // The hub links to most of its own module.
   nodes.forEach((n, i) => {
     if (i !== hub && n.module === nodes[hub].module && !edges.some(([a, b]) => (a === hub && b === i) || (a === i && b === hub))) {
-      if (rand() < 0.85) edges.push([hub, i])
+      if (rand() < 0.85) edges.push([hub, i, 2])
     }
   })
   return { nodes, edges, hub }
@@ -186,6 +189,14 @@ export default function Network() {
           }
         }
       }
+      // Keep other nodes out of the hub's label.
+      const hubNode = nodes[graphRef.current.hub]
+      nodes.forEach((n) => {
+        if (n === hubNode) return
+        const lx = hubNode.x + 10
+        const inBox = n.x > lx - 8 && n.x < lx + 112 && n.y > hubNode.y - 16 && n.y < hubNode.y + 10
+        if (inBox) n.vy += n.y < hubNode.y - 3 ? -0.6 : 0.6
+      })
       // Springs along links.
       edges.forEach(([a, b]) => {
         const p = nodes[a]
@@ -208,7 +219,8 @@ export default function Network() {
         if (n.x < padX) n.vx += (padX - n.x) * 0.02
         if (n.x > w - padRight) n.vx -= (n.x - (w - padRight)) * 0.02
         if (n.y < padY) n.vy += (padY - n.y) * 0.02
-        if (n.y > h - 24) n.vy -= (n.y - (h - 24)) * 0.02
+        const floor = narrow ? h - 24 : h * 0.66
+        if (n.y > floor) n.vy -= (n.y - floor) * 0.02
         n.vx *= 0.9
         n.vy *= 0.9
         n.x += n.vx
@@ -222,10 +234,23 @@ export default function Network() {
       const focus = sel ?? hover
       const lit = focus !== null ? neighbours(focus) : null
 
-      edges.forEach(([a, b]) => {
+      // Faint outlines around each module, like hulls in a network figure.
+      MODULES.forEach((_, mi) => {
+        const ms = nodes.filter((n) => n.module === mi)
+        const cx = ms.reduce((s, n) => s + n.x, 0) / ms.length
+        const cy = ms.reduce((s, n) => s + n.y, 0) / ms.length
+        const ds = ms.map((n) => Math.hypot(n.x - cx, n.y - cy)).sort((a, b) => a - b)
+        const r = ds[Math.floor(ds.length * 0.75)] + 14
+        ctx.fillStyle = COLORS.hull
+        ctx.beginPath()
+        ctx.arc(cx, cy, r, 0, Math.PI * 2)
+        ctx.fill()
+      })
+
+      edges.forEach(([a, b, wt]) => {
         const on = focus !== null && (a === focus || b === focus)
         ctx.strokeStyle = on ? COLORS.edgeLit : COLORS.edge
-        ctx.lineWidth = on ? 1.4 : 0.8
+        ctx.lineWidth = (on ? 1.4 : 0.7) * (wt === 2 ? 1.8 : 1)
         ctx.beginPath()
         ctx.moveTo(nodes[a].x, nodes[a].y)
         ctx.lineTo(nodes[b].x, nodes[b].y)
@@ -244,9 +269,13 @@ export default function Network() {
         ctx.globalAlpha = 1
         if (isHub || i === focus || (focus !== null && lit?.has(i))) {
           ctx.font = `italic ${i === focus || isHub ? 15 : 13}px Spectral, Georgia, serif`
+          ctx.globalAlpha = i === focus || isHub ? 1 : 0.8
+          ctx.lineJoin = 'round'
+          ctx.lineWidth = 4
+          ctx.strokeStyle = COLORS.halo
+          ctx.strokeText(n.name, n.x + n.r + 6, n.y + 4)
           ctx.fillStyle = COLORS.label
-          ctx.globalAlpha = i === focus || isHub ? 1 : 0.75
-          ctx.fillText(n.name, n.x + n.r + 5, n.y + 4)
+          ctx.fillText(n.name, n.x + n.r + 6, n.y + 4)
           ctx.globalAlpha = 1
         }
       })
@@ -368,24 +397,44 @@ export default function Network() {
   }
 
   return (
-    <>
+    <figure className="fig">
       <canvas
         ref={canvasRef}
         className="network"
         tabIndex={0}
         role="img"
-        aria-label="An illustrative network of bacteria found on leaves, centred on Sphingomonas. Use the arrow keys to step through the bacteria."
+        aria-label="Figure 1: an illustrative network of bacteria found on leaves, centred on Sphingomonas. Use the arrow keys to step through the bacteria."
         onKeyDown={onKey}
       />
-      <p className="network-status" aria-live="polite">
-        {selected === null ? (
-          <>Tap a microbe to see its partners.</>
-        ) : (
-          <>
-            <i>{nodes[selected].name}</i>, linked to {partners} {partners === 1 ? 'other' : 'others'}. Tap it again to let go.
-          </>
-        )}
-      </p>
-    </>
+      <figcaption className="fig-caption">
+        <span className="fig-label">Fig. 1</span> Leaf bacteria that rise and fall together, drawn like the networks in
+        my thesis. The genera are real; the links are illustrative.
+        <span className="legend" aria-hidden="true">
+          <span className="lg">
+            <span className="key-hub" />
+            <span>
+              <i>Sphingomonas</i>, the hub
+            </span>
+          </span>
+          <span className="lg">
+            <span className="key-edge" />
+            <span>found together</span>
+          </span>
+          <span className="lg">
+            <span className="key-edge strong" />
+            <span>found together often</span>
+          </span>
+        </span>
+        <span className="fig-status" aria-live="polite">
+          {selected === null ? (
+            <>Tap a microbe to see its partners.</>
+          ) : (
+            <>
+              <i>{nodes[selected].name}</i>: {partners} {partners === 1 ? 'partner' : 'partners'}. Tap again to let go.
+            </>
+          )}
+        </span>
+      </figcaption>
+    </figure>
   )
 }
