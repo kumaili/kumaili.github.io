@@ -1,6 +1,6 @@
 # Design plan: kumaili.github.io
 
-**Subject:** Syed Ali Komail Raza is a microbial ecologist whose PhD followed leaf bacteria through winter, and who now builds data pipelines and software.
+**Subject:** Syed Ali Komail Raza works with messy data from complicated systems. Their PhD followed leaf bacteria through winter, and they now build data pipelines and software.
 **Audience:** hiring managers, PIs and collaborators arriving from a CV or LinkedIn.
 **Job:** in 30 seconds, show who they are, what they can build, and what they care about, with links to the evidence.
 
