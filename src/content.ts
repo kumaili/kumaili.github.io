@@ -27,6 +27,12 @@ export const projects: Project[] = [
     note: 'The code belongs to the client.',
   },
   {
+    title: 'Human whole-genome analysis',
+    what: 'A personal project: a whole human genome, from a 94 GB alignment file to population structure. I merged it with the 1000 Genomes reference panel, ran genome-wide PCA and ADMIXTURE, and annotated variants against gnomAD, ClinVar and dbNSFP, building the tools from source on an ARM machine.',
+    stack: 'bcftools, samtools, PLINK2, ADMIXTURE, Python',
+    note: 'Methods only; the data stay private.',
+  },
+  {
     title: 'Murmur',
     what: 'Private transcription for macOS. Audio never leaves the machine; summaries and chat run on a local language model.',
     stack: 'Swift, SwiftUI, whisper.cpp, Ollama',
