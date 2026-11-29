@@ -25,14 +25,14 @@ const MODULES: { genera: string[]; anchor: [number, number] }[] = [
 const HUB = 'Sphingomonas'
 
 const COLORS = {
-  edge: 'rgba(61, 106, 52, 0.28)',
-  hull: 'rgba(61, 106, 52, 0.04)',
-  halo: '#edf1ea',
-  edgeLit: 'rgba(61, 106, 52, 0.85)',
-  node: '#9DB6C1',
-  nodeLit: '#3D6A34',
-  hub: '#D9A22A',
-  label: '#1C2A21',
+  edge: 'rgba(23, 97, 107, 0.26)',
+  edgeLit: 'rgba(23, 97, 107, 0.9)',
+  hull: 'rgba(23, 97, 107, 0.045)',
+  halo: '#e6ecee',
+  node: '#a9bfc8',
+  nodeLit: '#17616b',
+  hub: '#e0a526',
+  label: '#0e2126',
 }
 
 type Node = {
@@ -268,7 +268,7 @@ export default function Network() {
         ctx.fill()
         ctx.globalAlpha = 1
         if (isHub || i === focus || (focus !== null && lit?.has(i))) {
-          ctx.font = `italic ${i === focus || isHub ? 15 : 13}px Spectral, Georgia, serif`
+          ctx.font = `italic ${i === focus || isHub ? 15 : 13}px "Literata Variable", Georgia, serif`
           ctx.globalAlpha = i === focus || isHub ? 1 : 0.8
           ctx.lineJoin = 'round'
           ctx.lineWidth = 4
@@ -407,7 +407,7 @@ export default function Network() {
         onKeyDown={onKey}
       />
       <figcaption className="fig-caption">
-        <span className="fig-label">Fig. 1</span> Leaf bacteria that rise and fall together, drawn like the networks in
+        <span className="tag tag-illustrative">illustrative</span> <span className="fig-label">Fig. 1</span> Leaf bacteria that rise and fall together, drawn like the networks in
         my thesis. The genera are real; the links are illustrative.
         <span className="legend" aria-hidden="true">
           <span className="lg">

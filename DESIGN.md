@@ -60,3 +60,24 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - **Night palette from the photo band to the end,** sampled from *Preglow*: #14181a, teal #7fb9bf, ember #e8885a. All text contrast is 5.5:1 or higher.
 - **Plainer copy:** "Now" became "Next", with plain topic names; footer place line removed.
 - **Watermarks cropped** off *Preglow* and *Weed*.
+
+## Revision 3: thesis, climate, path; new type and palette
+- **Type, three variable faces:**
+  - Archivo (display, width axis);
+  - Literata (text and genus italics);
+  - Martian Mono (data).
+- **Signature move:** width is temperature. The name "freezes" from 100% to 62% width; cold labels are condensed, warm ones wide.
+- **Palette:** rime #e6ecee, Saale night #0e2126, granite #353e43, frost #a9bfc8, Saale #17616b, dawn #e2b1a1, ember #ee7a4e, Sphingomonas #e0a526, brick #8a3320. Cold–warm ramp #1e4d6b to #8a3320.
+- **Tones:** day (Work, Thesis, Climate, Path) → dusk (Next) → night (photo and Contact), with gradient horizons only between tones.
+- **Evidence tags** by border: solid = measured, double = study design, dashed = illustrative.
+- **Thesis figures,** design facts only:
+  - a matrix of the four studies;
+  - a schematic site map;
+  - the translocation timeline;
+  - the chamber programme;
+  - the pipeline.
+- **Climate figures** from ERA5-Land hourly 2 m temperature at 51.0 N 11.5 E, computed 2026-11-29:
+  - frost rings, 65 winters, 15 Oct to 20 Mar;
+  - frost hours before and after 1 January for 2019–2023;
+  - December–February means: −0.2 °C (1961–90), 1.3 °C (1996–2025).
+- **Left out at the owner's request:** the urban-design studies and the microbial dark-matter review.

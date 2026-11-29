@@ -1,4 +1,7 @@
+import { FrostRings, StudyWinters } from './Climate'
 import Network from './Network'
+import Path from './Path'
+import { ChamberProgramme, Pipeline, SiteMap, StudyMatrix, Translocation } from './Thesis'
 import { now, person, projects, research } from './content'
 
 const photo = (slug: string, size: number) => `${import.meta.env.BASE_URL}photos/${slug}-${size}.webp`
@@ -12,7 +15,6 @@ function Photo({
   alt,
   title,
   caption,
-  className,
 }: {
   slug: string
   sizes: number[]
@@ -20,11 +22,10 @@ function Photo({
   h: number
   alt: string
   title?: string
-  caption?: string
-  className?: string
+  caption?: React.ReactNode
 }) {
   return (
-    <figure className={`photo ${className ?? ''}`}>
+    <figure className="photo">
       <img
         src={photo(slug, sizes[0])}
         srcSet={sizes.map((s) => `${photo(slug, s)} ${s}w`).join(', ')}
@@ -38,7 +39,7 @@ function Photo({
       {(title || caption) && (
         <figcaption>
           {title && <i>{title}</i>}
-          {title && caption && ': '}
+          {title && caption && '. '}
           {caption}
         </figcaption>
       )}
@@ -84,91 +85,141 @@ export default function App() {
       <a className="skip" href="#work">
         Skip to content
       </a>
-      <header className="hero">
-        <Network />
-        <nav className="nav" aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#research">Research</a>
-          <a href="#next">Next</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div className="hero-text">
-          <h1>{person.name}</h1>
-          <p className="intro">{person.intro}</p>
-        </div>
-      </header>
 
-      <main>
-        <Section id="work" title="Work">
-          <p className="lede">I direct AI coding agents to write most of my software, then review and test what they write.</p>
-          <ul className="projects">
-            {projects.map((p) => (
-              <li key={p.title} className="project">
-                <h3>{p.title}</h3>
-                <p>{p.what}</p>
-                <dl className="label">
-                  <dt>Built with</dt>
-                  <dd>{p.stack}</dd>
-                  {p.href ? (
-                    <>
-                      <dt>Link</dt>
-                      <dd>
-                        <a href={p.href}>{p.linkText}</a>
-                      </dd>
-                    </>
-                  ) : (
-                    p.note && (
+      <div data-tone="day">
+        <header className="hero">
+          <Network />
+          <nav className="nav" aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#thesis">Thesis</a>
+            <a href="#climate">Climate</a>
+            <a href="#path">Path</a>
+            <a href="#next">Next</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="hero-text">
+            <h1>{person.name}</h1>
+            <p className="intro">{person.intro}</p>
+          </div>
+        </header>
+
+        <main>
+          <Section id="work" title="Work">
+            <p className="lede">
+              I direct AI coding agents to write most of my software, then review and test what they write.
+            </p>
+            <ul className="projects">
+              {projects.map((p) => (
+                <li key={p.title} className="project">
+                  <h3>{p.title}</h3>
+                  <p>{p.what}</p>
+                  <dl className="label">
+                    <dt>Built with</dt>
+                    <dd>{p.stack}</dd>
+                    {p.href ? (
                       <>
-                        <dt>Note</dt>
-                        <dd>{p.note}</dd>
+                        <dt>Link</dt>
+                        <dd>
+                          <a href={p.href}>{p.linkText}</a>
+                        </dd>
                       </>
-                    )
-                  )}
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </Section>
+                    ) : (
+                      p.note && (
+                        <>
+                          <dt>Note</dt>
+                          <dd>{p.note}</dd>
+                        </>
+                      )
+                    )}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
-        <Section
-          id="research"
-          title="Research"
-          aside={
-            <Photo
-              slug="weed"
-              sizes={[800, 1000]}
-              w={1000}
-              h={463}
-              title="Weed"
-              caption="a plant flowering between cobblestones"
-              alt="A small plant flowering in the moss between granite cobblestones."
-            />
-          }
-        >
-          <p>{research.summary[0]}</p>
-          <p>{research.summary[1]}</p>
-          <p>
-            One result: a group of bacteria around <i>Sphingomonas</i>, the yellow node in Fig. 1, kept turning up
-            together in four or five of six datasets.
-          </p>
-          <p className="strip-row">
-            <DatasetStrip />
-            <span className="strip-key">Six field datasets; filled where the group recurred.</span>
-          </p>
-          <h3 className="sub">Papers</h3>
-          <ul className="papers">
-            {research.papers.map((p) => (
-              <li key={p.title}>
-                <span className="paper-title">{p.title}</span>
-                <span className="mono">
-                  {p.authors}. {p.venue}.
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mono">{research.certification}</p>
-        </Section>
+          <Section
+            id="thesis"
+            title="Thesis"
+            aside={
+              <Photo
+                slug="weed"
+                sizes={[800, 1000]}
+                w={1000}
+                h={463}
+                title="Weed"
+                caption="The wild populations I sampled grow in sandy soil between cobblestones like these."
+                alt="A small plant flowering in the moss between granite cobblestones."
+              />
+            }
+          >
+            <p className="lede">{research.summary[0]}</p>
+            <p className="key">
+              Figures here are tagged by what they show: <span className="tag tag-measured">measured</span>{' '}
+              <span className="tag tag-design">study design</span>{' '}
+              <span className="tag tag-illustrative">illustrative</span>. No unpublished results.
+            </p>
+            <StudyMatrix />
+            <SiteMap />
+            <Translocation />
+            <ChamberProgramme />
+            <p>{research.summary[1]}</p>
+            <Pipeline />
+            <p>
+              One result: a group of bacteria around <i>Sphingomonas</i>, the yellow node in Fig. 1, kept turning up
+              together in four or five of six datasets.
+            </p>
+            <p className="strip-row">
+              <DatasetStrip />
+              <span className="strip-key">Six field datasets; filled where the group recurred.</span>
+            </p>
+            <h3 className="sub">Papers</h3>
+            <ul className="papers">
+              {research.papers.map((p) => (
+                <li key={p.title}>
+                  <span className="paper-title">{p.title}</span>
+                  <span className="mono">
+                    {p.authors}. {p.venue}.
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
+          <Section id="climate" title="Climate">
+            <p className="lede">
+              My thesis asked not only how cold a winter was, but when the cold came. Underneath it are 65 winters of
+              hourly temperature for Jena, from climate reanalysis.
+            </p>
+            <FrostRings />
+            <dl className="stats">
+              <div>
+                <dt>Mean December–February temperature</dt>
+                <dd>
+                  <span className="cold">−0.2 °C</span> in 1961–1990, <span className="warm">1.3 °C</span> in 1996–2025
+                </dd>
+              </div>
+              <div>
+                <dt>Frost hours per winter, October to March</dt>
+                <dd>about 1,330 then, about 1,040 now</dd>
+              </div>
+            </dl>
+            <StudyWinters />
+            <p>
+              Climate runs through my work: an M.Sc. thesis on how populations respond to short-term climate variability,
+              with the Max Planck Institute for Biogeochemistry; a talk on climate-driven ecological change at ASM
+              Microbe 2024; and a certificate in global energy and climate policy from the University of London.
+            </p>
+          </Section>
+
+          <Section id="path" title="Path">
+            <Path />
+          </Section>
+        </main>
+      </div>
+
+      <div className="horizon horizon-dusk" aria-hidden="true" />
+
+      <div data-tone="dusk">
         <Section
           id="next"
           title="Next"
@@ -179,7 +230,7 @@ export default function App() {
               w={5616}
               h={9135}
               title="Preglow"
-              caption="bare branches before sunrise"
+              caption="Bare branches before sunrise."
               alt="Bare branches and the edge of a glass balcony in silhouette against an orange and teal sky before sunrise."
             />
           }
@@ -193,9 +244,11 @@ export default function App() {
             ))}
           </dl>
         </Section>
-      </main>
+      </div>
 
-      <div className="night">
+      <div className="horizon horizon-night" aria-hidden="true" />
+
+      <div data-tone="night">
         <div className="band">
           <Photo
             slug="small-flowers"
@@ -236,7 +289,7 @@ export default function App() {
         </section>
 
         <footer className="footer">
-          <p>Text and photographs © Syed Ali Komail Raza.</p>
+          <p>Text, figures and photographs © Syed Ali Komail Raza. Climate figures contain modified Copernicus Climate Change Service information (ERA5-Land).</p>
         </footer>
       </div>
     </>
