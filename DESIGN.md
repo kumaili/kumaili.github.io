@@ -103,3 +103,9 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
   - **Name:** settles from wide and blurred to narrow and sharp.
   - **Reveal:** headings, figures and photos come into focus once from a blur.
   - **Figures:** the river draws itself; the translocation moves trace; matrix rows and pipeline steps light up in turn; winter bars grow; the frost rings grow outward from 1961 to 2025.
+
+## Revision 6: the name in Nastaliq
+
+- The hero opens with سید علی کمیل رضا written in Nastaliq, right to left, word by word: each letter is traced in ember, then filled with ink. The Latin name settles in while the last words are written. Pointing at or tapping the Urdu name writes it again.
+- The face is Gulzar (SIL Open Font License). It is shaped once with HarfBuzz by `tools/nastaliq_name.py` into outlines in `src/data/nastaliq.json` (about 7 kB), so visitors never download an Urdu font.
+- Reduced motion shows the finished name with no tracing.
