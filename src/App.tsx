@@ -103,8 +103,7 @@ export default function App() {
             <a href="#contact">Contact</a>
           </nav>
           <div className="hero-text">
-            <h1>{person.name}</h1>
-            <Nastaliq />
+            <Nastaliq>{person.name}</Nastaliq>
             <p className="intro">{person.intro}</p>
           </div>
         </header>
