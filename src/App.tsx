@@ -1,4 +1,5 @@
 import { FrostRings, StudyWinters } from './Climate'
+import Nastaliq from './Nastaliq'
 import Network from './Network'
 import Path from './Path'
 import { useReveal } from './reveal'
@@ -102,6 +103,7 @@ export default function App() {
             <a href="#contact">Contact</a>
           </nav>
           <div className="hero-text">
+            <Nastaliq />
             <h1>{person.name}</h1>
             <p className="intro">{person.intro}</p>
           </div>
