@@ -445,3 +445,38 @@ html[data-motion='off'] .neon-sign { animation: none; }
   .cards, .home-split { grid-template-columns: minmax(0, 1fr); }
   .hero-name { font-size: min(calc(100cqi / 6.6), 3.6rem); }
 }
+
+/* Re-laid scene: the atom turns about the moved sun; the sign is smaller and alone. */
+.scene-svg .orb, .scene-svg .pv { transform-origin: 1350px 560px; }
+.hero-neon { width: min(100%, 30rem); }
+@media (max-width: 74.99rem) { .hero-neon { width: min(100%, 20rem); } }
+
+/* Neon on the navigation: the links glow in the sign's colours and pulse with it;
+   the page you are on burns brightest. */
+.topnav, .hero-index, .menu-panel { animation: twotone 14s ease-in-out infinite; }
+.topnav a, .hi-label { text-shadow: 0 0 0.45em color-mix(in srgb, var(--hot) 55%, transparent), 0 0 1.1em color-mix(in srgb, var(--hot) 25%, transparent); }
+.topnav a:hover, .topnav a:focus-visible, .topnav a[aria-current='page'],
+.hero-index a:hover .hi-label, .hero-index a:focus-visible .hi-label {
+  color: color-mix(in srgb, var(--hot) 45%, #fff3e6);
+  text-shadow: 0 0 0.12em color-mix(in srgb, var(--hot) 80%, white), 0 0 0.5em var(--hot), 0 0 1.3em color-mix(in srgb, var(--hot) 55%, transparent);
+}
+.topnav a { background-image: linear-gradient(var(--hot), var(--hot)); }
+.topnav .nav-contact { color: color-mix(in srgb, var(--hot) 40%, #f18f61); }
+.menu-panel a[aria-current='page'] .mp-label { color: color-mix(in srgb, var(--hot) 45%, #fff3e6); text-shadow: 0 0 0.4em var(--hot); }
+html[data-motion='off'] .topnav, html[data-motion='off'] .hero-index, html[data-motion='off'] .menu-panel { animation: none; }
+@media (prefers-reduced-motion: reduce) { .topnav, .hero-index, .menu-panel { animation: none; } }
+
+/* ── the atom as an orbital: a hydrogen 3d(z²) probability cloud ─────────── */
+.scene-svg .cloud circle { fill: #f18f61; }
+.scene-svg .cloud.c1 circle { fill: #e6d9c6; }
+.scene-svg .cloud.c2 circle { fill: #f7c663; }
+.scene-svg .cloud { animation: shimmer 7s ease-in-out infinite alternate; }
+.scene-svg .cloud.c1 { animation-duration: 9s; animation-delay: -3s; }
+.scene-svg .cloud.c2 { animation-duration: 11s; animation-delay: -6s; }
+.scene-svg .orb.o1 { animation: drift-orb 40s ease-in-out infinite alternate; }
+.scene-svg .nucleus-pt { fill: #fff3e6; filter: drop-shadow(0 0 4px #f7c663) drop-shadow(0 0 10px #f18f61); }
+@keyframes shimmer { from { opacity: 0.35; } to { opacity: 1; } }
+/* the orbital tilts slowly about its axis, as a projection of a turning atom would */
+@keyframes drift-orb { from { rotate: -7deg; } to { rotate: 7deg; } }
+html[data-motion='off'] .scene-svg .cloud, html[data-motion='off'] .scene-svg .orb.o1 { animation: none; opacity: 0.8; }
+@media (max-width: 47.99rem) { .scene-svg .cloud circle { r: 2.2px; } }

@@ -380,7 +380,8 @@ function HomeSections() {
           </a>
         </div>
         <ul className="cards">
-          {projects.map((p) => (
+          {/* Home shows the first six; the Work page shows them all */}
+          {projects.slice(0, 6).map((p) => (
             <li key={p.title} className="card" data-reveal>
               <h3>
                 {p.href ? (
