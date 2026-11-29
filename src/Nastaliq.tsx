@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import data from './data/nastaliq.json'
 
 // The name in Urdu, written above the Latin name in ember light, then let go.
@@ -59,7 +59,7 @@ const DONE = clock
 
 const shape = typeof Path2D === 'undefined' ? null : new Path2D(data.glyphs.join(' '))
 
-export default function InkName({ children }: { children: ReactNode }) {
+export default function InkName({ children }: { children: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const play = useRef<() => void>(() => {})
 
@@ -177,7 +177,14 @@ export default function InkName({ children }: { children: ReactNode }) {
   return (
     <div className="ink-name" onPointerEnter={() => play.current()} onClick={() => play.current()}>
       <canvas ref={canvas} className="ink" aria-hidden="true" />
-      <h1>{children}</h1>
+      {/* The Latin name comes in from the left, letter by letter, as the Urdu is written from the right. */}
+      <h1 aria-label={children}>
+        {[...children].map((ch, i) => (
+          <span key={i} className="ch" aria-hidden="true" style={{ '--i': i } as CSSProperties}>
+            {ch === ' ' ? '\u00a0' : ch}
+          </span>
+        ))}
+      </h1>
     </div>
   )
 }
