@@ -6,6 +6,7 @@ export const person = {
     "I'm a microbial ecologist who builds data pipelines and software. My PhD followed the bacteria on Arabidopsis leaves through winter. Next, I want to work on feed, carbon and food systems that hold up under stress.",
   linkedin: 'https://www.linkedin.com/in/kumaili',
   github: 'https://github.com/kumaili',
+  vsco: 'https://vsco.co/kumaili/gallery',
   email: '', // add the personal email here when ready; the link appears automatically
   place: 'Jena, Germany',
 }
