@@ -23,13 +23,15 @@ const MODULES: { genera: string[]; anchor: [number, number] }[] = [
 ]
 
 const HUB = 'Sphingomonas'
+// A few genera are named even before anyone points at the figure.
+const AT_REST = new Set(['Pseudomonas', 'Methylobacterium', 'Rhizobium', 'Curtobacterium'])
 
 const COLORS = {
-  edge: 'rgba(23, 97, 107, 0.26)',
+  edge: 'rgba(23, 97, 107, 0.45)',
   edgeLit: 'rgba(23, 97, 107, 0.9)',
   hull: 'rgba(23, 97, 107, 0.045)',
   halo: '#e6ecee',
-  node: '#a9bfc8',
+  node: '#6f93a1',
   nodeLit: '#17616b',
   hub: '#e0a526',
   label: '#0e2126',
@@ -250,7 +252,7 @@ export default function Network() {
       edges.forEach(([a, b, wt]) => {
         const on = focus !== null && (a === focus || b === focus)
         ctx.strokeStyle = on ? COLORS.edgeLit : COLORS.edge
-        ctx.lineWidth = (on ? 1.4 : 0.7) * (wt === 2 ? 1.8 : 1)
+        ctx.lineWidth = (on ? 1.5 : 1) * (wt === 2 ? 1.8 : 1)
         ctx.beginPath()
         ctx.moveTo(nodes[a].x, nodes[a].y)
         ctx.lineTo(nodes[b].x, nodes[b].y)
@@ -267,7 +269,7 @@ export default function Network() {
         ctx.arc(n.x, n.y, n.r * (narrow ? 1 : 1.35) + (i === focus ? 2 : 0), 0, Math.PI * 2)
         ctx.fill()
         ctx.globalAlpha = 1
-        if (isHub || i === focus || (focus !== null && lit?.has(i))) {
+        if (isHub || i === focus || (focus !== null && lit?.has(i)) || (focus === null && AT_REST.has(n.name))) {
           ctx.font = `italic ${i === focus || isHub ? 15 : 13}px "Literata Variable", Georgia, serif`
           ctx.globalAlpha = i === focus || isHub ? 1 : 0.8
           ctx.lineJoin = 'round'
@@ -427,7 +429,7 @@ export default function Network() {
         </span>
         <span className="fig-status" aria-live="polite">
           {selected === null ? (
-            <>Tap a microbe to see its partners.</>
+            <>Point at or tap a microbe to see its partners.</>
           ) : (
             <>
               <i>{nodes[selected].name}</i>: {partners} {partners === 1 ? 'partner' : 'partners'}. Tap again to let go.
