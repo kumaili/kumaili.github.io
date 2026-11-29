@@ -1,6 +1,7 @@
 import { FrostRings, StudyWinters } from './Climate'
 import Network from './Network'
 import Path from './Path'
+import { useReveal } from './reveal'
 import { ChamberProgramme, Pipeline, SiteMap, StudyMatrix, Translocation } from './Thesis'
 import { now, person, projects, research } from './content'
 
@@ -25,7 +26,7 @@ function Photo({
   caption?: React.ReactNode
 }) {
   return (
-    <figure className="photo">
+    <figure className="photo" data-reveal>
       <img
         src={photo(slug, sizes[0])}
         srcSet={sizes.map((s) => `${photo(slug, s)} ${s}w`).join(', ')}
@@ -60,7 +61,9 @@ function Section({
 }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`}>{title}</h2>
+      <h2 id={`${id}-h`} data-reveal>
+        {title}
+      </h2>
       <div className="section-body">{children}</div>
       {aside && <aside className="section-aside">{aside}</aside>}
     </section>
@@ -80,6 +83,7 @@ function DatasetStrip() {
 }
 
 export default function App() {
+  useReveal()
   return (
     <>
       <a className="skip" href="#work">
@@ -105,9 +109,6 @@ export default function App() {
 
         <main>
           <Section id="work" title="Work">
-            <p className="lede">
-              I direct AI coding agents to write most of my software, then review and test what they write.
-            </p>
             <ul className="projects">
               {projects.map((p) => (
                 <li key={p.title} className="project">

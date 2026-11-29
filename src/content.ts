@@ -3,7 +3,7 @@
 export const person = {
   name: 'Syed Ali Komail Raza',
   intro:
-    "I'm a microbial ecologist. I build data pipelines and software. My PhD followed the bacteria on Arabidopsis leaves through winter. Next I want to work on animal feed, soil carbon and food systems.",
+    'I make messy data from living systems usable: leaves, soils, genomes and climate. My PhD followed the bacteria on wild Arabidopsis through five winters in Jena. Next I want to work on animal feed, soil carbon and food systems.',
   linkedin: 'https://www.linkedin.com/in/kumaili',
   github: 'https://github.com/kumaili',
   vsco: 'https://vsco.co/kumaili/gallery',
@@ -53,13 +53,6 @@ export const projects: Project[] = [
     stack: 'JavaScript',
     href: 'https://plantmicrobiosis.github.io/networks-die/',
     linkText: 'Open the map',
-  },
-  {
-    title: 'Second Brain mod',
-    what: 'A Claude Code plugin that captures thoughts into an Obsidian vault, searches it, and resurfaces notes I haven’t opened in a while.',
-    stack: 'TypeScript',
-    href: 'https://github.com/kumaili/second-brain-mod',
-    linkText: 'Code',
   },
 ]
 

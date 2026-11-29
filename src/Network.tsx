@@ -27,14 +27,16 @@ const HUB = 'Sphingomonas'
 const AT_REST = new Set(['Pseudomonas', 'Methylobacterium', 'Rhizobium', 'Curtobacterium'])
 
 const COLORS = {
-  edge: 'rgba(23, 97, 107, 0.45)',
-  edgeLit: 'rgba(23, 97, 107, 0.9)',
-  hull: 'rgba(23, 97, 107, 0.045)',
-  halo: '#e6ecee',
-  node: '#6f93a1',
-  nodeLit: '#17616b',
+  edge: 'rgba(79, 209, 224, 0.22)',
+  edgeLit: 'rgba(79, 209, 224, 0.85)',
+  hull: 'rgba(79, 209, 224, 0.035)',
+  halo: 'rgba(11, 20, 22, 0.85)',
+  node: '#5f9aa3',
+  nodeLit: '#4fd1e0',
   hub: '#e0a526',
-  label: '#0e2126',
+  label: '#ede6da',
+  trail: '255, 107, 61',
+  pulse: '207, 246, 250',
 }
 
 type Node = {
@@ -123,6 +125,8 @@ export default function Network() {
     let narrow = false
     const pointer = { x: -9999, y: -9999, active: false }
     let hover: number | null = null
+    // Recent pointer positions: drawn as a fading long-exposure trail.
+    const trail: { x: number; y: number; t: number }[] = []
     let raf = 0
     let visible = true
     let t = 0
@@ -259,18 +263,48 @@ export default function Network() {
         ctx.stroke()
       })
 
+      // Light moving along the strong links, like traffic seen at long exposure.
+      if (!reduce) {
+        const now = performance.now()
+        ctx.globalCompositeOperation = 'lighter'
+        edges.forEach(([a, b, wt], k) => {
+          if (wt !== 2) return
+          const f = (now * 0.00018 + k * 0.137) % 1
+          const x = nodes[a].x + (nodes[b].x - nodes[a].x) * f
+          const y = nodes[a].y + (nodes[b].y - nodes[a].y) * f
+          const g = ctx.createRadialGradient(x, y, 0, x, y, 6)
+          g.addColorStop(0, `rgba(${COLORS.pulse}, 0.75)`)
+          g.addColorStop(1, `rgba(${COLORS.pulse}, 0)`)
+          ctx.fillStyle = g
+          ctx.beginPath()
+          ctx.arc(x, y, 6, 0, Math.PI * 2)
+          ctx.fill()
+        })
+        ctx.globalCompositeOperation = 'source-over'
+      }
+
       nodes.forEach((n, i) => {
         const isHub = n.name === HUB
         const on = i === focus || (lit?.has(i) ?? false)
         const dim = focus !== null && !on
         ctx.globalAlpha = dim ? 0.35 : 1
-        ctx.fillStyle = isHub ? COLORS.hub : on ? COLORS.nodeLit : COLORS.node
+        const col = isHub ? COLORS.hub : on ? COLORS.nodeLit : COLORS.node
+        // A soft glow around every node; stronger for the hub and lit nodes.
+        const rr = n.r * (narrow ? 1 : 1.35)
+        const glow = ctx.createRadialGradient(n.x, n.y, rr * 0.5, n.x, n.y, rr * (isHub || on ? 5 : 3))
+        glow.addColorStop(0, isHub ? 'rgba(224,165,38,0.45)' : on ? 'rgba(79,209,224,0.4)' : 'rgba(95,154,163,0.18)')
+        glow.addColorStop(1, 'rgba(0,0,0,0)')
+        ctx.fillStyle = glow
+        ctx.beginPath()
+        ctx.arc(n.x, n.y, rr * (isHub || on ? 5 : 3), 0, Math.PI * 2)
+        ctx.fill()
+        ctx.fillStyle = col
         ctx.beginPath()
         ctx.arc(n.x, n.y, n.r * (narrow ? 1 : 1.35) + (i === focus ? 2 : 0), 0, Math.PI * 2)
         ctx.fill()
         ctx.globalAlpha = 1
         if (isHub || i === focus || (focus !== null && lit?.has(i)) || (focus === null && AT_REST.has(n.name))) {
-          ctx.font = `italic ${i === focus || isHub ? 15 : 13}px "Literata Variable", Georgia, serif`
+          ctx.font = `italic ${i === focus || isHub ? 16 : 14}px "Newsreader Variable", Georgia, serif`
           ctx.globalAlpha = i === focus || isHub ? 1 : 0.8
           ctx.lineJoin = 'round'
           ctx.lineWidth = 4
@@ -281,6 +315,25 @@ export default function Network() {
           ctx.globalAlpha = 1
         }
       })
+
+      // The cursor's trail, fading over a second.
+      if (!reduce && trail.length > 1) {
+        const now = performance.now()
+        while (trail.length && now - trail[0].t > 1000) trail.shift()
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.lineCap = 'round'
+        for (let k = 1; k < trail.length; k++) {
+          const age = (now - trail[k].t) / 1000
+          const a = Math.max(0, 1 - age)
+          ctx.strokeStyle = `rgba(${COLORS.trail}, ${0.55 * a})`
+          ctx.lineWidth = 1 + 5 * a
+          ctx.beginPath()
+          ctx.moveTo(trail[k - 1].x, trail[k - 1].y)
+          ctx.lineTo(trail[k].x, trail[k].y)
+          ctx.stroke()
+        }
+        ctx.globalCompositeOperation = 'source-over'
+      }
     }
 
     const loop = () => {
@@ -331,6 +384,8 @@ export default function Network() {
       pointer.x = x
       pointer.y = y
       pointer.active = true
+      trail.push({ x, y, t: performance.now() })
+      if (trail.length > 80) trail.shift()
       hover = nearest(x, y)
       canvas.style.cursor = hover !== null ? 'pointer' : 'default'
       if (reduce) draw()

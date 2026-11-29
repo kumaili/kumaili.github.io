@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { animateOnView } from './reveal'
 import frost from './data/frost_daily.json'
 import winters from './data/winters.json'
 
@@ -15,15 +16,20 @@ const MONTHS = [
   { label: 'Mar', day: 137 },
 ]
 
-// Rime to deep cold blue, from the site's cold-warm ramp.
+// Frost glows on the dark: deep teal for an hour or two, near-white for a full day below 0 °C.
+const ICE = [
+  [29, 63, 70],
+  [47, 111, 122],
+  [79, 169, 181],
+  [143, 214, 223],
+  [223, 247, 250],
+]
 function frostColor(hours: number) {
   if (hours <= 0) return null
-  const t = Math.min(hours / 24, 1)
-  const a = [207, 209, 203] // neutral
-  const b = [141, 179, 198]
-  const c = [30, 77, 107] // deep cold
-  const mix = (x: number[], y: number[], k: number) => x.map((v, i) => Math.round(v + (y[i] - v) * k))
-  const rgb = t < 0.4 ? mix(a, b, t / 0.4) : mix(b, c, (t - 0.4) / 0.6)
+  const x = (Math.min(hours, 24) / 24) * (ICE.length - 1)
+  const i = Math.min(Math.floor(x), ICE.length - 2)
+  const k = x - i
+  const rgb = ICE[i].map((v, j) => Math.round(v + (ICE[i + 1][j] - v) * k))
   return `rgb(${rgb.join(',')})`
 }
 
@@ -37,6 +43,7 @@ export function FrostRings() {
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
+    let progress = 0
     const draw = () => {
       const rect = canvas.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -57,7 +64,9 @@ export function FrostRings() {
       const span = Math.PI * 2 - gap
       const a0 = -Math.PI / 2 + gap / 2
       const per = span / frost.days
+      const shown = Math.ceil(progress * frost.winters.length)
       frost.winters.forEach((wt, i) => {
+        if (i >= shown) return
         const r = r0 + i * dr
         wt.d.forEach((h, k) => {
           const col = frostColor(h)
@@ -79,7 +88,7 @@ export function FrostRings() {
       })
       // 1 January spoke.
       const aj = a0 + frost.jan1 * per
-      ctx.strokeStyle = 'rgba(14,33,38,0.55)'
+      ctx.strokeStyle = 'rgba(237,230,218,0.45)'
       ctx.lineWidth = 1
       ctx.setLineDash([3, 3])
       ctx.beginPath()
@@ -88,8 +97,8 @@ export function FrostRings() {
       ctx.stroke()
       ctx.setLineDash([])
       // Month ticks.
-      ctx.fillStyle = '#353e43'
-      ctx.font = `${size < 420 ? 9 : 11}px "Martian Mono Variable", monospace`
+      ctx.fillStyle = '#9fb0ae'
+      ctx.font = `${size < 420 ? 9 : 11}px "Bricolage Grotesque Variable", sans-serif`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       MONTHS.forEach((m) => {
@@ -97,7 +106,7 @@ export function FrostRings() {
         ctx.fillText(m.label, cx + Math.cos(a) * (rMax + 14), cy + Math.sin(a) * (rMax + 14))
       })
       // Year labels down the summer gap.
-      ctx.font = `${size < 420 ? 8 : 10}px "Martian Mono Variable", monospace`
+      ctx.font = `${size < 420 ? 8 : 10}px "Bricolage Grotesque Variable", sans-serif`
       ;[1961, 1980, 2000].forEach((yr) => {
         const i = frost.winters.findIndex((wt) => wt.w === yr)
         if (i >= 0) ctx.fillText(String(yr), cx, cy - (r0 + i * dr + dr / 2))
@@ -105,8 +114,8 @@ export function FrostRings() {
       ctx.fillText('2025', cx, cy - (rMax + 9))
       // Thin gold rims on the sampled winters, so the gap marks connect to their rings.
       frost.winters.forEach((wt, i) => {
-        if (!STUDY.includes(wt.w)) return
-        ctx.strokeStyle = 'rgba(167,122,24,0.75)'
+        if (!STUDY.includes(wt.w) || i >= shown) return
+        ctx.strokeStyle = 'rgba(224,165,38,0.8)'
         ctx.lineWidth = 0.8
         ctx.beginPath()
         ctx.arc(cx, cy, r0 + (i + 1) * dr, a0, a0 + span)
@@ -114,9 +123,16 @@ export function FrostRings() {
       })
     }
     draw()
+    const stop = animateOnView(canvas, 1800, (p) => {
+      progress = p
+      draw()
+    })
     const ro = new ResizeObserver(draw)
     ro.observe(canvas)
-    return () => ro.disconnect()
+    return () => {
+      ro.disconnect()
+      stop()
+    }
   }, [])
 
   const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -142,7 +158,7 @@ export function FrostRings() {
   }
 
   return (
-    <figure className="figure plate wide">
+    <figure className="figure wide" data-reveal>
       <canvas
         ref={ref}
         className="rings"
@@ -163,7 +179,7 @@ export function FrostRings() {
       </div>
       <figcaption>
         <span className="tag tag-measured">measured</span> <b>Fig. 7</b> Sixty-five winters in Jena. Each ring is one
-        winter, 15 October to 20 March, from 1961 at the centre to 2025 at the edge; darker means more hours below 0 °C
+        winter, 15 October to 20 March, from 1961 at the centre to 2025 at the edge; brighter means more hours below 0 °C
         that day. Gold, in the gap at the top: the five winters I sampled. Dashed spoke: 1 January.
         <span className="readout" aria-live="polite">
           {hover ? (
@@ -186,7 +202,7 @@ export function StudyWinters() {
   const rows = winters.filter((w) => STUDY.includes(w.w))
   const max = Math.max(...rows.map((r) => r.frost))
   return (
-    <figure className="figure">
+    <figure className="figure" data-reveal>
       <ul className="winters" aria-label="Frost hours in the five sampled winters, before and after 1 January">
         {rows.map((r) => {
           const before = Math.round(r.frost * (1 - r.after))
@@ -207,7 +223,7 @@ export function StudyWinters() {
       </ul>
       <figcaption>
         <span className="tag tag-measured">measured</span> <b>Fig. 8</b> Frost hours, October to March, in the five
-        winters I sampled. Light: before 1 January; dark: after. A winter is named by the year of its spring. All five
+        winters I sampled. Teal: before 1 January; pale: after. A winter is named by the year of its spring. All five
         had fewer frost hours than the 1961–1990 average of about 1,330.
       </figcaption>
     </figure>

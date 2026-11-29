@@ -1,61 +1,39 @@
-/* Palette: a Jena winter, from rime on cobbles to the Saale after dark. */
+/* After dark: the palette of night photographs. Wet asphalt, ember, vermilion, neon cyan. */
 :root {
-  --rime: #e6ecee;
-  --saale-night: #0e2126;
-  --granite: #353e43;
-  --frost: #a9bfc8;
-  --saale: #17616b;
-  --dawn: #e2b1a1;
-  --ember: #ee7a4e;
+  --ink: #0b1416;
+  --ink-2: #102023;
+  --ink-3: #15282b;
+  --paper: #ede6da;
+  --soft: #9fb0ae;
+  --rule: rgba(237, 230, 218, 0.12);
+  --ember: #ff6b3d;
+  --vermilion: #e0263a;
+  --cyan: #4fd1e0;
+  --ice: #cff6fa;
+  --teal: #2f6f7a;
   --sphingo: #e0a526;
-  --brick: #8a3320;
-  /* Cold to warm ramp for climate figures. */
-  --c1: #1e4d6b;
-  --c2: #3e7c9e;
-  --c3: #8db3c6;
-  --c4: #cfd1cb;
-  --c5: #d9a472;
-  --c6: #b8623a;
-  --c7: #8a3320;
 
-  --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
-  --text: 'Literata Variable', Georgia, serif;
-  --data: 'Martian Mono Variable', ui-monospace, Menlo, monospace;
+  --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --text: 'Newsreader Variable', Georgia, serif;
   --measure: 62ch;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
-}
-
-/* Three hours of the day. Same names, re-scoped per tone. */
-[data-tone='day'] {
-  --bg: var(--rime);
-  --fg: var(--saale-night);
-  --soft: var(--granite);
-  --link: var(--saale);
-  --rule: rgba(53, 62, 67, 0.22);
-  --focus: var(--saale);
-}
-
-[data-tone='dusk'] {
-  --bg: var(--granite);
-  --fg: var(--rime);
-  --soft: var(--frost);
-  --link: var(--dawn);
-  --rule: rgba(230, 236, 238, 0.2);
-  --focus: var(--dawn);
-}
-
-[data-tone='night'] {
-  --bg: var(--saale-night);
-  --fg: var(--rime);
-  --soft: var(--frost);
-  --link: var(--ember);
-  --rule: rgba(230, 236, 238, 0.16);
-  --focus: var(--ember);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 [data-tone] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --link: var(--ember);
   background: var(--bg);
   color: var(--fg);
+}
+
+[data-tone='dusk'] {
+  --bg: var(--ink-2);
+}
+
+[data-tone='night'] {
+  --bg: #070d0e;
 }
 
 *,
@@ -66,42 +44,40 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  background: var(--ink);
 }
 
 body {
   margin: 0;
-  background: var(--saale-night);
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--text);
   font-optical-sizing: auto;
-  font-size: 1.125rem;
+  font-size: 1.15rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
 }
 
 a {
   color: var(--link);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--ice);
+  text-decoration-color: var(--ember);
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
-}
-
-i,
-em {
-  font-style: italic;
 }
 
 .sr-only {
@@ -122,9 +98,33 @@ em {
   left: 1rem;
   top: 1rem;
   z-index: 10;
-  background: var(--rime);
-  color: var(--saale-night);
+  background: var(--paper);
+  color: var(--ink);
   padding: 0.4rem 0.8rem;
+}
+
+/* Small technical text: Bricolage at its narrowest, never below 12px. */
+.mono,
+.label,
+.tag,
+.nav,
+figcaption .source,
+.readout,
+.strip-key,
+.w-num,
+.p-when,
+.stats dt,
+.band-note,
+.footer,
+.ramp-key {
+  font-family: var(--display);
+  font-stretch: 80%;
+  letter-spacing: 0.01em;
+}
+
+.mono {
+  font-size: 0.8rem;
+  color: var(--soft);
 }
 
 /* Width is temperature: cold contracts. */
@@ -133,36 +133,25 @@ em {
 }
 
 .warm {
-  font-stretch: 112.5%;
+  font-stretch: 100%;
+  font-weight: 600;
 }
 
-.mono,
-.label,
-.tag,
-.nav,
-figcaption .source,
-.readout {
-  font-family: var(--data);
-  font-stretch: 90%;
-}
-
-.mono {
-  font-size: 0.78rem;
-  color: var(--soft);
-}
-
-/* Evidence tags: the border says what kind of figure it is. */
+/* Evidence tags. */
 .tag {
   display: inline-block;
-  padding: 0.05rem 0.4rem;
+  padding: 0.05rem 0.45rem;
   font-size: 0.75rem;
   line-height: 1.5;
   vertical-align: 0.1em;
-  border: 1px solid currentColor;
+  color: var(--soft);
+  border: 1px solid var(--soft);
+  border-radius: 2px;
 }
 
 .tag-measured {
-  border-style: solid;
+  color: var(--ice);
+  border-color: var(--cyan);
 }
 
 .tag-design {
@@ -174,15 +163,75 @@ figcaption .source,
   border-style: dashed;
 }
 
-/* Hero: Fig. 1 fills the screen; the name sits low on the left. */
+/* Reveal: from blurred and bright to sharp, like a long exposure settling. */
+[data-reveal] {
+  opacity: 0;
+  filter: blur(10px) brightness(1.8);
+  transform: translateY(18px);
+  transition:
+    opacity 1s var(--ease),
+    filter 1.4s var(--ease),
+    transform 1.1s var(--ease);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Hero. */
 .hero {
   position: relative;
-  min-height: 92svh;
+  min-height: 94svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: var(--gutter);
   padding-bottom: clamp(2rem, 6vh, 4rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Ambient light drifting across the hero, like streetlight through rain. */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.hero::before {
+  background: radial-gradient(circle, var(--ember), transparent 60%);
+  left: -25vmax;
+  bottom: -35vmax;
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  background: radial-gradient(circle, var(--cyan), transparent 60%);
+  right: -30vmax;
+  top: -30vmax;
+  opacity: 0.16;
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(18vmax, -10vmax) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-14vmax, 12vmax) scale(0.9);
+  }
 }
 
 .fig {
@@ -208,13 +257,14 @@ figcaption .source,
   right: var(--gutter);
   bottom: clamp(2rem, 6vh, 4rem);
   max-width: 36ch;
-  font-family: var(--text);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--soft);
 }
 
 .fig-label {
+  font-family: var(--display);
+  font-weight: 600;
   color: var(--fg);
 }
 
@@ -223,8 +273,7 @@ figcaption .source,
   flex-direction: column;
   gap: 0.15rem;
   margin: 0.6rem 0;
-  font-family: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 
 .lg {
@@ -238,16 +287,19 @@ figcaption .source,
   height: 0.7rem;
   border-radius: 50%;
   background: var(--sphingo);
+  box-shadow: 0 0 10px var(--sphingo);
 }
 
 .key-edge {
   width: 1.4rem;
   height: 1px;
-  background: var(--saale);
+  background: var(--cyan);
+  opacity: 0.6;
 }
 
 .key-edge.strong {
   height: 2px;
+  opacity: 1;
 }
 
 .fig-status {
@@ -259,26 +311,42 @@ figcaption .source,
   position: absolute;
   top: var(--gutter);
   right: var(--gutter);
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem 1.3rem;
-  font-size: 0.78rem;
+  gap: 0.35rem 1.4rem;
+  font-size: 0.92rem;
+  font-stretch: 85%;
 }
 
 .nav a {
   color: var(--fg);
   text-decoration: none;
+  position: relative;
 }
 
-.nav a:hover {
-  color: var(--link);
-  text-decoration: underline;
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .hero-text {
   position: relative;
-  max-width: 36rem;
+  max-width: 40rem;
   pointer-events: none;
 }
 
@@ -288,41 +356,49 @@ h3 {
   font-family: var(--display);
 }
 
-/* The name freezes once: from normal width to Archivo's narrowest. */
+/* The name: big, then it contracts once as the page loads, cold settling in. */
 h1 {
-  margin: 0 0 1rem;
-  font-weight: 650;
-  font-size: 4.25rem;
-  font-stretch: 62%;
-  line-height: 0.95;
-  letter-spacing: -0.005em;
-  max-width: 10ch;
-  animation: freeze 1.2s ease-out 0.2s both;
+  margin: 0 0 1.1rem;
+  font-weight: 700;
+  font-size: clamp(3rem, 7.4vw, 6.4rem);
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  max-width: 9ch;
+  animation: settle 1.6s var(--ease) 0.1s both;
 }
 
-@keyframes freeze {
+@keyframes settle {
   from {
     font-stretch: 100%;
+    opacity: 0;
+    filter: blur(12px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
   }
   to {
-    font-stretch: 62%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  h1 {
-    animation: none;
+    font-stretch: 75%;
   }
 }
 
 .intro {
   margin: 0;
-  font-size: clamp(1.15rem, 1.7vw, 1.3rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   line-height: 1.5;
-  max-width: 36ch;
+  max-width: 40ch;
+  animation: rise 1.2s var(--ease) 0.6s both;
 }
 
-/* Sections: heading, text, and on wide screens a margin column. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Sections. */
 main {
   padding: 0 var(--gutter);
 }
@@ -331,7 +407,7 @@ main {
   display: grid;
   grid-template-columns: minmax(8rem, 12rem) minmax(0, var(--measure));
   gap: 1rem 3rem;
-  padding: clamp(3rem, 8vh, 5rem) 0;
+  padding: clamp(4rem, 10vh, 7rem) 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -344,11 +420,22 @@ main {
 
 .section h2 {
   margin: 0;
-  font-weight: 600;
-  font-size: 2rem;
-  font-stretch: 100%;
-  line-height: 1.1;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-stretch: 85%;
+  line-height: 1;
+  letter-spacing: -0.01em;
   align-self: start;
+}
+
+.section h2::before {
+  content: '';
+  display: block;
+  width: 2.2rem;
+  height: 3px;
+  margin-bottom: 0.9rem;
+  background: linear-gradient(90deg, var(--ember), var(--vermilion));
+  box-shadow: 0 0 14px rgba(255, 107, 61, 0.6);
 }
 
 .section-body,
@@ -384,6 +471,11 @@ main {
     align-self: start;
     max-width: 22rem;
   }
+
+  .figure.wide {
+    width: calc(100% + 3rem + 18rem);
+    max-width: 60rem;
+  }
 }
 
 @media (max-width: 1099px) {
@@ -393,8 +485,13 @@ main {
   }
 }
 
+[data-tone='dusk'] .section-aside {
+  max-width: 15rem;
+}
+
 .lede {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
 .key {
@@ -417,35 +514,55 @@ main {
   padding: 0;
 }
 
+/* Projects: a light sweeps across the rule on hover. */
 .project {
-  padding: 1rem 0 1.1rem;
+  position: relative;
+  padding: 1.4rem 0 1.5rem;
   border-bottom: 1px solid var(--rule);
 }
 
+.project::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--ember), var(--cyan), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+
+.project:hover::after {
+  transform: scaleX(1);
+}
+
 .project h3 {
-  margin: 0 0 0.3rem;
-  font-weight: 600;
-  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+  font-weight: 650;
+  font-size: 1.45rem;
+  font-stretch: 90%;
+  line-height: 1.15;
 }
 
 .project p {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.7rem;
 }
 
-/* Specimen-label metadata. */
 .label {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
   margin: 0;
   max-width: 34rem;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   line-height: 1.5;
 }
 
 .label dt,
 .label dd {
   margin: 0;
-  padding: 0.1rem 0;
+  padding: 0.05rem 0;
 }
 
 .label dt {
@@ -453,9 +570,9 @@ main {
 }
 
 .sub {
-  margin: 2.2rem 0 0.6rem;
-  font-weight: 600;
-  font-size: 1.05rem;
+  margin: 2.4rem 0 0.6rem;
+  font-weight: 650;
+  font-size: 1.15rem;
 }
 
 .papers li {
@@ -468,26 +585,21 @@ main {
   font-style: italic;
 }
 
-/* Figures. A plate is the light ground figures sit on. */
+/* Figures sit on a slightly lifted dark plate. */
 .figure {
-  margin: 2.2rem 0 2.4rem;
-}
-
-.plate {
-  background: var(--rime);
-  color: var(--saale-night);
+  margin: 2.6rem 0 2.8rem;
 }
 
 .figure figcaption {
-  margin-top: 0.7rem;
-  font-size: 0.9rem;
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
   line-height: 1.5;
   color: var(--soft);
 }
 
 .figure figcaption b {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 650;
   color: var(--fg);
 }
 
@@ -499,14 +611,18 @@ figcaption .source,
 .readout {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 
 .readout {
-  color: var(--fg);
+  color: var(--ice);
 }
 
-/* Study matrix. */
+.scroll-x {
+  overflow-x: auto;
+}
+
+/* Study matrix: markers light up row by row. */
 .matrix-wrap {
   overflow-x: auto;
 }
@@ -515,13 +631,13 @@ figcaption .source,
   width: 100%;
   min-width: 34rem;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.35;
 }
 
 .matrix th,
 .matrix td {
-  padding: 0.45rem 0.5rem;
+  padding: 0.55rem 0.5rem;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--rule);
@@ -529,14 +645,14 @@ figcaption .source,
 
 .matrix thead th {
   font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.8rem;
-  border-bottom: 2px solid var(--fg);
+  font-weight: 650;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--soft);
 }
 
 .matrix tbody th {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 650;
   white-space: nowrap;
 }
 
@@ -544,17 +660,24 @@ figcaption .source,
   display: inline-block;
   width: 0.62rem;
   height: 0.62rem;
-  margin-right: 0.4rem;
+  margin-right: 0.45rem;
   vertical-align: 0;
   border-radius: 50%;
+  transition:
+    box-shadow 0.6s var(--ease),
+    transform 0.6s var(--ease);
 }
 
 .mk-v {
-  background: var(--saale);
+  background: var(--cyan);
+}
+
+.is-in .mk-v {
+  box-shadow: 0 0 10px rgba(79, 209, 224, 0.8);
 }
 
 .mk-o {
-  border: 1.5px solid var(--saale);
+  border: 1.5px solid var(--cyan);
 }
 
 .mk-f {
@@ -564,7 +687,32 @@ figcaption .source,
   background: var(--soft);
 }
 
-/* Site map. */
+.matrix tbody tr {
+  opacity: 0.25;
+  transition: opacity 0.8s var(--ease);
+}
+
+.is-in .matrix tbody tr {
+  opacity: 1;
+}
+
+.is-in .matrix tbody tr:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.is-in .matrix tbody tr:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.is-in .matrix tbody tr:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+.is-in .matrix tbody tr:nth-child(5) {
+  transition-delay: 0.48s;
+}
+
+/* Site map: the river draws itself. */
 .sitemap {
   display: block;
   width: 100%;
@@ -575,77 +723,82 @@ figcaption .source,
 
 .sitemap .river {
   fill: none;
-  stroke: var(--c3);
+  stroke: var(--teal);
   stroke-width: 9;
   stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 2.4s var(--ease);
+}
+
+.is-in .sitemap .river {
+  stroke-dashoffset: 0;
 }
 
 .sitemap .river-label {
   font-family: var(--text);
   font-style: italic;
-  font-size: 11px;
-  fill: var(--c2);
+  font-size: 12px;
+  fill: var(--cyan);
 }
 
 .sitemap text {
-  font-family: var(--data);
-  font-size: 10px;
-  fill: var(--saale-night);
+  font-family: var(--display);
+  font-size: 11px;
+  fill: var(--paper);
 }
 
 .sitemap .chem-a {
-  fill: var(--saale-night);
+  fill: var(--paper);
 }
 
 .sitemap .chem-b {
-  fill: var(--rime);
-  stroke: var(--saale-night);
+  fill: var(--ink);
+  stroke: var(--paper);
   stroke-width: 1.5;
+}
+
+.sitemap .site,
+.sitemap .garden {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 1.2s;
+}
+
+.is-in .sitemap .site,
+.is-in .sitemap .garden {
+  opacity: 1;
 }
 
 .sitemap .garden rect {
   fill: var(--sphingo);
-  stroke: var(--saale-night);
+  stroke: var(--ink);
   stroke-width: 1;
 }
 
 .sitemap .garden line {
-  stroke: var(--saale-night);
+  stroke: var(--ink);
 }
 
 .sitemap .link {
-  stroke: var(--granite);
+  stroke: var(--soft);
   stroke-dasharray: 3 3;
 }
 
 .sitemap .dist {
-  font-size: 9px;
-  fill: var(--granite);
+  font-size: 10px;
+  fill: var(--soft);
 }
 
 .sitemap .scale line {
-  stroke: var(--saale-night);
+  stroke: var(--paper);
   stroke-width: 2;
 }
 
-.key-a,
-.key-b {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  vertical-align: -0.02em;
+.sitemap .north path {
+  fill: var(--paper);
 }
 
-.key-a {
-  background: currentColor;
-}
-
-.key-b {
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-}
-
-/* Translocation. */
+/* Translocation: the moves trace across. */
 .transloc {
   display: block;
   width: 100%;
@@ -654,13 +807,9 @@ figcaption .source,
 }
 
 .transloc text {
-  font-family: var(--data);
-  font-size: 10px;
+  font-family: var(--display);
+  font-size: 11px;
   fill: var(--fg);
-}
-
-.transloc .lab {
-  font-size: 10px;
 }
 
 .transloc .soil-cg {
@@ -668,13 +817,20 @@ figcaption .source,
 }
 
 .transloc .soil-mg {
-  fill: var(--saale);
+  fill: var(--cyan);
 }
 
 .transloc .move {
   fill: none;
-  stroke: var(--soft);
-  stroke-width: 1.2;
+  stroke: var(--ember);
+  stroke-width: 1.4;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  transition: stroke-dashoffset 1.6s var(--ease) 0.3s;
+}
+
+.is-in .transloc .move {
+  stroke-dashoffset: 0;
 }
 
 .transloc .garden-box rect {
@@ -684,7 +840,7 @@ figcaption .source,
 
 .transloc .axis,
 .transloc .tick line {
-  stroke: var(--fg);
+  stroke: var(--soft);
 }
 
 .transloc .note {
@@ -695,7 +851,7 @@ figcaption .source,
 .programme {
   display: grid;
   gap: 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 .lane {
@@ -708,70 +864,101 @@ figcaption .source,
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 0.5rem 0.6rem;
+  padding: 0.6rem 0.7rem;
   line-height: 1.35;
+  border-radius: 2px;
 }
 
 .stage b {
   font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 650;
+  font-size: 1rem;
 }
 
 .stage.autumn {
-  background: var(--c5);
-  color: var(--saale-night);
+  background: linear-gradient(135deg, #ff6b3d, #c9472a);
+  color: var(--ink);
 }
 
 .stage.winter {
-  background: var(--c1);
-  color: var(--rime);
+  background: linear-gradient(135deg, #1d3f46, #2f6f7a);
+  color: var(--ice);
 }
 
 .stage.spring {
-  background: var(--c4);
-  color: var(--saale-night);
+  background: var(--ink-3);
+  color: var(--paper);
+  border: 1px solid var(--rule);
 }
 
 .stage.static {
   grid-column: span 2;
   background: transparent;
-  border: 1px dashed var(--c6);
+  border: 1px dashed var(--soft);
 }
 
 .stage.ghost {
   visibility: hidden;
 }
 
-/* Pipeline. */
+/* Pipeline: steps light up in order. */
 .pipeline {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 0;
-  counter-reset: step;
-  border-top: 2px solid var(--fg);
+  border-top: 1px solid var(--soft);
 }
 
 .pipeline li {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  padding: 0.6rem 0.7rem 0.7rem 0;
-  font-size: 0.82rem;
+  padding: 0.7rem 0.7rem 0.8rem 0;
+  font-size: 0.88rem;
   line-height: 1.35;
+  opacity: 0.25;
+  transition: opacity 0.6s var(--ease);
+}
+
+.is-in .pipeline li {
+  opacity: 1;
 }
 
 .pipeline li b {
   font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 650;
+  font-size: 1rem;
 }
 
 .pipeline li:nth-child(6) b {
+  color: var(--ink);
   background: var(--sphingo);
-  color: var(--saale-night);
-  padding: 0 0.25rem;
+  padding: 0 0.3rem;
   align-self: flex-start;
+  box-shadow: 0 0 16px rgba(224, 165, 38, 0.5);
+}
+
+.is-in .pipeline li:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.is-in .pipeline li:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.is-in .pipeline li:nth-child(4) {
+  transition-delay: 0.45s;
+}
+
+.is-in .pipeline li:nth-child(5) {
+  transition-delay: 0.6s;
+}
+
+.is-in .pipeline li:nth-child(6) {
+  transition-delay: 0.75s;
+}
+
+.is-in .pipeline li:nth-child(7) {
+  transition-delay: 0.9s;
 }
 
 /* Six-dataset strip. */
@@ -789,23 +976,22 @@ figcaption .source,
 .cell {
   width: 1rem;
   height: 1rem;
-  border: 1px solid var(--fg);
+  border: 1px solid var(--soft);
 }
 
 .cell-full {
   background: var(--sphingo);
-  border-color: #a77a18;
+  border-color: var(--sphingo);
+  box-shadow: 0 0 8px rgba(224, 165, 38, 0.45);
 }
 
 .cell-half {
   background: linear-gradient(135deg, var(--sphingo) 50%, transparent 50%);
-  border-color: #a77a18;
+  border-color: var(--sphingo);
 }
 
 .strip-key {
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: var(--soft);
 }
 
@@ -818,39 +1004,51 @@ figcaption .source,
   cursor: crosshair;
 }
 
-.figure.plate {
-  padding: 0;
+.figure.wide .rings {
+  width: min(100%, 42rem);
 }
 
-.figure.plate figcaption {
-  color: var(--granite);
+.ramp-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--soft);
 }
 
-.figure.plate figcaption b,
-.figure.plate .readout {
-  color: var(--saale-night);
+.ramp-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ramp-sw {
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem 2rem;
-  margin: 0 0 1rem;
+  margin: 0 0 1.4rem;
 }
 
 .stats dt {
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: var(--soft);
 }
 
 .stats dd {
   margin: 0.2rem 0 0;
   font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.6rem;
-  line-height: 1.2;
+  font-weight: 600;
+  font-size: 1.7rem;
+  font-stretch: 85%;
+  line-height: 1.15;
 }
 
 .winters li {
@@ -858,32 +1056,54 @@ figcaption .source,
   grid-template-columns: 3rem minmax(0, 1fr);
   align-items: center;
   gap: 0.2rem 0.8rem;
-  padding: 0.3rem 0;
+  padding: 0.35rem 0;
 }
 
 .w-year {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .w-bar {
   display: flex;
   height: 0.9rem;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease);
+}
+
+.is-in .w-bar {
+  transform: scaleX(1);
+}
+
+.is-in .winters li:nth-child(2) .w-bar {
+  transition-delay: 0.12s;
+}
+
+.is-in .winters li:nth-child(3) .w-bar {
+  transition-delay: 0.24s;
+}
+
+.is-in .winters li:nth-child(4) .w-bar {
+  transition-delay: 0.36s;
+}
+
+.is-in .winters li:nth-child(5) .w-bar {
+  transition-delay: 0.48s;
 }
 
 .w-before {
-  background: var(--c3);
+  background: var(--teal);
 }
 
 .w-after {
-  background: var(--c1);
+  background: var(--ice);
+  box-shadow: 0 0 12px rgba(207, 246, 250, 0.35);
 }
 
 .w-num {
   grid-column: 2;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--soft);
 }
 
@@ -892,21 +1112,24 @@ figcaption .source,
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 0.1rem 1.2rem;
-  padding: 0.7rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--rule);
+  transition: background 0.4s var(--ease);
+}
+
+.path li:hover {
+  background: linear-gradient(90deg, rgba(255, 107, 61, 0.07), transparent 70%);
 }
 
 .p-when {
   grid-row: span 2;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.78rem;
-  padding-top: 0.25rem;
-  color: var(--soft);
+  font-size: 0.85rem;
+  padding-top: 0.2rem;
+  color: var(--ember);
 }
 
 .p-where {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--soft);
 }
 
@@ -916,20 +1139,21 @@ figcaption .source,
 }
 
 .now div + div {
-  margin-top: 1.6rem;
+  margin-top: 1.8rem;
 }
 
 .now dt {
   font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.25rem;
+  font-weight: 650;
+  font-size: 1.4rem;
+  font-stretch: 90%;
 }
 
 .now dd {
   margin: 0.25rem 0 0;
 }
 
-/* Photographs used as part of the page. */
+/* Photographs. */
 .photo {
   margin: 2rem 0 0;
 }
@@ -941,42 +1165,43 @@ figcaption .source,
 }
 
 .photo figcaption {
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--soft);
 }
 
-/* Horizons: the only gradients, where the hour changes. */
+/* Horizons between tones: barely there on the dark. */
 .horizon {
-  height: 10vh;
+  height: 6vh;
 }
 
 .horizon-dusk {
-  background: linear-gradient(var(--rime), var(--dawn), var(--granite));
+  background: linear-gradient(var(--ink), var(--ink-2));
 }
 
 .horizon-night {
-  height: 8vh;
-  background: linear-gradient(var(--granite), #6b4a44 45%, var(--saale-night));
+  background: linear-gradient(var(--ink-2), rgba(224, 38, 58, 0.12) 50%, #070d0e);
 }
 
 /* Night. */
+.band {
+  position: relative;
+}
+
 .band .photo {
   margin: 0;
 }
 
 .band .photo img {
-  max-height: 72vh;
+  max-height: 78vh;
   object-fit: cover;
 }
 
 .band-note {
   margin: 0;
   padding: 1rem var(--gutter) 0;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--soft);
 }
 
@@ -987,20 +1212,63 @@ figcaption .source,
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 1.6rem;
-  font-size: 1.15rem;
+  gap: 0.6rem 1.8rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  font-stretch: 85%;
+}
+
+.contact a {
+  text-decoration: none;
+  border-bottom: 2px solid var(--ember);
+  padding-bottom: 0.1rem;
 }
 
 .footer {
   padding: 2rem var(--gutter) 3rem;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--soft);
 }
 
 .footer p {
   margin: 0;
+}
+
+/* Reduced motion: everything still, everything visible. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .sitemap .river,
+  .transloc .move {
+    stroke-dashoffset: 0;
+  }
+
+  .w-bar {
+    transform: none;
+  }
+
+  .matrix tbody tr,
+  .pipeline li,
+  .sitemap .site,
+  .sitemap .garden {
+    opacity: 1;
+  }
 }
 
 /* Phones. */
@@ -1009,14 +1277,15 @@ figcaption .source,
     font-size: 1.0625rem;
   }
 
-  h1 {
-    font-size: 2.75rem;
-  }
-
   .hero {
     min-height: auto;
     padding-top: 5.4rem;
     justify-content: flex-start;
+  }
+
+  .hero-text {
+    order: -1;
+    margin-bottom: 1.2rem;
   }
 
   .nav {
@@ -1036,7 +1305,7 @@ figcaption .source,
     position: relative;
     inset: auto;
     display: block;
-    height: 52svh;
+    height: 40svh;
   }
 
   .fig-caption {
@@ -1050,12 +1319,13 @@ figcaption .source,
     gap: 1.2rem;
   }
 
-  .section-aside {
-    grid-column: 1;
+  .section h2 {
+    order: -2;
   }
 
-  .section h2 {
-    font-size: 1.8rem;
+  .section-aside {
+    grid-column: 1;
+    order: -1;
   }
 
   .lane {
@@ -1077,74 +1347,6 @@ figcaption .source,
   .p-when {
     grid-row: auto;
   }
-}
-
-/* Audit additions. */
-.scroll-x {
-  overflow-x: auto;
-}
-
-.sitemap .north path {
-  fill: var(--saale-night);
-}
-
-.ramp-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem 0.8rem;
-  margin-top: 0.4rem;
-  font-family: var(--data);
-  font-stretch: 90%;
-  font-size: 0.75rem;
-  color: var(--granite);
-}
-
-.ramp-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.ramp-sw {
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 1px solid var(--frost);
-}
-
-[data-tone='dusk'] .section-aside {
-  max-width: 15rem;
-}
-
-@media (min-width: 1100px) {
-  .figure.wide {
-    width: calc(100% + 3rem + 18rem);
-    max-width: 60rem;
-  }
-
-  .figure.wide .rings {
-    width: min(100%, 42rem);
-  }
-}
-
-@media (max-width: 720px) {
-  .hero-text {
-    order: -1;
-    margin-bottom: 1.2rem;
-  }
-
-  .network {
-    height: 38svh;
-  }
-
-  .section h2 {
-    order: -2;
-  }
-
-  .section-aside {
-    order: -1;
-  }
 
   .matrix-wrap {
     -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
@@ -1159,5 +1361,9 @@ figcaption .source,
 
   .transloc {
     min-width: 34rem;
+  }
+
+  .contact {
+    font-size: 1.3rem;
   }
 }
