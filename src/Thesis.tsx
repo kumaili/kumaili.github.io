@@ -65,7 +65,7 @@ const MARK_LABEL: Record<Mark, string> = {
 
 export function StudyMatrix() {
   return (
-    <figure className="figure">
+    <figure className="figure" data-reveal>
       <div className="matrix-wrap">
         <table className="matrix">
           <thead>
@@ -108,7 +108,7 @@ export function StudyMatrix() {
 // Schematic of the field sites on the Saale in Jena. Positions approximate; distances from the thesis.
 export function SiteMap() {
   return (
-    <figure className="figure plate">
+    <figure className="figure" data-reveal>
       <svg viewBox="0 0 320 300" className="sitemap" role="img" aria-labelledby="sitemap-t">
         <title id="sitemap-t">
           Schematic of the field sites along the river Saale in Jena: four wild populations, 0.6 to 3.1 km apart, and two
@@ -178,7 +178,7 @@ export function SiteMap() {
 // The reciprocal translocation, as a timeline with the crossing of soils and sites.
 export function Translocation() {
   return (
-    <figure className="figure">
+    <figure className="figure" data-reveal>
       <div className="scroll-x">
       <svg viewBox="0 0 600 180" className="transloc" role="img" aria-labelledby="tl-t">
         <title id="tl-t">
@@ -252,7 +252,7 @@ export function Translocation() {
 // The chamber programme: autumn, a short cold winter, spring, and a control without winter.
 export function ChamberProgramme() {
   return (
-    <figure className="figure">
+    <figure className="figure" data-reveal>
       <div className="programme" role="img" aria-label="Chamber programme: autumn for two weeks, then a two-week winter, then spring; a static control stays in autumn conditions.">
         <div className="lane">
           <span className="stage autumn">
@@ -296,7 +296,7 @@ export function Pipeline() {
     { t: 'Models', d: 'mixed, Bayesian and meta-analysis' },
   ]
   return (
-    <figure className="figure">
+    <figure className="figure" data-reveal>
       <ol className="pipeline">
         {steps.map((s) => (
           <li key={s.t}>

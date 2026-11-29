@@ -92,3 +92,14 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - **Fig. 3:** CG moved off the river, north arrow added, chemotype key spelled out.
 - **Fig. 8 caption** notes that all five sampled winters had fewer frost hours than the 1961–1990 average.
 - **Night horizon** without the brown smear; a smaller *Preglow* in Next.
+
+## Revision 5: After dark (owner's choice)
+- **Identity:** no label. "I make messy data from living systems usable: leaves, soils, genomes and climate."
+- **AI framing removed:** no Work lede about AI agents; the Claude Code plugin is dropped from Work.
+- **Palette** from the night photos: ink #0b1416, paper #ede6da, soft #9fb0ae, ember #ff6b3d (links), vermilion #e0263a (decoration only), cyan #4fd1e0, ice #cff6fa, Sphingomonas #e0a526. Contrast on ink: paper 15.0, soft 8.3, ember 6.6, cyan 10.2.
+- **Type:** Bricolage Grotesque (display and small labels, width 75–100) + Newsreader (text, optical sizes, italics for genera).
+- **Motion** (all off under prefers-reduced-motion):
+  - **Hero:** glowing nodes, light pulses travelling along strong links, a fading ember cursor trail, and two ambient light blooms drifting slowly.
+  - **Name:** settles from wide and blurred to narrow and sharp.
+  - **Reveal:** headings, figures and photos come into focus once from a blur.
+  - **Figures:** the river draws itself; the translocation moves trace; matrix rows and pipeline steps light up in turn; winter bars grow; the frost rings grow outward from 1961 to 2025.
