@@ -190,8 +190,8 @@ export default function App() {
 
           <Section id="climate" title="Climate">
             <p className="lede">
-              My thesis asked not only how cold a winter was, but when the cold came. Underneath it are 65 winters of
-              hourly temperature for Jena, from climate reanalysis.
+              For my thesis I needed more than how cold each winter was. I needed to know when the cold came. So I
+              pulled 65 winters of hourly temperature for Jena from a climate reanalysis.
             </p>
             <FrostRings />
             <dl className="stats">
@@ -208,9 +208,10 @@ export default function App() {
             </dl>
             <StudyWinters />
             <p>
-              Climate runs through my work: an M.Sc. thesis on how populations respond to short-term climate variability,
-              with the Max Planck Institute for Biogeochemistry; a talk on climate-driven ecological change at ASM
-              Microbe 2024; and a certificate in global energy and climate policy from the University of London.
+              Climate keeps coming back in my work. My M.Sc. thesis, with the Max Planck Institute for Biogeochemistry,
+              looked at how populations respond to short swings in climate. In 2024 I gave a talk at ASM Microbe on
+              climate-driven ecological change, and I hold a certificate in global energy and climate policy from the
+              University of London.
             </p>
           </Section>
 
@@ -269,8 +270,8 @@ export default function App() {
           <h2 id="contact-h">Contact</h2>
           <div className="section-body">
             <p>
-              I’m looking for work in data, microbial ecology, or food and climate systems, in Germany or elsewhere in
-              the EU. Based in Jena.
+              I’m looking for work with data, ideally on food, feed or climate, in Germany or elsewhere in the EU. I live
+              in Jena.
             </p>
             <ul className="contact">
               {person.email && (

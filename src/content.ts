@@ -3,7 +3,7 @@
 export const person = {
   name: 'Syed Ali Komail Raza',
   intro:
-    'I make messy data from living systems usable: leaves, soils, genomes and climate. My PhD followed the bacteria on wild Arabidopsis through five winters in Jena. Next I want to work on animal feed, soil carbon and food systems.',
+    'I take messy data from complicated systems and turn it into something people can use. My PhD followed the bacteria on wild Arabidopsis through five winters in Jena. Along the way I built software for a packaging manufacturer and worked through a whole human genome. Next I’d like to work on animal feed and soil carbon.',
   linkedin: 'https://www.linkedin.com/in/kumaili',
   github: 'https://github.com/kumaili',
   vsco: 'https://vsco.co/kumaili/gallery',
@@ -23,33 +23,33 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: 'Quoting system for a packaging manufacturer',
-    what: 'A paid freelance project. I moved every costing rate out of separate Excel sheets into one rate book with sources and dates, then automated the calculation from a box size to a price, a quote and a production plan. About 1,500 automated tests check it against the client’s own spreadsheets.',
+    what: 'Paid freelance work. The costing rates lived in separate Excel sheets, so I pulled them into one rate book with a source and a date for every number. Now you enter a box size and get back a price, a quote and a production plan. About 1,500 automated tests check the results against the client’s own spreadsheets.',
     stack: 'Python, FastAPI, SQLite',
     note: 'The code belongs to the client.',
   },
   {
     title: 'Human whole-genome analysis',
-    what: 'A personal project: a whole human genome, from a 94 GB alignment file to population structure. I merged it with the 1000 Genomes reference panel, ran genome-wide PCA and ADMIXTURE, and annotated variants against gnomAD, ClinVar and dbNSFP, building the tools from source on an ARM machine.',
+    what: 'A side project. I started with a 94 GB alignment file for one human genome and worked through to population structure. I merged it with the 1000 Genomes reference panel, ran PCA and ADMIXTURE across the genome, and annotated the variants against gnomAD, ClinVar and dbNSFP. The tools had to be built from source on an ARM machine.',
     stack: 'bcftools, samtools, PLINK2, ADMIXTURE, Python',
     note: 'Methods only; the data stay private.',
   },
   {
     title: 'Murmur',
-    what: 'Private transcription for macOS. Audio never leaves the machine; summaries and chat run on a local language model.',
+    what: 'A transcription app for macOS that keeps your audio on your own computer. The summaries and the chat run on a local language model too.',
     stack: 'Swift, SwiftUI, whisper.cpp, Ollama',
     href: 'https://github.com/kumaili/murmur',
     linkText: 'Code',
   },
   {
     title: 'Macroscope',
-    what: 'A tool for exploring aggregated human-mobility data: flows, communities, anomalies and their likely causes, on a synthetic city.',
+    what: 'For exploring how people move around a city, using aggregated data on a synthetic one. It shows where the flows go, which areas hang together, and when something unusual happens and what probably caused it.',
     stack: 'Python, DuckDB, FastAPI, React, deck.gl',
     href: 'https://github.com/kumaili/macroscope',
     linkText: 'Code',
   },
   {
     title: 'When Networks Die',
-    what: 'An interactive map of 5,000 years of trade networks: how connected civilisations grew, collapsed and reconnected.',
+    what: 'A map of 5,000 years of trade networks. You can watch civilisations link up, fall apart and find each other again.',
     stack: 'JavaScript',
     href: 'https://plantmicrobiosis.github.io/networks-die/',
     linkText: 'Open the map',
@@ -58,7 +58,7 @@ export const projects: Project[] = [
 
 export const research = {
   summary: [
-    'My PhD, at Friedrich Schiller University Jena and the Max Planck Institute for Chemical Ecology, asked what shapes the bacteria and fungi on Arabidopsis leaves through winter: place, soil, climate or the plant’s own genes. The thesis was submitted in 2026.',
+    'I did my PhD at Friedrich Schiller University Jena and the Max Planck Institute for Chemical Ecology. It was about the bacteria and fungi that live on Arabidopsis leaves in winter, and what decides who ends up there. Is it where the plant grows, the soil, the weather, or the plant’s own genes? I submitted the thesis in 2026.',
     'I sequenced more than 1,000 plants across two Illumina runs and combined my data with three published studies. Much of the work was making those datasets comparable and catching what was wrong in them before it became a finding.',
     'One result: a group of bacteria around Sphingomonas, the yellow node at the top of this page, kept turning up together in four or five of six datasets.',
   ],
@@ -94,7 +94,7 @@ export const now = [
   },
   {
     topic: 'Soil carbon',
-    text: 'Whether soil keeps carbon or breathes it out depends largely on its microbes. I want to work on measuring it.',
+    text: 'Whether soil holds on to carbon or breathes it back out depends a lot on its microbes. I’d like to help measure that.',
   },
   {
     topic: 'Pakistan and Germany under stress',
