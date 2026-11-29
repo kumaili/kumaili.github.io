@@ -1,9 +1,9 @@
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/literata/opsz.css'
+import '@fontsource-variable/literata/opsz-italic.css'
+import '@fontsource-variable/martian-mono/wdth.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/spectral/400.css'
-import '@fontsource/spectral/400-italic.css'
-import '@fontsource/spectral/600.css'
-import '@fontsource/ibm-plex-mono/400.css'
 import './index.css'
 import App from './App.tsx'
 

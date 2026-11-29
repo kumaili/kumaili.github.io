@@ -1,20 +1,61 @@
+/* Palette: a Jena winter, from rime on cobbles to the Saale after dark. */
 :root {
-  --lichen: #edf1ea;
-  --ink: #1c2a21;
-  --ink-soft: #4a5a4f;
-  --chlorophyll: #3d6a34;
-  --sphingo: #d9a22a;
-  --frost: #9db6c1;
-  /* Night, sampled from the photograph Preglow. */
-  --night: #14181a;
-  --night-text: #e3e8e4;
-  --night-soft: #a9b5af;
-  --teal: #7fb9bf;
-  --ember: #e8885a;
-  --serif: 'Spectral', Georgia, serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --rime: #e6ecee;
+  --saale-night: #0e2126;
+  --granite: #353e43;
+  --frost: #a9bfc8;
+  --saale: #17616b;
+  --dawn: #e2b1a1;
+  --ember: #ee7a4e;
+  --sphingo: #e0a526;
+  --brick: #8a3320;
+  /* Cold to warm ramp for climate figures. */
+  --c1: #1e4d6b;
+  --c2: #3e7c9e;
+  --c3: #8db3c6;
+  --c4: #cfd1cb;
+  --c5: #d9a472;
+  --c6: #b8623a;
+  --c7: #8a3320;
+
+  --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --text: 'Literata Variable', Georgia, serif;
+  --data: 'Martian Mono Variable', ui-monospace, Menlo, monospace;
   --measure: 62ch;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+/* Three hours of the day. Same names, re-scoped per tone. */
+[data-tone='day'] {
+  --bg: var(--rime);
+  --fg: var(--saale-night);
+  --soft: var(--granite);
+  --link: var(--saale);
+  --rule: rgba(53, 62, 67, 0.22);
+  --focus: var(--saale);
+}
+
+[data-tone='dusk'] {
+  --bg: var(--granite);
+  --fg: var(--rime);
+  --soft: var(--frost);
+  --link: var(--dawn);
+  --rule: rgba(230, 236, 238, 0.2);
+  --focus: var(--dawn);
+}
+
+[data-tone='night'] {
+  --bg: var(--saale-night);
+  --fg: var(--rime);
+  --soft: var(--frost);
+  --link: var(--ember);
+  --rule: rgba(230, 236, 238, 0.16);
+  --focus: var(--ember);
+}
+
+[data-tone] {
+  background: var(--bg);
+  color: var(--fg);
 }
 
 *,
@@ -35,16 +76,16 @@ html {
 
 body {
   margin: 0;
-  background: var(--lichen);
-  color: var(--ink);
-  font-family: var(--serif);
+  background: var(--saale-night);
+  font-family: var(--text);
+  font-optical-sizing: auto;
   font-size: 1.125rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--chlorophyll);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
@@ -54,15 +95,22 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--sphingo);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
-.mono {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.01em;
-  color: var(--ink-soft);
+i,
+em {
+  font-style: italic;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip {
@@ -74,8 +122,56 @@ a:hover {
   left: 1rem;
   top: 1rem;
   z-index: 10;
-  background: var(--lichen);
+  background: var(--rime);
+  color: var(--saale-night);
   padding: 0.4rem 0.8rem;
+}
+
+/* Width is temperature: cold contracts. */
+.cold {
+  font-stretch: 75%;
+}
+
+.warm {
+  font-stretch: 112.5%;
+}
+
+.mono,
+.label,
+.tag,
+.nav,
+figcaption .source,
+.readout {
+  font-family: var(--data);
+  font-stretch: 90%;
+}
+
+.mono {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+
+/* Evidence tags: the border says what kind of figure it is. */
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  vertical-align: 0.1em;
+  border: 1px solid currentColor;
+}
+
+.tag-measured {
+  border-style: solid;
+}
+
+.tag-design {
+  border-style: double;
+  border-width: 3px;
+}
+
+.tag-illustrative {
+  border-style: dashed;
 }
 
 /* Hero: Fig. 1 fills the screen; the name sits low on the left. */
@@ -112,14 +208,15 @@ a:hover {
   right: var(--gutter);
   bottom: clamp(2rem, 6vh, 4rem);
   max-width: 34ch;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--soft);
 }
 
 .fig-label {
-  color: var(--ink);
+  color: var(--fg);
 }
 
 .legend {
@@ -127,7 +224,7 @@ a:hover {
   flex-direction: column;
   gap: 0.15rem;
   margin: 0.6rem 0;
-  font-family: var(--serif);
+  font-family: var(--text);
   font-size: 0.85rem;
 }
 
@@ -147,7 +244,7 @@ a:hover {
 .key-edge {
   width: 1.4rem;
   height: 1px;
-  background: rgba(61, 106, 52, 0.6);
+  background: var(--saale);
 }
 
 .key-edge.strong {
@@ -156,7 +253,7 @@ a:hover {
 
 .fig-status {
   display: block;
-  color: var(--ink);
+  color: var(--fg);
 }
 
 .nav {
@@ -164,18 +261,19 @@ a:hover {
   top: var(--gutter);
   right: var(--gutter);
   display: flex;
-  gap: 1.4rem;
-  font-family: var(--mono);
-  font-size: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 1.3rem;
+  font-size: 0.78rem;
 }
 
 .nav a {
-  color: var(--ink);
+  color: var(--fg);
   text-decoration: none;
 }
 
 .nav a:hover {
-  color: var(--chlorophyll);
+  color: var(--link);
   text-decoration: underline;
 }
 
@@ -185,13 +283,37 @@ a:hover {
   pointer-events: none;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+}
+
+/* The name freezes once: from normal width to Archivo's narrowest. */
 h1 {
   margin: 0 0 1rem;
-  font-weight: 400;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  max-width: 12ch;
+  font-weight: 650;
+  font-size: 4.25rem;
+  font-stretch: 62%;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  max-width: 10ch;
+  animation: freeze 1.2s ease-out 0.2s both;
+}
+
+@keyframes freeze {
+  from {
+    font-stretch: 100%;
+  }
+  to {
+    font-stretch: 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 {
+    animation: none;
+  }
 }
 
 .intro {
@@ -211,15 +333,28 @@ main {
   grid-template-columns: minmax(8rem, 12rem) minmax(0, var(--measure));
   gap: 1rem 3rem;
   padding: clamp(3rem, 8vh, 5rem) 0;
-  border-top: 1px solid var(--frost);
+  border-top: 1px solid var(--rule);
+}
+
+[data-tone='dusk'] > .section,
+.contact-section {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  border-top: 0;
 }
 
 .section h2 {
   margin: 0;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 2rem;
+  font-stretch: 75%;
   line-height: 1.1;
   align-self: start;
+}
+
+.section-body,
+.section-aside {
+  min-width: 0;
 }
 
 .section-body > :first-child {
@@ -263,9 +398,21 @@ main {
   font-size: 1.2rem;
 }
 
+.key {
+  font-size: 0.95rem;
+  color: var(--soft);
+}
+
+.key .tag {
+  margin-right: 0.2rem;
+}
+
 .projects,
 .papers,
-.contact {
+.contact,
+.winters,
+.pipeline,
+.path {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -273,7 +420,7 @@ main {
 
 .project {
   padding: 1rem 0 1.1rem;
-  border-bottom: 1px solid rgba(157, 182, 193, 0.6);
+  border-bottom: 1px solid var(--rule);
 }
 
 .project h3 {
@@ -286,16 +433,15 @@ main {
   margin: 0 0 0.6rem;
 }
 
-/* Specimen-label metadata: fixed fields in a hairline box. */
+/* Specimen-label metadata. */
 .label {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
   margin: 0;
   max-width: 34rem;
-  border: 1px solid rgba(74, 90, 79, 0.45);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  line-height: 1.45;
+  border: 1px solid var(--rule);
+  font-size: 0.7rem;
+  line-height: 1.5;
 }
 
 .label dt,
@@ -305,13 +451,13 @@ main {
 }
 
 .label dt {
-  color: var(--ink-soft);
-  border-right: 1px solid rgba(74, 90, 79, 0.3);
+  color: var(--soft);
+  border-right: 1px solid var(--rule);
 }
 
 .label dt:not(:first-of-type),
 .label dt:not(:first-of-type) + dd {
-  border-top: 1px solid rgba(74, 90, 79, 0.3);
+  border-top: 1px solid var(--rule);
 }
 
 .sub {
@@ -330,6 +476,314 @@ main {
   font-style: italic;
 }
 
+/* Figures. A plate is the light ground figures sit on. */
+.figure {
+  margin: 2.2rem 0 2.4rem;
+}
+
+.plate {
+  background: var(--rime);
+  color: var(--saale-night);
+}
+
+.figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.figure figcaption b {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.figure figcaption .tag {
+  margin-right: 0.35rem;
+}
+
+figcaption .source,
+.readout {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+}
+
+.readout {
+  color: var(--fg);
+}
+
+/* Study matrix. */
+.matrix-wrap {
+  overflow-x: auto;
+}
+
+.matrix {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.matrix th,
+.matrix td {
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.matrix thead th {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  font-stretch: 85%;
+  border-bottom: 2px solid var(--fg);
+}
+
+.matrix tbody th {
+  font-family: var(--display);
+  font-weight: 600;
+  font-stretch: 85%;
+  white-space: nowrap;
+}
+
+.mk {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-right: 0.4rem;
+  vertical-align: 0;
+  border-radius: 50%;
+}
+
+.mk-v {
+  background: var(--saale);
+}
+
+.mk-o {
+  border: 1.5px solid var(--saale);
+}
+
+.mk-f {
+  height: 2px;
+  border-radius: 0;
+  vertical-align: 0.25em;
+  background: var(--soft);
+}
+
+/* Site map. */
+.sitemap {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.8rem;
+}
+
+.sitemap .river {
+  fill: none;
+  stroke: var(--c3);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.sitemap .river-label {
+  font-family: var(--text);
+  font-style: italic;
+  font-size: 11px;
+  fill: var(--c2);
+}
+
+.sitemap text {
+  font-family: var(--data);
+  font-size: 10px;
+  fill: var(--saale-night);
+}
+
+.sitemap .chem-a {
+  fill: var(--saale-night);
+}
+
+.sitemap .chem-b {
+  fill: var(--rime);
+  stroke: var(--saale-night);
+  stroke-width: 1.5;
+}
+
+.sitemap .garden rect {
+  fill: var(--sphingo);
+  stroke: var(--saale-night);
+  stroke-width: 1;
+}
+
+.sitemap .garden line {
+  stroke: var(--saale-night);
+}
+
+.sitemap .link {
+  stroke: var(--granite);
+  stroke-dasharray: 3 3;
+}
+
+.sitemap .dist {
+  font-size: 9px;
+  fill: var(--granite);
+}
+
+.sitemap .scale line {
+  stroke: var(--saale-night);
+  stroke-width: 2;
+}
+
+.key-a,
+.key-b {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  vertical-align: -0.02em;
+}
+
+.key-a {
+  background: currentColor;
+}
+
+.key-b {
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+/* Translocation. */
+.transloc {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.transloc text {
+  font-family: var(--data);
+  font-size: 10px;
+  fill: var(--fg);
+}
+
+.transloc .lab {
+  font-size: 10px;
+}
+
+.transloc .soil-cg {
+  fill: var(--sphingo);
+}
+
+.transloc .soil-mg {
+  fill: var(--saale);
+}
+
+.transloc .move {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.2;
+}
+
+.transloc .garden-box rect {
+  fill: none;
+  stroke: var(--fg);
+}
+
+.transloc .axis,
+.transloc .tick line {
+  stroke: var(--fg);
+}
+
+.transloc .note {
+  fill: var(--soft);
+}
+
+/* Chamber programme. */
+.programme {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 0.4rem;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.6rem;
+  line-height: 1.35;
+}
+
+.stage b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.stage.autumn {
+  background: var(--c5);
+  color: var(--saale-night);
+}
+
+.stage.winter {
+  background: var(--c1);
+  color: var(--rime);
+}
+
+.stage.spring {
+  background: var(--c4);
+  color: var(--saale-night);
+}
+
+.stage.static {
+  grid-column: span 2;
+  background: transparent;
+  border: 1px dashed var(--c6);
+}
+
+.stage.ghost {
+  visibility: hidden;
+}
+
+/* Pipeline. */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0;
+  counter-reset: step;
+  border-top: 2px solid var(--fg);
+}
+
+.pipeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.7rem 0.7rem 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.pipeline li b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pipeline li:nth-child(6) b {
+  background: var(--sphingo);
+  color: var(--saale-night);
+  padding: 0 0.25rem;
+  align-self: flex-start;
+}
+
 /* Six-dataset strip. */
 .strip-row {
   display: flex;
@@ -345,7 +799,7 @@ main {
 .cell {
   width: 1rem;
   height: 1rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--fg);
 }
 
 .cell-full {
@@ -359,11 +813,115 @@ main {
 }
 
 .strip-key {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--ink-soft);
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.7rem;
+  color: var(--soft);
 }
 
+/* Climate. */
+.rings {
+  display: block;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  cursor: crosshair;
+}
+
+.figure.plate {
+  padding: 1rem;
+}
+
+.figure.plate figcaption {
+  color: var(--granite);
+}
+
+.figure.plate figcaption b,
+.figure.plate .readout {
+  color: var(--saale-night);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 0 0 1rem;
+}
+
+.stats dt {
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.7rem;
+  color: var(--soft);
+}
+
+.stats dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.winters li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.2rem 0.8rem;
+  padding: 0.3rem 0;
+}
+
+.w-year {
+  font-family: var(--display);
+  font-weight: 600;
+  font-stretch: 85%;
+}
+
+.w-bar {
+  display: flex;
+  height: 0.9rem;
+}
+
+.w-before {
+  background: var(--c3);
+}
+
+.w-after {
+  background: var(--c1);
+}
+
+.w-num {
+  grid-column: 2;
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.68rem;
+  color: var(--soft);
+}
+
+/* Path. */
+.path li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.1rem 1.2rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.p-when {
+  grid-row: span 2;
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.72rem;
+  padding-top: 0.25rem;
+  color: var(--soft);
+}
+
+.p-where {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+/* Next. */
 .now {
   margin: 0;
 }
@@ -373,8 +931,9 @@ main {
 }
 
 .now dt {
+  font-family: var(--display);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .now dd {
@@ -394,30 +953,25 @@ main {
 
 .photo figcaption {
   margin-top: 0.45rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--soft);
 }
 
-/* Night: from the photo band to the end, the page takes the palette of Preglow. */
-.night {
-  background: var(--night);
-  color: var(--night-text);
-  padding: 0 var(--gutter);
+/* Horizons: the only gradients, where the hour changes. */
+.horizon {
+  height: 12vh;
 }
 
-.night a {
-  color: var(--teal);
+.horizon-dusk {
+  background: linear-gradient(var(--rime), var(--dawn), var(--granite));
 }
 
-.night :focus-visible {
-  outline-color: var(--ember);
+.horizon-night {
+  background: linear-gradient(var(--granite), rgba(238, 122, 78, 0.3) 50%, var(--saale-night));
 }
 
-.band {
-  margin: 0 calc(-1 * var(--gutter));
-}
-
+/* Night. */
 .band .photo {
   margin: 0;
 }
@@ -430,13 +984,13 @@ main {
 .band-note {
   margin: 0;
   padding: 1rem var(--gutter) 0;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--night-soft);
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.72rem;
+  color: var(--soft);
 }
 
 .contact-section {
-  border-top: 0;
   margin-top: clamp(1rem, 4vh, 2.5rem);
 }
 
@@ -448,33 +1002,38 @@ main {
 }
 
 .footer {
-  padding: 2rem 0 3rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--night-soft);
+  padding: 2rem var(--gutter) 3rem;
+  font-family: var(--data);
+  font-stretch: 90%;
+  font-size: 0.68rem;
+  color: var(--soft);
 }
 
 .footer p {
   margin: 0;
 }
 
-/* Phones: Fig. 1 gets its own band; headings stack over content. */
+/* Phones. */
 @media (max-width: 720px) {
   body {
     font-size: 1.0625rem;
   }
 
+  h1 {
+    font-size: 2.75rem;
+  }
+
   .hero {
     min-height: auto;
-    padding-top: 3.25rem;
+    padding-top: 4.2rem;
     justify-content: flex-start;
   }
 
   .nav {
     left: var(--gutter);
     right: var(--gutter);
-    flex-wrap: wrap;
-    gap: 0.35rem 1.1rem;
+    justify-content: flex-start;
+    gap: 0.35rem 1rem;
   }
 
   .fig {
@@ -497,7 +1056,7 @@ main {
   }
 
   .section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.2rem;
   }
 
@@ -506,6 +1065,26 @@ main {
   }
 
   .section h2 {
-    font-size: 1.7rem;
+    font-size: 1.8rem;
+  }
+
+  .lane {
+    grid-template-columns: 1fr;
+  }
+
+  .stage.static {
+    grid-column: auto;
+  }
+
+  .stage.ghost {
+    display: none;
+  }
+
+  .path li {
+    grid-template-columns: 1fr;
+  }
+
+  .p-when {
+    grid-row: auto;
   }
 }
