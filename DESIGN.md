@@ -1,6 +1,6 @@
 # Design plan: kumaili.github.io
 
-**Subject:** Syed Ali Komail Raza is a microbial ecologist whose PhD followed leaf bacteria through winter, and who now builds data pipelines and software.
+**Subject:** Syed Ali Komail Raza works with messy data from complicated systems. Their PhD followed leaf bacteria through winter, and they now build data pipelines and software.
 **Audience:** hiring managers, PIs and collaborators arriving from a CV or LinkedIn.
 **Job:** in 30 seconds, show who they are, what they can build, and what they care about, with links to the evidence.
 
@@ -50,3 +50,64 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - **No eyebrow labels:** none in caps, no numbered markers.
 - **One motion moment:** the network. Sections don't animate in. With reduced motion, the network is drawn once, still.
 - **The palette comes from the subject** (a leaf in winter plus a pigmented bacterium), not a stock combination.
+
+## Revision 2 (after an outside design critique)
+- **Hero is now "Fig. 1":** a labelled figure with a legend, faint module outlines and two link strengths. The two competing instructions became one caption, and a halo keeps nodes off the *Sphingomonas* label.
+- **Six-dataset strip in Research:** four filled cells, one half-filled and one empty, showing "four or five of six".
+- **Three columns from 1100 px:** a pinned heading, a 62ch text column, and a margin column holding the photographs.
+- **Project metadata as specimen labels:** fixed fields (Built with / Link / Note) in a hairline box, set in IBM Plex Mono.
+- **IBM Plex Mono replaces Plex Sans Condensed** for all technical text.
+- **Night palette from the photo band to the end,** sampled from *Preglow*: #14181a, teal #7fb9bf, ember #e8885a. All text contrast is 5.5:1 or higher.
+- **Plainer copy:** "Now" became "Next", with plain topic names; footer place line removed.
+- **Watermarks cropped** off *Preglow* and *Weed*.
+
+## Revision 3: thesis, climate, path; new type and palette
+- **Type, three variable faces:**
+  - Archivo (display, width axis);
+  - Literata (text and genus italics);
+  - Martian Mono (data).
+- **Signature move:** width is temperature. The name "freezes" from 100% to 62% width; cold labels are condensed, warm ones wide.
+- **Palette:** rime #e6ecee, Saale night #0e2126, granite #353e43, frost #a9bfc8, Saale #17616b, dawn #e2b1a1, ember #ee7a4e, Sphingomonas #e0a526, brick #8a3320. Cold–warm ramp #1e4d6b to #8a3320.
+- **Tones:** day (Work, Thesis, Climate, Path) → dusk (Next) → night (photo and Contact), with gradient horizons only between tones.
+- **Evidence tags** by border: solid = measured, double = study design, dashed = illustrative.
+- **Thesis figures,** design facts only:
+  - a matrix of the four studies;
+  - a schematic site map;
+  - the translocation timeline;
+  - the chamber programme;
+  - the pipeline.
+- **Climate figures** from ERA5-Land hourly 2 m temperature at 51.0 N 11.5 E, computed 2026-11-29:
+  - frost rings, 65 winters, 15 Oct to 20 Mar;
+  - frost hours before and after 1 January for 2019–2023;
+  - December–February means: −0.2 °C (1961–90), 1.3 °C (1996–2025).
+- **Left out at the owner's request:** the urban-design studies and the microbial dark-matter review.
+
+## Revision 4: fixes from an outside visual audit
+- **Fig. 4:** date labels no longer collide; on phones the figure scrolls sideways instead of shrinking to 5 px text.
+- **Fig. 1:** nodes and edges are stronger (node #6f93a1, edges at 45%), and four genera are named at rest. The hint reads "Point at or tap".
+- **Phones:** the name and intro come before the figure.
+- **Fig. 7:** smaller radius (no clipping), October label, year labels 1961/1980/2000/2025, thin gold rims on the sampled winters, a five-step colour key, and tap support. Wide on desktop.
+- **Width means temperature only:** headings and table heads are back to 100%; no width classes on Literata text; one explanation in the figure key.
+- **Mono text has a 12 px floor;** plate captions are aligned; project labels are lighter; headings are clearer.
+- **Fig. 3:** CG moved off the river, north arrow added, chemotype key spelled out.
+- **Fig. 8 caption** notes that all five sampled winters had fewer frost hours than the 1961–1990 average.
+- **Night horizon** without the brown smear; a smaller *Preglow* in Next.
+
+## Revision 5: After dark (owner's choice)
+- **Identity:** no label. "I make messy data from living systems usable: leaves, soils, genomes and climate."
+- **AI framing removed:** no Work lede about AI agents; the Claude Code plugin is dropped from Work.
+- **Palette** from the night photos: ink #0b1416, paper #ede6da, soft #9fb0ae, ember #ff6b3d (links), vermilion #e0263a (decoration only), cyan #4fd1e0, ice #cff6fa, Sphingomonas #e0a526. Contrast on ink: paper 15.0, soft 8.3, ember 6.6, cyan 10.2.
+- **Type:** Bricolage Grotesque (display and small labels, width 75–100) + Newsreader (text, optical sizes, italics for genera).
+- **Motion** (all off under prefers-reduced-motion):
+  - **Hero:** glowing nodes, light pulses travelling along strong links, a fading ember cursor trail, and two ambient light blooms drifting slowly.
+  - **Name:** the Urdu name is written in ember above the Latin one, then fades.
+  - **Reveal:** headings, figures and photos come into focus once from a blur.
+  - **Figures:** the river draws itself; the translocation moves trace; matrix rows and pipeline steps light up in turn; winter bars grow; the frost rings grow outward from 1961 to 2025.
+
+## Revision 6: the name in Nastaliq
+
+- The Latin name sits on one line in dark yellow (the Sphingomonas gold). Its letters arrive from the left, one after another, while the Urdu is written from the right; the size is capped so it never wraps.
+- In the space above it, سید علی کمیل رضا is written in Nastaliq in ember light, one word at a time, right to left. The ink runs along each letter behind a front that leans down to the left, the way Nastaliq falls; fresh ink burns pale and cools to ember; dots go on after each word's letters, as a writer adds them. The finished name rests for a moment, then blurs away. Pointing at or tapping the name writes it again.
+- An earlier try that walked a pen point along each letter's skeleton was dropped: branch order made hairlines and ascenders appear on their own, as stray streaks.
+- The face is Gulzar (SIL Open Font License). `tools/nastaliq_name.py` shapes it once with HarfBuzz, rasterises each word, takes the skeleton of the letters (the centreline) and the ink width along it, and separates dots from letter bodies by size. The result is `src/data/nastaliq.json` (about 29 kB), so visitors never download an Urdu font.
+- Reduced motion leaves the Urdu name out.
