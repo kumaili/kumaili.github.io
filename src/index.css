@@ -365,33 +365,33 @@ h1 {
   line-height: 0.9;
   letter-spacing: -0.02em;
   max-width: 9ch;
-  animation: settle 1.6s var(--ease) 1.5s both;
 }
 
-/* The name in Nastaliq, written right to left: an ember trace, then ink. */
+/* The name in Nastaliq under the Latin one: it writes itself right to left
+   in a hot ember line, then glows. */
 .nastaliq {
   display: block;
-  width: clamp(16rem, 36vw, 29rem);
+  width: clamp(11rem, 21vw, 16.5rem);
   height: auto;
-  margin: 0 0 1.4rem;
+  margin: -0.2rem 0 1.3rem;
   overflow: visible;
   pointer-events: auto;
-  filter: drop-shadow(0 0 22px rgba(255, 107, 61, 0.22));
+  filter: drop-shadow(0 0 6px rgba(255, 107, 61, 0.55)) drop-shadow(0 0 22px rgba(255, 107, 61, 0.35));
   -webkit-tap-highlight-color: transparent;
 }
 
 .nastaliq path {
-  fill: var(--paper);
+  fill: var(--ember);
   fill-opacity: 0;
-  stroke: var(--ember);
-  stroke-width: 24;
+  stroke: #ffd7c2;
+  stroke-width: 28;
   stroke-linejoin: round;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation:
     trace 0.55s cubic-bezier(0.45, 0, 0.3, 1) var(--d) forwards,
-    ink 0.8s ease-out calc(var(--d) + 0.38s) forwards;
+    glow 0.9s ease-out calc(var(--d) + 0.35s) forwards;
 }
 
 @keyframes trace {
@@ -400,25 +400,10 @@ h1 {
   }
 }
 
-@keyframes ink {
+@keyframes glow {
   to {
     fill-opacity: 1;
     stroke-opacity: 0;
-  }
-}
-
-@keyframes settle {
-  from {
-    font-stretch: 100%;
-    opacity: 0;
-    filter: blur(12px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  to {
-    font-stretch: 75%;
   }
 }
 
@@ -427,7 +412,7 @@ h1 {
   font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   line-height: 1.5;
   max-width: 40ch;
-  animation: rise 1.2s var(--ease) 2.1s both;
+  animation: rise 1.2s var(--ease) 0.3s both;
 }
 
 @keyframes rise {
