@@ -1,3 +1,4 @@
+import Gallery from './Gallery'
 import Network from './Network'
 import { now, person, projects, research } from './content'
 
@@ -9,6 +10,7 @@ function Hero() {
         <a href="#work">Work</a>
         <a href="#research">Research</a>
         <a href="#now">Now</a>
+        <a href="#photographs">Photos</a>
         <a href="#contact">Contact</a>
       </nav>
       <div className="hero-text">
@@ -23,9 +25,9 @@ function Hero() {
   )
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, wide, children }: { id: string; title: string; wide?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-h`}>
+    <section id={id} className={wide ? 'section section-wide' : 'section'} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{title}</h2>
       <div className="section-body">{children}</div>
     </section>
@@ -90,6 +92,11 @@ export default function App() {
           </dl>
         </Section>
 
+        <Section id="photographs" title="Photographs" wide>
+          <p className="lede">Taken over the years on a Fujifilm X-Pro3. Tap one to see it larger.</p>
+          <Gallery />
+        </Section>
+
         <Section id="contact" title="Contact">
           <p>
             I’m looking for work in data, microbial ecology, or food and climate systems, in Germany or elsewhere in the
@@ -112,6 +119,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <p>{person.place}</p>
+        <p>Photographs © Syed Ali Komail Raza. Please ask before reusing them.</p>
       </footer>
     </>
   )

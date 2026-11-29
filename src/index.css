@@ -277,7 +277,7 @@ main {
 }
 
 .footer p {
-  margin: 0;
+  margin: 0 0 0.25rem;
 }
 
 /* Phones: stack headings over content; the network sits above the text. */
@@ -294,8 +294,9 @@ main {
 
   .nav {
     left: var(--gutter);
-    right: auto;
-    gap: 1.1rem;
+    right: var(--gutter);
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
   }
 
   .network {
@@ -317,4 +318,128 @@ main {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
+}
+
+/* Photographs: the one section that leaves the text column. */
+.section-wide {
+  grid-template-columns: 1fr;
+}
+
+.section-wide .section-body {
+  max-width: none;
+}
+
+.section-wide .lede {
+  max-width: var(--measure);
+}
+
+.gallery {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  columns: 3 260px;
+  column-gap: 1.25rem;
+}
+
+.gallery li {
+  break-inside: avoid;
+  margin: 0 0 1.25rem;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: zoom-in;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo:hover img {
+  opacity: 0.92;
+}
+
+.photo-title {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(28, 42, 33, 0.97);
+  color: var(--lichen);
+}
+
+.lightbox::backdrop {
+  background: rgba(28, 42, 33, 0.9);
+}
+
+.lightbox figure {
+  margin: 0;
+  height: calc(100dvh - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem var(--gutter) 0;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100% - 2.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox figcaption {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 60rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.lightbox-count {
+  font-family: var(--narrow);
+  font-size: 0.875rem;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 4.5rem;
+  align-items: center;
+}
+
+.lightbox-controls button {
+  font-family: var(--narrow);
+  font-size: 1rem;
+  color: var(--lichen);
+  background: transparent;
+  border: 1px solid rgba(237, 241, 234, 0.45);
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+
+.lightbox-controls button:hover {
+  border-color: var(--lichen);
 }
