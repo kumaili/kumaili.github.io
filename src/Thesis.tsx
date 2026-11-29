@@ -66,7 +66,7 @@ const MARK_LABEL: Record<Mark, string> = {
 export function StudyMatrix() {
   return (
     <figure className="figure" data-reveal>
-      <div className="matrix-wrap">
+      <div className="matrix-wrap" tabIndex={0} role="region" aria-label="Study design table (scrolls sideways on small screens)">
         <table className="matrix">
           <thead>
             <tr>

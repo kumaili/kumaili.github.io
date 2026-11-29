@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 // Elements marked data-reveal come into focus once, as they scroll into view:
 // from blurred and bright to sharp, like a long exposure settling.
-export function useReveal() {
+export function useReveal(dep?: unknown) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,7 +23,7 @@ export function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [dep])
 }
 
 // Runs a callback with progress 0..1 once the element first scrolls into view.

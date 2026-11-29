@@ -495,35 +495,6 @@ main {
   margin: 0;
 }
 
-@media (min-width: 1100px) {
-  .section {
-    grid-template-columns: 11rem minmax(0, var(--measure)) minmax(12rem, 1fr);
-  }
-
-  .section h2 {
-    position: sticky;
-    top: 2rem;
-  }
-
-  .section-aside {
-    position: sticky;
-    top: 2rem;
-    align-self: start;
-    max-width: 22rem;
-  }
-
-  .figure.wide {
-    width: calc(100% + 3rem + 18rem);
-    max-width: 60rem;
-  }
-}
-
-@media (max-width: 1099px) {
-  .section-aside {
-    grid-column: 2;
-    max-width: var(--measure);
-  }
-}
 
 [data-tone='dusk'] .section-aside {
   max-width: 15rem;
