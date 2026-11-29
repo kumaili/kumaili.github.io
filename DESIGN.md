@@ -50,3 +50,13 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - **No eyebrow labels:** none in caps, no numbered markers.
 - **One motion moment:** the network. Sections don't animate in. With reduced motion, the network is drawn once, still.
 - **The palette comes from the subject** (a leaf in winter plus a pigmented bacterium), not a stock combination.
+
+## Revision 2 (after an outside design critique)
+- **Hero is now "Fig. 1":** a labelled figure with a legend, faint module outlines and two link strengths. The two competing instructions became one caption, and a halo keeps nodes off the *Sphingomonas* label.
+- **Six-dataset strip in Research:** four filled cells, one half-filled and one empty, showing "four or five of six".
+- **Three columns from 1100 px:** a pinned heading, a 62ch text column, and a margin column holding the photographs.
+- **Project metadata as specimen labels:** fixed fields (Built with / Link / Note) in a hairline box, set in IBM Plex Mono.
+- **IBM Plex Mono replaces Plex Sans Condensed** for all technical text.
+- **Night palette from the photo band to the end,** sampled from *Preglow*: #14181a, teal #7fb9bf, ember #e8885a. All text contrast is 5.5:1 or higher.
+- **Plainer copy:** "Now" became "Next", with plain topic names; footer place line removed.
+- **Watermarks cropped** off *Preglow* and *Weed*.

@@ -1,38 +1,26 @@
 import Network from './Network'
 import { now, person, projects, research } from './content'
 
-function Hero() {
-  return (
-    <header className="hero">
-      <Network />
-      <nav className="nav" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#research">Research</a>
-        <a href="#now">Now</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div className="hero-text">
-        <h1>{person.name}</h1>
-        <p className="intro">{person.intro}</p>
-        <p className="caption">
-          Above: bacteria that rise and fall together on a leaf, drawn as a network like the ones in my thesis. The
-          genera are real leaf bacteria; the links are illustrative. Move to stir it.
-        </p>
-      </div>
-    </header>
-  )
-}
-
 const photo = (slug: string, size: number) => `${import.meta.env.BASE_URL}photos/${slug}-${size}.webp`
 
 // One of my own photographs, used as part of the page rather than in a gallery.
-function Photo({ slug, sizes, w, h, alt, title, className }: {
+function Photo({
+  slug,
+  sizes,
+  w,
+  h,
+  alt,
+  title,
+  caption,
+  className,
+}: {
   slug: string
   sizes: number[]
   w: number
   h: number
   alt: string
   title?: string
+  caption?: string
   className?: string
 }) {
   return (
@@ -40,28 +28,53 @@ function Photo({ slug, sizes, w, h, alt, title, className }: {
       <img
         src={photo(slug, sizes[0])}
         srcSet={sizes.map((s) => `${photo(slug, s)} ${s}w`).join(', ')}
-        sizes="(max-width: 720px) 100vw, 40vw"
+        sizes="(max-width: 720px) 100vw, 30vw"
         width={w}
         height={h}
         alt={alt}
         loading="lazy"
         decoding="async"
       />
-      {title && (
+      {(title || caption) && (
         <figcaption>
-          <i>{title}</i>
+          {title && <i>{title}</i>}
+          {title && caption && ': '}
+          {caption}
         </figcaption>
       )}
     </figure>
   )
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  aside,
+  children,
+}: {
+  id: string
+  title: string
+  aside?: React.ReactNode
+  children: React.ReactNode
+}) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{title}</h2>
       <div className="section-body">{children}</div>
+      {aside && <aside className="section-aside">{aside}</aside>}
     </section>
+  )
+}
+
+// Six squares, one per field dataset: where the Sphingomonas group recurred.
+function DatasetStrip() {
+  const cells = ['full', 'full', 'full', 'full', 'half', 'empty']
+  return (
+    <span className="strip" role="img" aria-label="Recurred in four or five of the six datasets">
+      {cells.map((c, i) => (
+        <span key={i} className={`cell cell-${c}`} />
+      ))}
+    </span>
   )
 }
 
@@ -71,77 +84,118 @@ export default function App() {
       <a className="skip" href="#work">
         Skip to content
       </a>
-      <Hero />
+      <header className="hero">
+        <Network />
+        <nav className="nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#research">Research</a>
+          <a href="#next">Next</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="hero-text">
+          <h1>{person.name}</h1>
+          <p className="intro">{person.intro}</p>
+        </div>
+      </header>
+
       <main>
         <Section id="work" title="Work">
-          <p className="lede">
-            I build most of my software by directing AI coding agents, then reviewing and testing what they write.
-          </p>
+          <p className="lede">I direct AI coding agents to write most of my software, then review and test what they write.</p>
           <ul className="projects">
             {projects.map((p) => (
               <li key={p.title} className="project">
                 <h3>{p.title}</h3>
                 <p>{p.what}</p>
-                <p className="meta">
-                  <span className="stack">{p.stack}</span>
-                  {p.href ? <a href={p.href}>{p.linkText}</a> : p.note && <span className="note">{p.note}</span>}
-                </p>
+                <dl className="label">
+                  <dt>Built with</dt>
+                  <dd>{p.stack}</dd>
+                  {p.href ? (
+                    <>
+                      <dt>Link</dt>
+                      <dd>
+                        <a href={p.href}>{p.linkText}</a>
+                      </dd>
+                    </>
+                  ) : (
+                    p.note && (
+                      <>
+                        <dt>Note</dt>
+                        <dd>{p.note}</dd>
+                      </>
+                    )
+                  )}
+                </dl>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section id="research" title="Research">
+        <Section
+          id="research"
+          title="Research"
+          aside={
+            <Photo
+              slug="weed"
+              sizes={[800, 1000]}
+              w={1000}
+              h={463}
+              title="Weed"
+              caption="a plant flowering between cobblestones"
+              alt="A small plant flowering in the moss between granite cobblestones."
+            />
+          }
+        >
           <p>{research.summary[0]}</p>
           <p>{research.summary[1]}</p>
           <p>
-            One result: a group of bacteria around <i>Sphingomonas</i>, the yellow node at the top of this page, kept
-            turning up together in four or five of six datasets.
+            One result: a group of bacteria around <i>Sphingomonas</i>, the yellow node in Fig. 1, kept turning up
+            together in four or five of six datasets.
           </p>
-          <Photo
-            slug="weed"
-            sizes={[800, 1000]}
-            w={1000}
-            h={498}
-            title="Weed"
-            alt="A small plant flowering in the moss between granite cobblestones."
-          />
+          <p className="strip-row">
+            <DatasetStrip />
+            <span className="strip-key">Six field datasets; filled where the group recurred.</span>
+          </p>
           <h3 className="sub">Papers</h3>
           <ul className="papers">
             {research.papers.map((p) => (
               <li key={p.title}>
                 <span className="paper-title">{p.title}</span>
-                <span className="meta">
+                <span className="mono">
                   {p.authors}. {p.venue}.
                 </span>
               </li>
             ))}
           </ul>
-          <p className="meta">{research.certification}</p>
+          <p className="mono">{research.certification}</p>
         </Section>
 
-        <Section id="now" title="Now">
-          <div className="now-wrap">
-            <dl className="now">
-              {now.map((n) => (
-                <div key={n.topic}>
-                  <dt>{n.topic}</dt>
-                  <dd>{n.text}</dd>
-                </div>
-              ))}
-            </dl>
+        <Section
+          id="next"
+          title="Next"
+          aside={
             <Photo
               slug="preglow"
               sizes={[800, 1600]}
               w={5616}
-              h={9984}
+              h={9135}
               title="Preglow"
+              caption="bare branches before sunrise"
               alt="Bare branches and the edge of a glass balcony in silhouette against an orange and teal sky before sunrise."
-              className="photo-tall"
             />
-          </div>
+          }
+        >
+          <dl className="now">
+            {now.map((n) => (
+              <div key={n.topic}>
+                <dt>{n.topic}</dt>
+                <dd>{n.text}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
+      </main>
 
+      <div className="night">
         <div className="band">
           <Photo
             slug="small-flowers"
@@ -151,37 +205,40 @@ export default function App() {
             alt="Thin stems with tiny white flowers against a dark background."
           />
           <p className="band-note">
-            I also take photographs. More on <a href={person.vsco}>VSCO</a>.
+            I photograph small plants and the night on a Fujifilm X-Pro3. More on <a href={person.vsco}>VSCO</a>.
           </p>
         </div>
 
-        <Section id="contact" title="Contact">
-          <p>
-            I’m looking for work in data, microbial ecology, or food and climate systems, in Germany or elsewhere in the
-            EU.
-          </p>
-          <ul className="contact">
-            {person.email && (
+        <section id="contact" className="section contact-section" aria-labelledby="contact-h">
+          <h2 id="contact-h">Contact</h2>
+          <div className="section-body">
+            <p>
+              I’m looking for work in data, microbial ecology, or food and climate systems, in Germany or elsewhere in
+              the EU. Based in Jena.
+            </p>
+            <ul className="contact">
+              {person.email && (
+                <li>
+                  <a href={`mailto:${person.email}`}>{person.email}</a>
+                </li>
+              )}
               <li>
-                <a href={`mailto:${person.email}`}>{person.email}</a>
+                <a href={person.linkedin}>LinkedIn</a>
               </li>
-            )}
-            <li>
-              <a href={person.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a href={person.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={person.vsco}>VSCO</a>
-            </li>
-          </ul>
-        </Section>
-      </main>
-      <footer className="footer">
-        <p>{person.place}</p>
-        <p>Photographs © Syed Ali Komail Raza. Please ask before reusing them.</p>
-      </footer>
+              <li>
+                <a href={person.github}>GitHub</a>
+              </li>
+              <li>
+                <a href={person.vsco}>VSCO</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <footer className="footer">
+          <p>Text and photographs © Syed Ali Komail Raza.</p>
+        </footer>
+      </div>
     </>
   )
 }

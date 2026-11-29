@@ -3,7 +3,7 @@
 export const person = {
   name: 'Syed Ali Komail Raza',
   intro:
-    "I'm a microbial ecologist who builds data pipelines and software. My PhD followed the bacteria on Arabidopsis leaves through winter. Next, I want to work on feed, carbon and food systems that hold up under stress.",
+    "I'm a microbial ecologist. I build data pipelines and software. My PhD followed the bacteria on Arabidopsis leaves through winter. Next I want to work on animal feed, soil carbon and food systems.",
   linkedin: 'https://www.linkedin.com/in/kumaili',
   github: 'https://github.com/kumaili',
   vsco: 'https://vsco.co/kumaili/gallery',
@@ -38,14 +38,14 @@ export const projects: Project[] = [
     what: 'Private transcription for macOS. Audio never leaves the machine; summaries and chat run on a local language model.',
     stack: 'Swift, SwiftUI, whisper.cpp, Ollama',
     href: 'https://github.com/kumaili/murmur',
-    linkText: 'Source on GitHub',
+    linkText: 'Code',
   },
   {
     title: 'Macroscope',
-    what: 'An instrument for exploring aggregated human-mobility data: flows, communities, anomalies and their likely causes, on a synthetic city.',
+    what: 'A tool for exploring aggregated human-mobility data: flows, communities, anomalies and their likely causes, on a synthetic city.',
     stack: 'Python, DuckDB, FastAPI, React, deck.gl',
     href: 'https://github.com/kumaili/macroscope',
-    linkText: 'Source on GitHub',
+    linkText: 'Code',
   },
   {
     title: 'When Networks Die',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     what: 'A Claude Code plugin that captures thoughts into an Obsidian vault, searches it, and resurfaces notes I haven’t opened in a while.',
     stack: 'TypeScript',
     href: 'https://github.com/kumaili/second-brain-mod',
-    linkText: 'Source on GitHub',
+    linkText: 'Code',
   },
 ]
 
@@ -96,15 +96,15 @@ export const research = {
 
 export const now = [
   {
-    topic: 'Feed that doesn’t compete with people',
+    topic: 'Animal feed from algae and microbes',
     text: 'Algae, seaweed and microbial protein as animal feed, and what they do to the microbes in an animal’s gut. Some seaweeds cut methane from cattle by suppressing the microbes that make it.',
   },
   {
-    topic: 'Carbon that stays in the ground',
-    text: 'Whether soil keeps carbon or breathes it out depends largely on its microbes. I want to work on measuring that properly.',
+    topic: 'Soil carbon',
+    text: 'Whether soil keeps carbon or breathes it out depends largely on its microbes. I want to work on measuring it.',
   },
   {
-    topic: 'Why some systems bend and others break',
-    text: 'I’m from Pakistan and have lived in Germany for eight years. How differently the two handled shocks like COVID, from blanket lockdowns to Pakistan’s targeted “smart lockdown”, is a question I keep coming back to.',
+    topic: 'Pakistan and Germany under stress',
+    text: 'I’m from Pakistan and have lived in Germany for eight years. I keep coming back to how differently the two handled shocks like COVID: blanket lockdowns in one, Pakistan’s targeted “smart lockdown” in the other.',
   },
 ]
