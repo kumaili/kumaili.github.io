@@ -5,7 +5,7 @@ import Hero from './Hero'
 import Path from './Path'
 import { useReveal } from './reveal'
 import { ChamberProgramme, Pipeline, SiteMap, StudyMatrix, Translocation } from './Thesis'
-import { now, person, projects, research } from './content'
+import { now, person, projects, research, type Project } from './content'
 import { PAGES, href, type PageKey } from './pages'
 
 type Theme = 'vermilion-noir' | 'solar' | 'urban-abyss' | 'living-cosmos'
@@ -211,33 +211,58 @@ function usePageScroll(route: Route) {
   }, [route])
 }
 
+// a project's picture, at the size the layout needs
+function Shot({ p, sizes }: { p: Project; sizes: string }) {
+  if (!p.image) return null
+  const f = (w: number) => `${import.meta.env.BASE_URL}previews/${p.image!.src}-${w}.webp`
+  return (
+    <img
+      className="shot"
+      src={f(800)}
+      srcSet={`${f(800)} 800w, ${f(1600)} 1600w`}
+      sizes={sizes}
+      width={1600}
+      height={1000}
+      loading="lazy"
+      decoding="async"
+      alt={p.image.alt}
+    />
+  )
+}
+
+// where a project leads: its source code or live demo, or why there is no link
+function Destination({ p }: { p: Project }) {
+  return (
+    <p className="dest">
+      {p.href ? (
+        <a href={p.href}>
+          {p.linkText ?? 'Open'}
+          <Out />
+        </a>
+      ) : (
+        <span>{p.note}</span>
+      )}
+    </p>
+  )
+}
+
 function Work() {
   return (
     <Page id="work" title="Work" theme="urban-abyss" motif="orbit--urban-abyss.svg">
       <ul className="projects">
         {projects.map((p) => (
           <li key={p.title} className="project" data-reveal>
-            <h2>
-              {p.href ? (
-                <a href={p.href}>
-                  {p.title}
-                  <Out />
-                </a>
-              ) : (
-                p.title
-              )}
-            </h2>
+            <Shot p={p} sizes="(min-width: 48rem) 46rem, 100vw" />
+            <h2>{p.title}</h2>
             <p>{p.what}</p>
+            <ul className="highlights">
+              {p.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
             <dl className="label">
               <dt>Built with</dt>
               <dd>{p.stack}</dd>
-              {p.note && (
-                <>
-                  <dt>Note</dt>
-                  <dd>{p.note}</dd>
-                </>
-              )}
             </dl>
+            <Destination p={p} />
           </li>
         ))}
       </ul>
@@ -383,18 +408,16 @@ function HomeSections() {
           {/* Home shows the first six; the Work page shows them all */}
           {projects.slice(0, 6).map((p) => (
             <li key={p.title} className="card" data-reveal>
+              <Shot p={p} sizes="(min-width: 75rem) 30rem, (min-width: 40rem) 50vw, 100vw" />
               <h3>
-                {p.href ? (
-                  <a href={p.href}>
-                    {p.title}
-                    <Out />
-                  </a>
-                ) : (
-                  <a href={href('work')}>{p.title}</a>
-                )}
+                <a href={href('work')}>{p.title}</a>
               </h3>
               <p>{p.summary}</p>
+              <ul className="highlights">
+                {p.highlights.slice(0, 2).map((h) => <li key={h}>{h}</li>)}
+              </ul>
               <p className="card-stack">{p.stack}</p>
+              <Destination p={p} />
             </li>
           ))}
         </ul>

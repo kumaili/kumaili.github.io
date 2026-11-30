@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import NeonSign from './NeonSign'
 import { person } from './content'
 import { PAGES, href } from './pages'
+import { startOrbital, type OrbitalInput } from './orbital'
 
 const asset = (f: string) => `${import.meta.env.BASE_URL}kairos/${f}`
 
@@ -13,37 +13,31 @@ const RIBS = [
   'M256 62C215 230 225 360 256 451', 'M256 62C305 230 305 360 256 451', 'M256 62C350 230 345 360 256 451',
   'M256 62C395 230 385 360 256 451',
 ]
-// the pod split along its midrib: each half opens away from the other, hinged at the base
+// the pod split along its midrib into two valves
 const LEFT = 'M256 451C108 355 132 151 256 62Z'
 const RIGHT = 'M256 62C380 151 404 355 256 451Z'
-const podAt = (x: number, ground: number, sx: number, sy: number) => `translate(${x - 256 * sx} ${ground - 330 * sy}) scale(${sx} ${sy})`
-// three spires grouped at the right, their tips kept below the sign and clear of the atom
-const MID = [[1640, 905, 0.36, 1.65], [1760, 910, 0.44, 1.95], [1868, 905, 0.33, 1.5]]
-// the sun, with the atom round it, sits lower and further in than the sign
+// Paths are redrawn at each pod's own scale with the base at 0,0, so a valve can
+// swing about its base by a true angle (rotating inside a squashed scale flattened it).
+const at = (d: string, sx: number, sy: number) => {
+  let i = 0
+  return d.replace(/-?\d+(\.\d+)?/g, (n) => (i++ % 2 === 0 ? (+n - 256) * sx : (+n - 451) * sy).toFixed(1))
+}
+// The pods, spread from the open middle to the right edge, bases sunk in the ground
+// haze. Each blooms on its own slow cycle: the valves part (left and right by their
+// own angles), the light inside and the seeds on the central column show, and they
+// close again. Phases put most of them open at first paint and when motion is off.
+const BASE = 1010
+const PODS = [
+  { x: 1075, tip: 560, w: 0.52, open: [15, 7], dur: 26, phase: 0.5 },
+  { x: 1235, tip: 720, w: 0.42, open: [7, 13], dur: 21, phase: 0.42 },
+  { x: 1650, tip: 470, w: 0.54, open: [13, 7], dur: 31, phase: 0.58 },
+  { x: 1840, tip: 610, w: 0.44, open: [6, 12], dur: 24, phase: 0.45 },
+].map((p) => {
+  const sy = (BASE - p.tip) / 389
+  return { ...p, sy, h: BASE - p.tip }
+})
+// the sun, with the atom round it (drawn in orbital.ts), sits lower and further in than the sign
 const SUN = [1350, 560]
-// The atom, drawn as physics has it: not orbits but an orbital. These points are
-// sampled from the probability density |psi|^2 of the hydrogen 3d(z^2) orbital,
-// psi ~ r^2 e^(-r/3) (3cos^2(theta) - 1) in Bohr radii, by rejection sampling, then
-// projected as seen from a little above: two lobes along the axis, a ring round the waist.
-const ORBITAL = (() => {
-  let seed = 23
-  const r = () => {
-    seed = (seed * 16807) % 2147483647
-    return (seed - 1) / 2147483646
-  }
-  const L = 24, max = 100, k = 11 // box half-width, density bound, pixels per Bohr radius
-  const pts: { x: number; y: number; g: number; a: number }[] = []
-  const tilt = 0.32, ct = Math.cos(tilt), st = Math.sin(tilt) // seen from a little above, so the ring reads as a ring
-  while (pts.length < 1800) {
-    const x = (r() * 2 - 1) * L, y = (r() * 2 - 1) * L, z = (r() * 2 - 1) * L
-    const rr = Math.hypot(x, y, z)
-    if (rr === 0) continue
-    const c = z / rr
-    const density = rr ** 4 * Math.exp((-2 * rr) / 3) * (3 * c * c - 1) ** 2
-    if (r() * max < density) pts.push({ x: SUN[0] + x * k, y: SUN[1] - (z * ct - y * st) * k, g: pts.length % 3, a: 0.35 + r() * 0.5 })
-  }
-  return pts
-})()
 
 // Bioluminescence, placed once from a fixed seed: pores glowing on the spires, and
 // spores drifting up through the haze.
@@ -57,68 +51,101 @@ const GLOW = (() => {
   const r = seeded(11)
   // the pod's half-width at a height of its own outline (62 at the tip, 451 at the base)
   const half = (y: number) => 128 * Math.pow(Math.sin((Math.PI * (y - 62)) / 389), 0.85)
-  const pores = MID.flatMap(([x, g, sx, sy]) =>
-    Array.from({ length: 10 }, () => {
+  const pores = PODS.map((p) =>
+    Array.from({ length: 9 }, () => {
       const ly = 110 + r() * 215
       const lx = 256 + (r() * 2 - 1) * half(ly) * 0.8
-      return { cx: x + (lx - 256) * sx, cy: g + (ly - 330) * sy, rad: 1.6 + r() * 2.4, teal: r() < 0.6, d: 3 + r() * 6, t: -r() * 9 }
+      return { cx: (lx - 256) * p.w, cy: (ly - 451) * p.sy, side: lx < 256 ? 0 : 1, rad: 1.6 + r() * 2.2, teal: r() < 0.6, d: 3 + r() * 6, t: -r() * 9 }
     }),
   )
-  const spores = Array.from({ length: 16 }, () => ({ cx: 1500 + r() * 420, cy: 700 + r() * 380, rad: 1 + r() * 2.2, teal: r() < 0.5, d: 16 + r() * 22, t: -r() * 38, drift: (r() - 0.5) * 120 }))
-  // more spores leaving each pod's tip as it opens
-  MID.forEach(([x, g, , sy]) => {
-    const tipY = g - (330 - 62) * sy
-    for (let k = 0; k < 5; k++) spores.push({ cx: x + (r() - 0.5) * 40, cy: tipY + 20 + r() * 60, rad: 1 + r() * 1.8, teal: r() < 0.6, d: 9 + r() * 9, t: -r() * 18, drift: (r() - 0.5) * 220 })
+  // seeds along the central column, shown when the valves part
+  const seeds = PODS.map((p) => Array.from({ length: 7 }, (_, k) => ({ cy: -p.h * (0.22 + k * 0.1), rad: 2.2 + r() * 1.4 })))
+  const spores = Array.from({ length: 16 }, () => ({ cx: 1000 + r() * 920, cy: 720 + r() * 360, rad: 1 + r() * 2.2, teal: r() < 0.5, d: 16 + r() * 22, t: -r() * 38, drift: (r() - 0.5) * 120 }))
+  // more spores leaving each pod's mouth as it opens
+  PODS.forEach((p) => {
+    for (let k = 0; k < 5; k++) spores.push({ cx: p.x + (r() - 0.5) * 40, cy: p.tip + 20 + r() * 60, rad: 1 + r() * 1.8, teal: r() < 0.6, d: 9 + r() * 9, t: -r() * 18, drift: (r() - 0.5) * 220 })
   })
-  return { pores, spores }
+  return { pores, seeds, spores }
 })()
 
-// The landing, from KAIROS elements, each part in its own space: the long neon
-// name alone at the top right; below and inside it, the sun with an atom drawn as
-// an orbital (a hydrogen 3d(z^2) probability cloud, shimmering); three spires grown from the
-// seed-pod form grouped at the right edge, slowly opening with light inside, a few
-// spores rising; haze and fog over it all. It reacts: layers follow the pointer at
+// The landing, from KAIROS elements: the two names across the top, Latin at the
+// left and the neon Nastaliq at the right; between and below them the sun with an
+// atom drawn as an orbital (a hydrogen 3d(z^2) probability cloud); seed pods from
+// the middle to the right edge, blooming open in turn, spores rising; haze and fog
+// over it all. It reacts: layers follow the pointer at
 // different depths, scrolling pulls them apart and lifts the text away, hovering
 // the sign makes it stutter. The site's motion switch stops all of it.
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
-  const kickRef = useRef<() => void>(() => {})
   // which page in the index is under the pointer or focus: the sky previews it
   const [preview, setPreview] = useState<string | null>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(([e]) => el.classList.toggle('is-off', !e.isIntersecting))
     io.observe(el)
     const off = () => document.documentElement.dataset.motion === 'off'
-    // pointer and scroll feed three variables; CSS turns them into depth
-    let raf = 0, mx = 0, my = 0
-    const apply = () => {
-      raf = 0
-      if (off()) { mx = 0; my = 0 }
+    // Pointer and scroll feed a few variables that CSS turns into depth. They are
+    // eased every frame towards where the pointer is, so the scene glides after it
+    // rather than jumping or restarting a transition on each move.
+    const state: OrbitalInput & { aim: number } = { mx: 0, my: 0, sy: 0, px: null, py: null, aim: 0 }
+    let tx = 0, ty = 0, ta = 0, raf = 0, last = 0
+    const scrolled = () => {
       const r = el.getBoundingClientRect()
-      const sy = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)))
-      el.style.setProperty('--mx', mx.toFixed(3))
-      el.style.setProperty('--my', my.toFixed(3))
-      el.style.setProperty('--sy', sy.toFixed(3))
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)))
     }
-    const queue = () => { if (!raf) raf = requestAnimationFrame(apply) }
+    const tick = (now: number) => {
+      raf = 0
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
+      last = now
+      const still = off()
+      const ease = still ? 1 : 1 - Math.exp(-dt * 4.5)
+      const goals = still ? [0, 0, 0] : [tx, ty, ta]
+      state.mx += (goals[0] - state.mx) * ease
+      state.my += (goals[1] - state.my) * ease
+      state.aim += (goals[2] - state.aim) * ease
+      const s = scrolled()
+      state.sy += (s - state.sy) * (still ? 1 : 1 - Math.exp(-dt * 12))
+      el.style.setProperty('--mx', state.mx.toFixed(4))
+      el.style.setProperty('--my', state.my.toFixed(4))
+      el.style.setProperty('--sy', state.sy.toFixed(4))
+      el.style.setProperty('--aim', state.aim.toFixed(4))
+      const moving = Math.abs(goals[0] - state.mx) + Math.abs(goals[1] - state.my) + Math.abs(goals[2] - state.aim) + Math.abs(s - state.sy) > 0.002
+      if (moving) raf = requestAnimationFrame(tick)
+      else last = 0
+    }
+    const queue = () => { if (!raf) raf = requestAnimationFrame(tick) }
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
-      mx = (e.clientX / innerWidth) * 2 - 1
-      my = (e.clientY / innerHeight) * 2 - 1
+      tx = (e.clientX / innerWidth) * 2 - 1
+      ty = (e.clientY / innerHeight) * 2 - 1
+      ta = 1
+      state.px = e.clientX
+      state.py = e.clientY
       queue()
     }
+    const onLeave = () => { ta = 0; state.px = state.py = null; queue() }
     addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onLeave)
     addEventListener('scroll', queue, { passive: true })
-    apply()
-    return () => { io.disconnect(); removeEventListener('pointermove', onMove); removeEventListener('scroll', queue); cancelAnimationFrame(raf) }
+    queue()
+    const stopOrbital = canvasRef.current && svgRef.current ? startOrbital(canvasRef.current, svgRef.current, el, () => state) : () => {}
+    return () => {
+      io.disconnect()
+      removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+      removeEventListener('scroll', queue)
+      cancelAnimationFrame(raf)
+      stopOrbital()
+    }
   }, [])
   return (
     <header className="masthead" data-theme="vermilion-noir">
       <div className="hero" id="top" ref={ref} data-preview={preview ?? undefined}>
         <div className="scene" aria-hidden="true">
-          <svg className="scene-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice">
+          <svg ref={svgRef} className="scene-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice">
             <defs>
               <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#D85A3D" stopOpacity="0" />
@@ -164,20 +191,8 @@ export default function Hero() {
             </g>
             {/* night falling over the sky, violet at the top */}
             <rect width="1920" height="1080" fill="url(#nightfall)" />
-            {/* the atom: a hydrogen 3d(z\u00b2) orbital, a cloud of probability round the nucleus */}
+            {/* the atom is drawn on the canvas below; the index previews each page's motif in the sun's place */}
             <g className="p p-orbits">
-              <g className="orb o1">
-                {[0, 1, 2].map((g) => (
-                  <g key={g} className={`cloud c${g}`}>
-                    {ORBITAL.filter((p) => p.g === g).map((p, i) => (
-                      <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="1.4" opacity={p.a.toFixed(2)} />
-                    ))}
-                  </g>
-                ))}
-                {/* the nucleus: far too large to be to scale, but kept small */}
-                <circle cx={SUN[0]} cy={SUN[1]} r="2.5" className="nucleus-pt" />
-              </g>
-              {/* the index previews each page's motif in the sun's place */}
               {PAGES.map((p) => (
                 <g key={p.key} className={`orb pv${preview === p.key ? ' is-on' : ''}`}>
                   <image href={asset(p.motif)} x={SUN[0] - 220} y={SUN[1] - 220} width="440" height="440" />
@@ -185,34 +200,38 @@ export default function Hero() {
               ))}
             </g>
             <rect width="1920" height="1080" fill="url(#haze)" />
-            {/* three grown towers: pod bodies with their ribs, roots at their feet, the figure among them */}
+            {/* the pods: a column of light and seeds inside two valves that part and close */}
             <g className="p p-mid">
               <g className="mid">
-                {MID.map(([x, g, sx, sy], i) => (
-                  <g key={i} className="pod" transform={podAt(x, g, sx, sy)}>
-                    {/* the light inside, showing as the pod opens */}
-                    <path d={POD} className="inner" fill="url(#podlight)" opacity=".08">
-                      <animate attributeName="opacity" values=".08;.9;.08" keyTimes="0;.5;1" dur={`${17 + i * 4}s`} begin={`${-i * 6}s`} repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" />
-                    </path>
-                    {[{ d: LEFT, ribs: RIBS.slice(0, 4), turn: -9 }, { d: RIGHT, ribs: RIBS.slice(4), turn: 9 }].map((h, side) => (
-                      <g key={side} className="half">
-                        <animateTransform attributeName="transform" type="rotate" values={`0 256 451;${h.turn} 256 451;0 256 451`} keyTimes="0;.5;1" dur={`${17 + i * 4}s`} begin={`${-i * 6}s`} repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" />
-                        <path d={h.d} fill="url(#podfill)" className="shell" />
-                        {h.ribs.map((d, k) => <path key={k} d={d} className="rib" />)}
-                        {/* light rising through the ribs, like sap or signal */}
-                        {h.ribs.map((d, k) => (
-                          <path key={`g${k}`} d={d} pathLength={1} className={`rise ${(k + i + side) % 3 === 0 ? 'amber' : 'teal'}`} style={{ animationDuration: `${5 + ((k * 7 + i * 3 + side * 2) % 6)}s`, animationDelay: `${-((k * 1.9 + i * 1.3 + side) % 7)}s` }} />
-                        ))}
-                      </g>
-                    ))}
-                  </g>
-                ))}
-              </g>
-              {/* the spires' living windows */}
-              <g className="pores">
-                {GLOW.pores.map((p, i) => (
-                  <circle key={i} cx={p.cx} cy={p.cy} r={p.rad} className={p.teal ? 'teal' : 'amber'} style={{ animationDuration: `${p.d}s`, animationDelay: `${p.t}s` }} />
-                ))}
+                {PODS.map((p, i) => {
+                  const spline = '.45 0 .55 1;0 0 1 1;.45 0 .55 1'
+                  const timing = { keyTimes: '0;.32;.7;1', dur: `${p.dur}s`, begin: `${-p.phase * p.dur}s`, repeatCount: 'indefinite', calcMode: 'spline', keySplines: spline }
+                  return (
+                    <g key={i} className={`pod p${i}`} transform={`translate(${p.x} ${BASE})`} style={{ '--at': ((p.x / 1920) * 2 - 1).toFixed(2), transformOrigin: `${p.x}px ${BASE}px` } as React.CSSProperties}>
+                      <path d={at(POD, p.w * 0.55, p.sy * 0.97)} className="inner" fill="url(#podlight)" opacity=".1">
+                        <animate attributeName="opacity" values=".1;.95;.95;.1" {...timing} />
+                      </path>
+                      <line x1="0" y1={-p.h * 0.12} x2="0" y2={-p.h * 0.9} className="column" />
+                      {GLOW.seeds[i].map((sd, k) => <circle key={k} cx="0" cy={sd.cy.toFixed(1)} r={sd.rad.toFixed(1)} className="seed" />)}
+                      {[{ d: LEFT, ribs: RIBS.slice(0, 4), turn: -p.open[0] }, { d: RIGHT, ribs: RIBS.slice(4), turn: p.open[1] }].map((v, side) => (
+                        <g key={side} className="valve">
+                          <animateTransform attributeName="transform" type="rotate" values={`0;${v.turn};${v.turn};0`} {...timing} />
+                          <path d={at(v.d, p.w, p.sy)} fill="url(#podfill)" className="shell" />
+                          {v.ribs.map((d, k) => <path key={k} d={at(d, p.w, p.sy)} className="rib" />)}
+                          {/* light rising through the ribs, like sap */}
+                          {v.ribs.map((d, k) => (
+                            <path key={`g${k}`} d={at(d, p.w, p.sy)} pathLength={1} className={`rise ${(k + i + side) % 3 === 0 ? 'amber' : 'teal'}`} style={{ animationDuration: `${5 + ((k * 7 + i * 3 + side * 2) % 6)}s`, animationDelay: `${-((k * 1.9 + i * 1.3 + side) % 7)}s` }} />
+                          ))}
+                          <g className="pores">
+                            {GLOW.pores[i].filter((o) => o.side === side).map((o, k) => (
+                              <circle key={k} cx={o.cx.toFixed(1)} cy={o.cy.toFixed(1)} r={o.rad.toFixed(1)} className={o.teal ? 'teal' : 'amber'} style={{ animationDuration: `${o.d}s`, animationDelay: `${o.t}s` }} />
+                            ))}
+                          </g>
+                        </g>
+                      ))}
+                    </g>
+                  )
+                })}
               </g>
             </g>
             <rect y="720" width="1920" height="360" fill="url(#haze)" opacity=".75" />
@@ -224,6 +243,7 @@ export default function Hero() {
               ))}
             </g>
           </svg>
+          <canvas ref={canvasRef} className="orbital" />
           {/* light and dark: a slow shadow passing over, and back */}
           <span className="night" />
           <span className="fog f1" />
@@ -235,16 +255,33 @@ export default function Hero() {
         </div>
 
 
-        <div className="hero-in wrap">
-          {/* the Urdu name: a long neon sign hung in the haze, no frame */}
-          <div className="hero-neon" onPointerEnter={() => kickRef.current()}>
-            <NeonSign className="big-neon" kickRef={kickRef} />
+        {/* The two names as ticker tape: the Latin on cream tape running leftwards, the
+            Urdu in neon Nastaliq on dark glass running rightwards, so each enters from
+            the side its script is read from. The h1 below carries the name for readers. */}
+        <div className="tapes" aria-hidden="true">
+          <div className="ticker en">
+            <div className="ticker-track">
+              {Array.from({ length: 6 }, (_, i) => (
+                <span key={i}>Syed Ali Komail Raza<i /></span>
+              ))}
+            </div>
           </div>
-          <div className="hero-text">
+          <div className="ticker ur">
+            <div className="ticker-track">
+              {Array.from({ length: 8 }, (_, i) => (
+                <span key={i} lang="ur" dir="rtl" style={{ animationDelay: `${i * 2.2}s` }}>سید علی کمیل رضا</span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="hero-in wrap">
+          <div className="hero-id">
             <h1 className="hero-name" tabIndex={-1}>
               <span>Syed Ali</span> <span>Komail Raza</span>
             </h1>
             <p className="hero-role">{person.role}</p>
+          </div>
+          <div className="hero-body">
             {/* the owner's own line, from their notes */}
             <div className="hero-quote">
               <p>If we are only one flicker in the dark, let it be kind.</p>

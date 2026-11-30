@@ -98,7 +98,7 @@ export function FrostRings() {
       ctx.setLineDash([])
       // Month ticks.
       ctx.fillStyle = '#9fb0ae'
-      ctx.font = `${size < 420 ? 9 : 11}px "Bricolage Grotesque Variable", sans-serif`
+      ctx.font = `${size < 420 ? 9 : 11}px "Archivo Variable", sans-serif`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       MONTHS.forEach((m) => {
@@ -106,7 +106,7 @@ export function FrostRings() {
         ctx.fillText(m.label, cx + Math.cos(a) * (rMax + 14), cy + Math.sin(a) * (rMax + 14))
       })
       // Year labels down the summer gap.
-      ctx.font = `${size < 420 ? 8 : 10}px "Bricolage Grotesque Variable", sans-serif`
+      ctx.font = `${size < 420 ? 8 : 10}px "Archivo Variable", sans-serif`
       ;[1961, 1980, 2000].forEach((yr) => {
         const i = frost.winters.findIndex((wt) => wt.w === yr)
         if (i >= 0) ctx.fillText(String(yr), cx, cy - (r0 + i * dr + dr / 2))
