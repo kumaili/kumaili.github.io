@@ -13,7 +13,7 @@
   --teal: #2f6f7a;
   --sphingo: #e0a526;
 
-  --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
   --text: 'Newsreader Variable', Georgia, serif;
   --measure: 62ch;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
@@ -103,7 +103,7 @@ a:hover {
   padding: 0.4rem 0.8rem;
 }
 
-/* Small technical text: Bricolage at its narrowest, never below 12px. */
+/* Small technical text: Archivo narrowed, never below 12px. */
 .mono,
 .label,
 .tag,
@@ -887,12 +887,12 @@ figcaption .source,
 }
 
 .stage.autumn {
-  background: linear-gradient(135deg, #ff6b3d, #c9472a);
+  background: linear-gradient(135deg, #ff7a4d, #e2562f); /* dark end kept light enough for 4.5:1 with the ink */
   color: var(--ink);
 }
 
 .stage.winter {
-  background: linear-gradient(135deg, #1d3f46, #2f6f7a);
+  background: linear-gradient(135deg, #1d3f46, #2a6470); /* light end kept dark enough for 4.5:1 with the ice text */
   color: var(--ice);
 }
 
