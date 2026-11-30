@@ -19,7 +19,12 @@ export type Project = {
   stack: string
   href?: string
   linkText?: string
+  // one to three short facts from `what` that the summary doesn't already give; Home shows the first two
+  highlights: string[]
   note?: string
+  // a picture for the card: `src` is the file name in public/previews without its size,
+  // so 'murmur' means murmur-800.webp and murmur-1600.webp (both 16:10)
+  image?: { src: string; alt: string }
 }
 
 export const projects: Project[] = [
@@ -28,38 +33,48 @@ export const projects: Project[] = [
     summary: 'A rate book and quoting engine for a packaging manufacturer, checked against their spreadsheets by about 1,500 tests.',
     what: 'Paid freelance work. The costing rates lived in separate Excel sheets, so I pulled them into one rate book with a source and a date for every number. Now you enter a box size and get back a price, a quote and a production plan. About 1,500 automated tests check the results against the client’s own spreadsheets.',
     stack: 'Python, FastAPI, SQLite',
+    highlights: ['A source and a date for every number in the rate book', 'A box size in; a price, a quote and a production plan out', 'About 1,500 automated tests against the client’s own spreadsheets'],
     note: 'The code belongs to the client.',
+    image: { src: 'quoting', alt: 'Diagram: several Excel sheets become one rate book; a box size goes in and a price, a quote and a production plan come out, with about 1,500 tests checking the results against the sheets.' },
   },
   {
     title: 'Human whole-genome analysis',
     summary: 'One human genome, from a 94 GB alignment file to population structure and annotated variants.',
     what: 'A side project. I started with a 94 GB alignment file for one human genome and worked through to population structure. I merged it with the 1000 Genomes reference panel, ran PCA and ADMIXTURE across the genome, and annotated the variants against gnomAD, ClinVar and dbNSFP. The tools had to be built from source on an ARM machine.',
     stack: 'bcftools, samtools, PLINK2, ADMIXTURE, Python',
+    highlights: ['Merged with the 1000 Genomes panel; PCA and ADMIXTURE', 'Variants annotated against gnomAD, ClinVar and dbNSFP', 'Tools built from source on an ARM machine'],
     note: 'Methods only; the data stay private.',
+    image: { src: 'genome', alt: 'Diagram: a 94 GB alignment becomes a set of variants, which go two ways: merged with 1000 Genomes for PCA and ADMIXTURE, and annotated against gnomAD, ClinVar and dbNSFP.' },
   },
   {
     title: 'Murmur',
     summary: 'Transcription for macOS that keeps your audio, summaries and chat on your own computer.',
     what: 'A transcription app for macOS that keeps your audio on your own computer. The summaries and the chat run on a local language model too.',
     stack: 'Swift, SwiftUI, whisper.cpp, Ollama',
+    highlights: ['Transcribes on the Mac itself, with whisper.cpp', 'Summaries and chat from a local model, through Ollama'],
     href: 'https://github.com/kumaili/murmur',
-    linkText: 'Code',
+    image: { src: 'murmur', alt: 'Screenshot of Murmur recording: a glowing ring on a dark green ground, a timer at 0:13, buttons to mark it as a meeting, a lecture or a note, and stop, pause and delete controls.' },
+    linkText: 'Source code',
   },
   {
     title: 'Macroscope',
     summary: 'Explore how people move around a city: where flows go, which areas hang together, and what is unusual.',
     what: 'For exploring how people move around a city, using aggregated data on a synthetic one. It shows where the flows go, which areas hang together, and when something unusual happens and what probably caused it.',
     stack: 'Python, DuckDB, FastAPI, React, deck.gl',
+    highlights: ['Built on aggregated data for a synthetic city', 'Says when something unusual happened and what probably caused it'],
     href: 'https://github.com/kumaili/macroscope',
-    linkText: 'Code',
+    image: { src: 'macroscope', alt: 'Screenshot of Macroscope: a hexagon map of the synthetic city, each hexagon coloured by how many people are in it, with transit lines running out to a satellite town and the airport.' },
+    linkText: 'Source code',
   },
   {
     title: 'When Networks Die',
     summary: 'A map of 5,000 years of trade networks linking up, falling apart and finding each other again.',
     what: 'A map of 5,000 years of trade networks. You can watch civilisations link up, fall apart and find each other again.',
     stack: 'JavaScript',
+    highlights: ['An interactive map that runs in the browser'],
     href: 'https://plantmicrobiosis.github.io/networks-die/',
-    linkText: 'Open the map',
+    image: { src: 'networks-die', alt: 'Screenshot of When Networks Die: Bronze Age trade routes linking Egypt, the Hittites, Cyprus, the Levant and Babylon on a relief map.' },
+    linkText: 'Live demo',
   },
 ]
 
