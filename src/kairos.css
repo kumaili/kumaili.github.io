@@ -1,13 +1,15 @@
 /* Neo-brutalist type over hazy, living backdrops built from the KAIROS motifs and
    palettes. Loaded after index.css: it re-maps the old colour variables per page
-   and restyles the frame; the figures keep their own rules. Figure labels keep
-   Bricolage on purpose: in them, narrow type means cold.
-   Type: Archivo (heavy, expanded), Space Grotesk, IBM Plex Mono. */
+   and restyles the frame; the figures keep their own rules. Figure labels use
+   Archivo narrowed: in them, narrow type means cold.
+   Type: Archivo (heavy, expanded; narrowed in figures), Space Grotesk, IBM Plex Mono,
+   and Newsreader for the one quote. */
 
 :root {
   --font-bold: 'Archivo Variable', 'Arial Black', sans-serif;
   --font-body: 'Space Grotesk Variable', Arial, sans-serif;
   --font-meta: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-quote: 'Newsreader Variable', Georgia, serif;
   --text: var(--font-body);
   --gutter: 1.25rem;
   --line: 3px;
@@ -77,16 +79,11 @@ a:hover { color: var(--fg); }
 }
 .button:hover, .copy-btn:hover { color: var(--bg); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--accent); }
 .button:active, .copy-btn:active { transform: translate(5px, 5px); box-shadow: none; }
-.button.secondary { background: var(--bg); color: var(--fg); box-shadow: 5px 5px 0 var(--fg); }
-.button.secondary:hover { box-shadow: 7px 7px 0 var(--fg); }
+.button.secondary { background: transparent; color: var(--fg); border-width: 1.5px; border-color: color-mix(in srgb, var(--fg) 70%, transparent); box-shadow: none; }
+.button.secondary:hover { color: var(--bright); border-color: var(--bright); transform: none; box-shadow: none; }
+.button.secondary:active { transform: none; }
 
 /* The neon sign: tubes only, no frame. */
-.neon-sign { --lit: 1; position: relative; display: block; }
-.neon-sign svg { display: block; width: 100%; height: auto; overflow: visible; }
-.neon-sign .lit { opacity: var(--lit); transition: opacity var(--lit-t, 0ms); }
-.neon-sign .tube { stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: pen; animation-timing-function: linear; animation-fill-mode: forwards; }
-.neon-sign .glass { filter: drop-shadow(4px 8px 4px rgba(0, 0, 0, 0.45)); }
-.neon-sign::before { content: ''; position: absolute; inset: -35% -15%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse, color-mix(in srgb, var(--hot) calc(var(--lit) * 36%), transparent), transparent 65%); }
 @keyframes pen { to { stroke-dashoffset: 0; } }
 
 /* The navigation bar: on every page, over the backdrop; solid once you scroll. */
@@ -120,15 +117,14 @@ a:hover { color: var(--fg); }
 /* the previous design's drifting streetlight on the hero is retired */
 .hero::before, .hero::after { content: none; animation: none; }
 .hero {
-  --mx: 0; --my: 0; --sy: 0;
+  --mx: 0; --my: 0; --sy: 0; --aim: 0;
   position: relative; display: flex; flex-direction: column; min-height: max(42rem, 100svh); padding: var(--bar) 0 0;
   overflow: clip; isolation: isolate; background: #100b0d;
 }
 .scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scene-svg g, .scene-svg rect, .scene-svg image { transform-box: view-box; }
-/* depth: each layer follows the pointer and the scroll by a different amount */
-.scene-svg .p { transition: translate 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* depth: each layer follows the pointer and the scroll by a different amount (eased in Hero.tsx, frame by frame) */
 .scene-svg .p-sky { translate: calc(var(--mx) * -10px) calc(var(--my) * -6px + var(--sy) * 40px); }
 .scene-svg .p-orbits { translate: calc(var(--mx) * -26px) calc(var(--my) * -14px + var(--sy) * 100px); }
 .scene-svg .p-mid { translate: calc(var(--mx) * -70px) calc(var(--my) * -20px + var(--sy) * 220px); }
@@ -140,7 +136,7 @@ a:hover { color: var(--fg); }
 .scene-svg .mid { animation: drift 55s ease-in-out infinite alternate-reverse; }
 .scene-svg .myc { transform-origin: 1130px 1070px; opacity: 0.4; mix-blend-mode: screen; animation: grow 30s ease-in-out infinite alternate; }
 /* fog banks that stretch and flow; the sun's light breathing through them; a slow shadow passing */
-.fog { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; translate: calc(var(--mx) * -50px) calc(var(--sy) * 160px); transition: translate 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fog { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; translate: calc(var(--mx) * -50px) calc(var(--sy) * 160px); }
 .fog.f1 { width: 100vw; height: 42vh; left: -25vw; top: 48%; background: radial-gradient(closest-side, rgba(216, 90, 61, 0.55), transparent); animation: flowA 36s ease-in-out infinite alternate; }
 .fog.f2 { width: 80vw; height: 36vh; right: -20vw; top: 16%; background: radial-gradient(closest-side, rgba(241, 143, 97, 0.36), transparent); animation: flowB 48s ease-in-out infinite alternate; }
 .fog.f3 { width: 130vw; height: 46vh; left: -15vw; bottom: -14vh; background: radial-gradient(closest-side, rgba(126, 36, 37, 0.9), transparent); mix-blend-mode: normal; animation: flowA 30s ease-in-out infinite alternate-reverse; }
@@ -148,20 +144,18 @@ a:hover { color: var(--fg); }
 .night { position: absolute; inset: 0 -40%; pointer-events: none; background: linear-gradient(100deg, transparent 0%, rgba(6, 3, 4, 0.35) 24%, rgba(6, 3, 4, 0.45) 33%, rgba(6, 3, 4, 0.35) 42%, transparent 64%); animation: dusk 90s ease-in-out infinite alternate; }
 .scene-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 11, 13, 0.85) 0%, rgba(16, 11, 13, 0.55) 34%, rgba(16, 11, 13, 0.05) 62%, transparent 100%), linear-gradient(0deg, rgba(16, 11, 13, 0.92), transparent 34%); }
 
+/* The two names across the top: the Latin at the left, the neon Nastaliq at the
+   right, level with each other. The role sits under the name; the line and the
+   buttons stand at the foot, above the index. The scene fills the middle. */
+.topbar .wrap, .hero .wrap { width: min(100% - var(--gutter) * 2, 100rem); }
 .hero-in {
-  position: relative; z-index: 2; flex: 1; display: grid; gap: 1.5rem 3rem;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'text neon';
-  padding: 1rem 0 2.5rem;
+  position: relative; z-index: 2; flex: 1; display: grid; gap: 1.5rem 3rem; container: hero / inline-size;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'id neon' 'body .';
+  padding: clamp(0.75rem, 2.5vh, 2rem) 0 2rem;
 }
-/* the Urdu name in its own cell at the top right, so nothing covers it */
-.hero-neon {
-  grid-area: neon; align-self: start; justify-self: end; width: min(100%, 50rem);
-  translate: calc(var(--mx) * -40px) calc(var(--my) * -14px + var(--sy) * -140px); transition: translate 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.hero-text {
-  grid-area: text; align-self: end; container: herotext / inline-size; max-width: 44rem;
-  translate: 0 calc(var(--sy) * -90px); opacity: calc(1 - var(--sy) * 0.9);
-}
+.hero-id, .hero-body { translate: 0 calc(var(--sy) * -90px); opacity: calc(1 - var(--sy) * 0.9); }
+.hero-id { grid-area: id; align-self: start; }
+.hero-body { grid-area: body; align-self: center; max-width: 40rem; }
 .hero-name { margin: 0 0 0.6rem; color: var(--fg); font: 800 clamp(1rem, 1.5vw, 1.35rem)/1.1 var(--font-bold); font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.06em; }
 .hero-role { margin: 0 0 1.4rem; max-width: 40rem; color: var(--fg); font-size: clamp(0.8rem, 1vw, 0.9rem); line-height: 1.5; }
 .hero-tagline {
@@ -171,8 +165,8 @@ a:hover { color: var(--fg); }
 }
 .hero-tagline > span { display: block; }
 .neon-word { color: color-mix(in srgb, var(--hot) 55%, #f18f61); text-shadow: 0 0 0.08em color-mix(in srgb, var(--hot) 60%, white), 0 0 0.35em color-mix(in srgb, var(--hot) 75%, transparent), 0 0 0.9em color-mix(in srgb, var(--hot) 40%, transparent), 4px 4px 0 var(--atmo); animation: neonbuzz 7s steps(1) infinite, twotone 14s ease-in-out infinite; animation-delay: 0s, -5s; }
-.hero-quote { margin: 0 0 1.8rem; padding-left: 1rem; border-left: var(--line) solid var(--bright); max-width: 34rem; }
-.hero-quote p { margin: 0; font: 500 italic clamp(1.05rem, 1.4vw, 1.25rem)/1.4 var(--font-body); color: var(--fg); }
+.hero-quote { margin: 0 0 1.8rem; padding-left: 1rem; border-left: var(--line) solid var(--bright); max-width: 32rem; }
+.hero-quote p { margin: 0; font: 400 italic clamp(1.3rem, 2.05vw, 2rem)/1.3 var(--font-quote); letter-spacing: -0.005em; text-wrap: balance; color: var(--fg); }
 .actions { display: flex; gap: 1.1rem; flex-wrap: wrap; }
 
 /* the index along the foot of the landing: every page, one line each */
@@ -233,7 +227,11 @@ main { padding: 0; }
 .key { color: var(--soft); font-size: 0.95rem; }
 .figure.wide { width: 100%; max-width: none; }
 .figure { margin: 3rem 0; }
-.figure figcaption { color: var(--soft); }
+.figure figcaption { max-width: 60ch; color: var(--soft); }
+/* readable measure and ragged edges for running text; headings break evenly */
+.section-body p { max-width: 64ch; }
+p, li, figcaption, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 .matrix-wrap:focus-visible { outline-offset: 2px; }
 .sub { margin: 3.2rem 0 1rem; font: 900 1.4rem/1.1 var(--font-bold); font-stretch: 125%; text-transform: uppercase; }
 .out { display: inline-block; width: 0.85em; height: 0.85em; margin-left: 0.3em; vertical-align: -0.05em; }
@@ -241,15 +239,18 @@ main { padding: 0; }
 /* Work: each project a hard-edged card; the title is the link. */
 .project {
   position: relative; margin: 0 0 1.6rem; padding: 1.4rem 1.5rem 1.3rem;
-  border: var(--line) solid var(--fg); background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 8px 8px 0 var(--accent);
+  border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); background: color-mix(in srgb, var(--surface) 88%, transparent);
 }
-.project { transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
-.project:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--accent); }
-.project:has(h2 a:active) { transform: translate(5px, 5px); box-shadow: 3px 3px 0 var(--accent); }
-.project h2 { margin: 0 0 0.55rem; font: 800 clamp(1.15rem, 1.6vw, 1.4rem)/1.15 var(--font-bold); font-stretch: 112%; text-transform: uppercase; }
+.project { transition: border-color 200ms var(--ease); }
+.project:hover { border-color: color-mix(in srgb, var(--bright) 70%, transparent); }
+.project h2 { margin: 0 0 0.55rem; font: 700 clamp(1.2rem, 1.7vw, 1.45rem)/1.25 var(--font-body); color: var(--fg); }
 .project h2 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--bright); text-underline-offset: 0.18em; }
 .project h2 a:hover { color: var(--bright); }
 .project p { margin: 0 0 0.8rem; }
+/* project pictures: one ratio, one frame, everywhere */
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
+.card .shot { width: calc(100% + 2.6rem); max-width: none; margin: -1.3rem -1.3rem 1.1rem; border-width: 0 0 1px; }
+.project .shot { margin: 0 0 1.2rem; }
 .label { font-size: 0.8rem; grid-template-columns: 7rem 1fr; }
 .label dt { color: var(--soft); }
 .papers li { display: grid; gap: 0.2rem; padding: 0.9rem 0; border-top: 2px solid var(--rule); }
@@ -279,12 +280,12 @@ main { padding: 0; }
 
 .footer { position: relative; z-index: 1; padding: 1.5rem 0; background: #100b0d; border-top: 1px solid var(--rule); font-size: 0.75rem; color: var(--soft); }
 .footer p { margin: 0; }
+.footer p.wrap { margin-inline: auto; } /* the credit line keeps the page's gutters */
 
 /* Narrower screens: the neon above the words, kept small enough that the buttons
    stay on the first screen. */
 @media (max-width: 74.99rem) {
-  .hero-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'neon' 'text'; gap: 0.25rem; padding-bottom: 1.5rem; }
-  .hero-neon { width: min(100%, 22rem); }
+  .hero-in { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'id neon' 'body body'; gap: 1rem 2rem; padding-bottom: 1.5rem; }
   .hero-tagline { font-size: min(6rem, calc(100cqi / 7.2), 7.4vh); }
   .hero-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem 1.5rem; }
 }
@@ -295,7 +296,6 @@ main { padding: 0; }
   .topnav { display: none; }
   .menu-btn { display: inline-flex; align-items: center; }
   .motion-btn { font-size: 0.7rem; }
-  .hero-neon { width: min(70%, 18rem); }
   .hero-tagline { font-size: min(calc(100cqi / 7.2), 3.2rem); }
   .hero-index { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hero-index a:last-child { grid-column: 1 / -1; }
@@ -303,7 +303,7 @@ main { padding: 0; }
   .scene-shade { background: linear-gradient(0deg, rgba(16, 11, 13, 0.95) 0%, rgba(16, 11, 13, 0.82) 55%, rgba(16, 11, 13, 0.3) 80%, rgba(16, 11, 13, 0.6) 100%); }
   .chapter-motif { width: 85vw; right: -30%; opacity: 0.1; }
   .page-title { font-size: clamp(2.4rem, 13vw, 3.6rem); }
-  .project { padding: 1.1rem 1rem; box-shadow: 5px 5px 0 var(--accent); }
+  .project { padding: 1.1rem 1rem; }
 }
 
 /* Motion off: the site's switch, or reduced motion in the system. Everything
@@ -313,19 +313,21 @@ html[data-motion='off'] .chapter-sky, html[data-motion='off'] .chapter-fog, html
   animation: none !important;
 }
 html[data-motion='off'] .scene-svg .flowing { filter: none; }
-html[data-motion='off'] .neon-sign .tube { animation: none; stroke-dashoffset: 0; }
-html[data-motion='off'] .neon-sign { --lit: 1 !important; }
-html[data-motion='off'] .p, html[data-motion='off'] .fog, html[data-motion='off'] .hero-neon { translate: none; }
+html[data-motion='off'] .p, html[data-motion='off'] .fog, html[data-motion='off'] .tapes { translate: none; }
 @media (prefers-reduced-motion: reduce) {
   .scene-svg *, .fog, .sun-glow, .night, .chapter-sky, .chapter-fog, .chapter-motif, .neon-word, .page { animation: none !important; transition: none !important; }
   .scene-svg .flowing { filter: none; }
-  .neon-sign .tube { stroke-dashoffset: 0; }
   [data-reveal] { transform: none; transition: none; }
 }
 
 /* Page transitions: a short cross-fade where the browser can; then pages do not also fade in themselves. */
 .vt .page { animation: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* a page change: the old page fades out before the new one fades in, so their words never overlap; the bar stays put */
+.topbar { view-transition-name: topbar; }
+::view-transition-old(root) { animation: 130ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 220ms cubic-bezier(0.2, 0.8, 0.2, 1) 110ms both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
 html[data-motion='off'] .chapter-motif { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
@@ -400,14 +402,11 @@ html[data-motion='off'] .scene-svg .pores circle { opacity: 0.7; }
 
 /* The neon breathes between its orange and the spires' teal; the white-hot core stays warm. */
 @property --hot { syntax: '<color>'; inherits: true; initial-value: #ff6b3d; }
-.neon-sign { animation: twotone 14s ease-in-out infinite; }
 @keyframes twotone {
   0%, 30% { --hot: #ff6b3d; }
-  48%, 62% { --hot: #5fd0dc; }
+  48%, 62% { --hot: #4fa6ff; }
   80%, 100% { --hot: #ff6b3d; }
 }
-html[data-motion='off'] .neon-sign { animation: none; }
-@media (prefers-reduced-motion: reduce) { .neon-sign { animation: none; } }
 
 /* Opening pods and more haze */
 .scene-svg .pod > path:first-child { stroke: none; }
@@ -419,23 +418,33 @@ html[data-motion='off'] .neon-sign { animation: none; }
 @media (max-width: 47.99rem) { .scene-svg .pod .inner { filter: none; } }
 
 /* Home as a portfolio: the name leads the scene; the work follows it. */
-.hero-name { margin: 0 0 1rem; font: 900 min(7rem, calc(100cqi / 6.6), 11vh)/0.88 var(--font-bold); font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 4px 4px 0 var(--atmo); }
+.hero-name { margin: 0 0 1.1rem; font: 900 min(7.5rem, 12.5vh, calc((100cqi - 3rem) / 2 / 5.9))/0.88 var(--font-bold); font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 4px 4px 0 var(--atmo); }
 .hero-name span { display: block; }
-.hero-role { margin-bottom: 1.6rem; font-size: clamp(0.9rem, 1.15vw, 1.05rem); }
+.hero-role { margin-bottom: 0; max-width: 34rem; font-size: clamp(0.9rem, 1.15vw, 1.05rem); }
 .home { position: relative; z-index: 1; background: #100b0d; }
 .home-block { padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--rule); }
 .home-block:first-child { border-top: 0; }
 .home-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.home-title { margin: 0; font: 900 clamp(2rem, 4.5vw, 3.6rem)/0.95 var(--font-bold); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.015em; text-shadow: 3px 3px 0 var(--atmo); }
+.home-title { margin: 0; font: 900 clamp(2rem, 4.5vw, 3.6rem)/0.95 var(--font-bold); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.015em; }
 .home-more { font: 800 0.8rem/1 var(--font-bold); font-stretch: 115%; text-transform: uppercase; letter-spacing: 0.08em; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
-.card { display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.1rem; border: var(--line) solid var(--fg); background: var(--surface); box-shadow: 7px 7px 0 var(--accent); transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
-.card:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--accent); }
-.card h3 { margin: 0 0 0.6rem; font: 800 1.05rem/1.2 var(--font-bold); font-stretch: 112%; text-transform: uppercase; }
-.card h3 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--bright); text-underline-offset: 0.18em; }
+.card { display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.1rem; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); background: color-mix(in srgb, var(--surface) 90%, transparent); transition: border-color 200ms var(--ease); }
+.card:hover { border-color: color-mix(in srgb, var(--bright) 70%, transparent); }
+.card h3 { margin: 0 0 0.6rem; font: 700 1.15rem/1.3 var(--font-body); }
+.card h3 a { color: var(--fg); text-decoration: none; }
 .card h3 a:hover { color: var(--bright); }
 .card p { margin: 0 0 0.9rem; font-size: 0.98rem; }
-.card .card-stack { margin: auto 0 0; font: 400 0.75rem/1.5 var(--font-meta); color: var(--soft); }
+.card .card-stack { margin: auto 0 0.6rem; font: 400 0.75rem/1.5 var(--font-meta); color: var(--soft); }
+/* short facts, and one clear destination */
+.highlights { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.35rem; }
+.highlights li { position: relative; padding-left: 1rem; font-size: 0.92rem; line-height: 1.45; color: var(--fg); }
+.highlights li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; background: var(--bright); }
+.dest { margin: 0; font: 500 0.8rem/1.4 var(--font-meta); }
+.dest a { color: var(--bright); text-decoration: underline; text-underline-offset: 0.2em; }
+.dest a:hover { color: var(--fg); }
+.dest span { color: var(--soft); }
+.project .dest { margin-top: 0.9rem; }
+.card .dest { margin: 0; font-size: 0.8rem; }
 .home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
 .home-split .lede { margin: 0; }
 .home-contact .lede { margin: 1rem 0 1.6rem; }
@@ -443,13 +452,30 @@ html[data-motion='off'] .neon-sign { animation: none; }
 @media (max-width: 74.99rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 47.99rem) {
   .cards, .home-split { grid-template-columns: minmax(0, 1fr); }
-  .hero-name { font-size: min(calc(100cqi / 6.6), 3.6rem); }
+  .hero-name { font-size: min(calc(100cqi / 6.4), 3.8rem); }
 }
 
 /* Re-laid scene: the atom turns about the moved sun; the sign is smaller and alone. */
 .scene-svg .orb, .scene-svg .pv { transform-origin: 1350px 560px; }
-.hero-neon { width: min(100%, 30rem); }
-@media (max-width: 74.99rem) { .hero-neon { width: min(100%, 20rem); } }
+@media (max-width: 74.99rem) {
+  .hero-name { font-size: min(6rem, 11vh, calc((100cqi - 22rem) / 5.9)); }
+  .hero-role { max-width: 30rem; }
+  /* landscape tablets: the whole scene, fitted to the width, its dark ground running on below */
+  @media (orientation: landscape) and (min-width: 48rem) {
+    .scene-svg { bottom: auto; height: auto; aspect-ratio: 8 / 5; }
+    .scene-svg .pv { scale: 0.78; }
+    .orbital { --orb-scale: 0.78; }
+    /* the words reach into the middle here, so its first pod stays out */
+    .scene-svg .pod.p0 { display: none; }
+  }
+  /* portrait: one column, the sign above the name; the atom would sit cut at the edge
+     and behind the words, so it stays out */
+  @media (orientation: portrait) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: 'neon' 'id' 'body'; gap: 1rem; }
+    .hero-name { font-size: min(calc(100cqi / 6.2), 6rem, 9vh); }
+    .hero-body { align-self: end; }
+  }
+}
 
 /* Neon on the navigation: the links glow in the sign's colours and pulse with it;
    the page you are on burns brightest. */
@@ -466,17 +492,73 @@ html[data-motion='off'] .neon-sign { animation: none; }
 html[data-motion='off'] .topnav, html[data-motion='off'] .hero-index, html[data-motion='off'] .menu-panel { animation: none; }
 @media (prefers-reduced-motion: reduce) { .topnav, .hero-index, .menu-panel { animation: none; } }
 
-/* ── the atom as an orbital: a hydrogen 3d(z²) probability cloud ─────────── */
-.scene-svg .cloud circle { fill: #f18f61; }
-.scene-svg .cloud.c1 circle { fill: #e6d9c6; }
-.scene-svg .cloud.c2 circle { fill: #f7c663; }
-.scene-svg .cloud { animation: shimmer 7s ease-in-out infinite alternate; }
-.scene-svg .cloud.c1 { animation-duration: 9s; animation-delay: -3s; }
-.scene-svg .cloud.c2 { animation-duration: 11s; animation-delay: -6s; }
-.scene-svg .orb.o1 { animation: drift-orb 40s ease-in-out infinite alternate; }
-.scene-svg .nucleus-pt { fill: #fff3e6; filter: drop-shadow(0 0 4px #f7c663) drop-shadow(0 0 10px #f18f61); }
-@keyframes shimmer { from { opacity: 0.35; } to { opacity: 1; } }
-/* the orbital tilts slowly about its axis, as a projection of a turning atom would */
-@keyframes drift-orb { from { rotate: -7deg; } to { rotate: 7deg; } }
-html[data-motion='off'] .scene-svg .cloud, html[data-motion='off'] .scene-svg .orb.o1 { animation: none; opacity: 0.8; }
-@media (max-width: 47.99rem) { .scene-svg .cloud circle { r: 2.2px; } }
+/* ── the atom as an orbital, drawn on a canvas (orbital.ts) over the sky ───── */
+.orbital { --orb-scale: 1; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; transition: opacity 400ms var(--ease); }
+.hero[data-preview] .orbital { opacity: 0; }
+
+/* ── the pods bloom: two valves part about their base, showing a column of light
+   and seeds; still and open when motion is off ───────────────────────────── */
+.scene-svg .pod .column { stroke: #f7c663; stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.scene-svg .pod .seed { fill: #ffe9c4; filter: drop-shadow(0 0 3px #f7c663) drop-shadow(0 0 8px rgba(95, 208, 220, 0.6)); }
+.scene-svg .pod .inner { filter: blur(5px); }
+
+/* the pods lean towards the pointer, as shoots lean to light; upright without one */
+.scene-svg .pod { rotate: calc(var(--aim) * clamp(-6deg, (var(--mx) - var(--at)) * 7deg, 6deg)); }
+html[data-motion='off'] .scene-svg .pod { rotate: none; }
+
+
+
+/* The names as ticker tape across the top of the landing. */
+@font-face { font-family: 'Nastaliq Name'; src: url('/fonts/noto-nastaliq-urdu-bold-name.woff2') format('woff2'); font-weight: 700; font-display: block; }
+.tapes { position: relative; z-index: 3; margin-top: clamp(0.5rem, 2vh, 1.5rem); translate: 0 calc(var(--sy) * -60px); }
+.ticker { position: relative; margin-inline: -2vw; overflow: hidden; }
+.ticker-track { display: flex; align-items: center; width: max-content; animation: tick 48s linear infinite; }
+@keyframes tick { to { translate: -50% 0; } }
+/* the Latin: black type on cream tape, running leftwards */
+.ticker.en { rotate: -2deg; background: var(--fg); border-block: 3px solid #100b0d; box-shadow: 0 6px 0 var(--atmo), 0 0 40px rgba(241, 143, 97, 0.25); }
+.ticker.en span { display: flex; align-items: center; gap: 0.6em; padding-right: 0.6em; color: #100b0d; font: 900 min(4.9rem, 8.25vh, 6.75vw)/1.05 var(--font-bold); font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
+.ticker.en i { width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0.3em var(--accent); }
+/* the Urdu: neon Nastaliq on dark glass, running rightwards. Each copy of the name
+   turns from orange to blue in turn, slowly, one at a time, and back. */
+.ticker.ur { rotate: 1.3deg; margin-top: 0.9rem; background: linear-gradient(rgba(16, 11, 13, 0.78), rgba(30, 14, 16, 0.7)); border-block: 1px solid rgba(241, 143, 97, 0.45); box-shadow: 0 0 30px rgba(16, 11, 13, 0.6); }
+.ticker.ur .ticker-track { animation: tick-rtl 60s linear infinite, buzz 9s steps(1) infinite; }
+@keyframes tick-rtl { from { translate: -50% 0; } to { translate: 0 0; } }
+.ticker.ur span {
+  --hot: #ff5a2e; padding: 0 1.6em; white-space: nowrap;
+  font: 700 min(3.6rem, 6.6vh, 7vw)/2.05 'Nastaliq Name', 'Noto Nastaliq Urdu', serif;
+  color: color-mix(in srgb, var(--hot) 18%, #fff3e8);
+  text-shadow: 0 0 0.03em color-mix(in srgb, var(--hot) 40%, #fff), 0 0 0.1em var(--hot), 0 0 0.26em color-mix(in srgb, var(--hot) 65%, transparent), 0 0 0.7em color-mix(in srgb, var(--hot) 28%, transparent);
+  animation: nqfire 35.2s linear infinite both;
+}
+@keyframes nqfire {
+  0% { --hot: #ff5a2e; } 2.5% { --hot: #ffb070; } 3.75% { --hot: #9fd4ff; } 6.25%, 50% { --hot: #3f8cff; }
+  52.5% { --hot: #9fd4ff; } 53.75% { --hot: #ffb070; } 56.25%, 100% { --hot: #ff5a2e; }
+}
+/* an ageing sign: now and then a stutter; touching it makes it catch */
+@keyframes buzz { 0%, 61%, 63.5%, 66%, 100% { opacity: 1; } 62% { opacity: 0.55; } 64.5% { opacity: 0.7; } 92% { opacity: 0.85; } 92.6% { opacity: 1; } }
+.ticker.ur:hover .ticker-track { animation: tick-rtl 60s linear infinite, catch 0.5s steps(1) 1; }
+@keyframes catch { 0% { opacity: 0.5; } 20% { opacity: 1; } 40% { opacity: 0.6; } 60% { opacity: 1; } }
+.hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the role, the line and the buttons together, a little below the middle of the space under the tapes */
+.hero-in { grid-template-areas: 'id .' 'body .' '. .'; grid-template-rows: 1fr auto 0.7fr; padding-top: 1.5rem; }
+.hero-id { align-self: end; }
+.hero-body { align-self: start; }
+.hero-role { margin-bottom: 1.4rem; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+@media (max-width: 74.99rem) { .hero-in { grid-template-areas: 'id id' 'body body' '. .'; } }
+@media (max-width: 74.99rem) and (orientation: portrait) { .hero-in { grid-template-areas: 'id' 'body'; grid-template-rows: auto 1fr; } .hero-id { align-self: start; } }
+html[data-motion='off'] .ticker-track, html[data-motion='off'] .ticker.ur span { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ticker-track, .ticker.ur span { animation: none; } }
+
+/* Phones and upright tablets: the words on a quiet dark field, the scene in a
+   shallow strip of its own between the names and the words, with the atom and the
+   pods as its focus. No art behind text. */
+@media (max-width: 74.99rem) and (orientation: portrait) {
+  .hero { min-height: auto; }
+  .scene { position: relative; inset: auto; order: 1; flex: none; height: clamp(15rem, 38vh, 26rem); margin-top: -0.5rem; overflow: hidden; mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent); }
+  .tapes { order: 0; }
+  .hero-in { order: 2; flex: none; padding: 0.5rem 0 2rem; }
+  .hero-index { order: 3; }
+  .scene-shade, .scene .night { display: none; }
+  .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; max-width: 24rem; }
+  .actions .button { width: 100%; }
+}
