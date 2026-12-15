@@ -1,6 +1,6 @@
 import { person, research } from './content'
 
-// The one-page CV. `npm run cv` prints this page to public/Syed-Ali-Komail-Raza-CV.pdf, so edit it here only.
+// `npm run cv` prints this page to public/Syed-Ali-Komail-Raza-CV.pdf
 export const PDF = '/Syed-Ali-Komail-Raza-CV.pdf'
 
 const WORK = [

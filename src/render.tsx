@@ -7,7 +7,6 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 export const paths = PAGES.map((p) => p.path)
 
-// One page as HTML: what goes in <head>, and the page itself.
 export function render(path: string) {
   const clean = path.endsWith('/') ? path : `${path}/`
   const page = PAGES.find((p) => p.path === clean) ?? { path: '/404.html', key: 'lost', title: 'Not found', description: 'There is nothing at this address.', view: Lost }

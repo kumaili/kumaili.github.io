@@ -1,5 +1,3 @@
-// A dated path through the CV. Every line matches the CV.
-
 const PATH: { when: string; what: React.ReactNode; where: string }[] = [
   { when: '2012–2016', what: 'B.Sc. Biology, minor in political science', where: 'LUMS, Lahore' },
   { when: '2014–2015', what: 'Director of external relations: student exchanges with partners in five countries', where: 'AIESEC Lahore' },

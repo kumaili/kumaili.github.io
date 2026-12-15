@@ -1,4 +1,3 @@
-// After the build: write every page as its own HTML file, plus the not-found page and a sitemap.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { paths, render } from '../.ssr/render.js'
 

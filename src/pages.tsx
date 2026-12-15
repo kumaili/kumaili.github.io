@@ -7,7 +7,6 @@ import winters from './data/winters.json'
 
 type Page = { path: string; key: string; title: string; description: string; view: () => React.JSX.Element }
 
-// My own photographs: file name, the widths on disk, the largest one's size, and what is in the picture.
 const PHOTOS = {
   preglow: { w: [800, 1600], size: [1600, 2602], alt: 'Bare branches and the edge of a glass balcony in silhouette against an orange and teal sky before sunrise.' },
   'wet-street': { w: [800, 1600], size: [1600, 902], alt: 'A rain-wet street at night, coloured traffic and shop lights reflected on the asphalt, a cyclist passing.' },
@@ -26,7 +25,6 @@ function Photo({ name, sizes, className, eager }: { name: keyof typeof PHOTOS; s
   )
 }
 
-// A project's picture: a screenshot if it has one, otherwise its drawing.
 function Picture({ p, sizes, eager }: { p: Project; sizes: string; eager?: boolean }) {
   if (!p.image) return ART[p.slug]?.() ?? null
   const f = (w: number) => `/previews/${p.image!.src}-${w}.webp`
@@ -58,7 +56,6 @@ function Shell({ at, children }: { at?: string; children: React.ReactNode }) {
   )
 }
 
-// The projects, hung at different sizes. The order and the sizes follow the list in content.ts.
 function Wall({ heading: H }: { heading: 'h2' | 'h3' }) {
   return (
     <ul className="wall">

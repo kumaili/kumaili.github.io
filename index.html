@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // Links to the old site kept the page in the hash (/#/work). Send them to the real address.
+      // Old addresses: /#/work
       if (location.pathname === '/' && location.hash) {
         var to = { work: '/work/', research: '/research/', thesis: '/research/', climate: '/research/#winters', about: '/about/', path: '/about/', next: '/about/', contact: '/about/#contact' }[location.hash.replace(/^#\/?/, '').split('/')[0]]
         if (to) location.replace(to)

@@ -1,8 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-// While you work, pages are rendered on request by the same code that writes them
-// at build time (scripts/prerender.mjs), so what you see is what gets published.
+// Renders pages on request in dev; scripts/prerender.mjs does it for the build
 function pages(): Plugin {
   return {
     name: 'pages',
@@ -23,7 +22,6 @@ function pages(): Plugin {
   }
 }
 
-// https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), pages()],
   build: { copyPublicDir: !isSsrBuild },

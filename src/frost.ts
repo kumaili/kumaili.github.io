@@ -1,13 +1,12 @@
-// Sixty-five winters in Jena, one row each, one column per day from 15 October to 20 March.
-// ERA5-Land hourly 2 m temperature, grid cell 51.0 N 11.5 E; value = hours below 0 °C that day.
+// Hours below 0 °C per day in Jena, 15 October to 20 March, one row per winter.
+// ERA5-Land hourly 2 m temperature, grid cell 51.0 N 11.5 E.
 import frost from './data/frost_daily.json'
 
 const STUDY = [2019, 2020, 2021, 2022, 2023]
 const MONTHS: [string, number][] = [['Nov', 17], ['Dec', 47], ['Jan', 78], ['Feb', 109], ['Mar', 137]]
 const YEARS = [1961, 1980, 2000, 2020]
-// from dusk to frost: teal for an hour or two, near-white for a whole day below zero
 const RAMP = [[44, 104, 108], [70, 138, 141], [121, 178, 179], [185, 213, 211], [245, 250, 249]]
-const GOLD = '#f07a3c'
+const EMBER = '#f07a3c'
 
 export function colour(hours: number) {
   const x = (Math.min(hours, 24) / 24) * (RAMP.length - 1)
@@ -15,7 +14,7 @@ export function colour(hours: number) {
   return `rgb(${RAMP[i].map((v, j) => Math.round(v + (RAMP[i + 1][j] - v) * (x - i))).join()})`
 }
 
-// A winter is named by the year of its spring, so October to December belong to the year before.
+// Winter 2021 runs from October 2020 to March 2021
 function dayName(winter: number, day: number) {
   const d = new Date(Date.UTC(2001, 9, 15 + day))
   return `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })} ${day < frost.jan1 ? winter - 1 : winter}`
@@ -54,13 +53,13 @@ export function chart(box: HTMLElement) {
         ctx.fillRect(x * w, y * h, w + 0.4, h * 0.84)
       })
       if (STUDY.includes(winter.w)) {
-        ctx.fillStyle = GOLD
+        ctx.fillStyle = EMBER
         ctx.fillRect(0, y * h, 10, h * 0.84)
         ctx.fillRect(width - 10, y * h, 10, h * 0.84)
       }
     })
     if (!hit) return
-    ctx.strokeStyle = GOLD
+    ctx.strokeStyle = EMBER
     ctx.lineWidth = 3
     ctx.strokeRect(hit.x * w - 4, hit.y * h - 4, w + 8, h + 8)
   }
@@ -80,7 +79,6 @@ export function chart(box: HTMLElement) {
     }
     canvas.addEventListener('pointermove', at)
     canvas.addEventListener('pointerdown', at)
-    // the same reading from the keyboard
     canvas.tabIndex = 0
     canvas.addEventListener('keydown', (e) => {
       const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]

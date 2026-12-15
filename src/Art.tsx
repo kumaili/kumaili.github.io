@@ -1,6 +1,4 @@
-// Flat drawings for the two projects that have nothing public to screenshot.
-
-// A carton laid flat: solid lines are cut, dashed lines are folded.
+// Carton laid flat: solid lines are cuts, dashed lines are folds
 function Carton() {
   const y0 = 190, y1 = 450
   const xs = [60, 290, 420, 650, 780] // front, side, back, side, glue flap
@@ -26,7 +24,7 @@ function Carton() {
   )
 }
 
-// Short reads stacked along a genome, with one position picked out. Illustrative.
+// Reads stacked along a genome (not real data)
 function reads() {
   let seed = 7
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647

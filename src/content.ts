@@ -1,5 +1,3 @@
-// All page text lives here. Facts match the CV; nothing here is invented.
-
 export const person = {
   name: 'Syed Ali Komail Raza',
   urdu: 'سید علی کمیل رضا',
@@ -15,20 +13,17 @@ export const person = {
 }
 
 export type Project = {
-  slug: string // the page address: /work/<slug>/
-  short: string // the big title on the wall
+  slug: string // /work/<slug>/
+  short: string // title on the wall
   title: string
   summary: string
   what: string
   stack: string
   href?: string
   linkText?: string
-  // one to three short facts from `what` that the summary doesn't already give; Home shows the first two
-  highlights: string[]
+  highlights: string[] // Home shows the first two
   note?: string
-  // a screenshot: `src` is the file name in public/previews without its size, so 'murmur' means
-  // murmur-800.webp and murmur-1600.webp (both 16:10). Without one, add a drawing in src/Art.tsx.
-  image?: { src: string; alt: string }
+  image?: { src: string; alt: string } // src: file name in public/previews, without the size
 }
 
 export const projects: Project[] = [

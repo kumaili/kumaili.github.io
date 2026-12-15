@@ -1,6 +1,5 @@
 name: Check
 
-# Lint and build every pull request, so a broken change is caught before it reaches main and deploys.
 on:
   pull_request:
     branches: [main]

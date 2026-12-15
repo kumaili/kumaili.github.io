@@ -1,5 +1,4 @@
-/* One stylesheet. Every colour is taken from one photograph, Preglow: the branches, the sunrise,
-   the pink above it, the grey dawn and the teal of the glass. */
+/* Colours sampled from public/photos/preglow */
 :root {
   --ink: #120805;
   --ember: #f07a3c;
@@ -33,7 +32,7 @@ body[data-page='work'], body[data-page='quoting'], body[data-page='genome'] { --
 body[data-page='macroscope'], body[data-page='networks-die'] { --ground: var(--sky); }
 body[data-page='murmur'], body[data-page='about'] { --ground: var(--blush); }
 
-/* Type: one family at its two extremes. Wide and black for the name, narrow and black for titles. */
+/* Type */
 .title, .big, .piece h2, .piece h3, .next { font-weight: 900; font-stretch: 62%; line-height: 0.84; letter-spacing: -0.015em; text-transform: uppercase; text-wrap: balance; }
 .title { font-size: clamp(60px, 23.6vw, 400px); margin: 0.1em 0 0 -0.03em; padding: 0 var(--gut); }
 .big { font-size: clamp(60px, 13vw, 210px); padding: 0 var(--gut); margin: clamp(72px, 10vw, 160px) 0 24px; }
@@ -55,7 +54,7 @@ body[data-page='murmur'], body[data-page='about'] { --ground: var(--blush); }
 
 @media (max-width: 55.99rem) { [data-page='home'] .brand { display: none; } [data-page='home'] .bar nav { flex: 1; justify-content: space-between; } }
 
-/* The opening: four pieces hung over one another. */
+/* Opening */
 .hang { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; background: var(--teal); }
 .hang > * { grid-column: 1; }
 .h-name { font-weight: 900; text-transform: uppercase; line-height: 0.8; padding: 26px var(--gut) 20px; background: var(--paper); border-bottom: var(--line); }
@@ -68,7 +67,7 @@ body[data-page='murmur'], body[data-page='about'] { --ground: var(--blush); }
 .h-say { background: var(--teal); color: var(--paper); padding: 30px var(--gut) 34px; }
 .h-say > p:first-child { font-size: clamp(26px, 2.9vw, 44px); line-height: 1.14; font-weight: 650; text-wrap: pretty; margin-bottom: 22px; }
 
-/* The work, hung at uneven sizes. */
+/* Work */
 .wall { padding: clamp(48px, 8vw, 130px) var(--gut); display: grid; gap: clamp(56px, 8vw, 130px) clamp(24px, 4vw, 64px); }
 .pic { border: var(--line); background: var(--ink); overflow: hidden; }
 .pic img, .pic svg { width: 100%; }
@@ -102,7 +101,7 @@ body[data-page='murmur'], body[data-page='about'] { --ground: var(--blush); }
 .foot .fine { font-size: 14px; color: var(--sky); margin-top: 14px; max-width: 80ch; }
 .foot :focus-visible { outline-color: var(--ember); box-shadow: none; }
 
-/* A project page: the title runs over its picture. */
+/* Project page */
 .project .title { font-size: clamp(48px, 16.4vw, 290px); position: relative; z-index: 1; margin-bottom: -0.1em; }
 .project .pic { margin: 0 var(--gut); }
 .project-quoting .pic { background: var(--blush); padding: 6% 8% 4%; }

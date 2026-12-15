@@ -1,5 +1,3 @@
-// Schematics of the thesis designs. Design facts only: no unpublished results.
-
 type Mark = 'v' | 'o' | '-'
 
 const STUDIES = ['Wild plants, five winters', 'Soil and site separated', 'Winter, genotype and soil in chambers', 'Synthesis with published series']
@@ -60,7 +58,7 @@ const MARK_LABEL: Record<Mark, string> = {
 
 const MARK: Record<Mark, string> = { v: '●', o: '○', '-': '–' }
 
-// Wide screens get the plate; phones get one block per study, so nothing scrolls sideways.
+// A table on wide screens, one block per study on phones
 export function StudyMatrix() {
   const cell = (m: Mark, text: string, factor?: string) => (
     <>
@@ -107,7 +105,7 @@ export function StudyMatrix() {
   )
 }
 
-// Schematic of the field sites on the Saale in Jena. Positions approximate; distances from the thesis.
+// Field sites along the Saale. Positions are approximate, distances are from the thesis.
 export function SiteMap() {
   return (
     <figure className="figure">
@@ -177,7 +175,7 @@ export function SiteMap() {
   )
 }
 
-// The reciprocal translocation, as a timeline with the crossing of soils and sites.
+// Reciprocal translocation
 export function Translocation() {
   return (
     <figure className="figure">
@@ -251,7 +249,7 @@ export function Translocation() {
   )
 }
 
-// The chamber programme: autumn, a short cold winter, spring, and a control without winter.
+// Climate chamber programme
 export function ChamberProgramme() {
   return (
     <figure className="figure">
@@ -286,7 +284,7 @@ export function ChamberProgramme() {
   )
 }
 
-// From leaf to model: the sequencing pipeline, with the checks that mattered.
+// Sequencing pipeline
 export function Pipeline() {
   const steps = [
     { t: 'Leaves', d: '2–3 rosette leaves, washed, −80 °C' },
