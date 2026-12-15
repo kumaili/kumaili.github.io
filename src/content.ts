@@ -71,18 +71,6 @@ export const projects: Project[] = [
     image: { src: 'macroscope', alt: 'Screenshot of Macroscope: a hexagon map of the synthetic city, each hexagon coloured by how many people are in it, with transit lines running out to a satellite town and the airport.' },
     linkText: 'Source code',
   },
-  {
-    slug: 'networks-die',
-    short: 'When Networks Die',
-    title: 'When Networks Die',
-    summary: 'A map of 5,000 years of trade networks linking up, falling apart and finding each other again.',
-    what: 'A map of 5,000 years of trade networks. You can watch civilisations link up, fall apart and find each other again.',
-    stack: 'JavaScript',
-    highlights: ['An interactive map that runs in the browser'],
-    href: 'https://plantmicrobiosis.github.io/networks-die/',
-    image: { src: 'networks-die', alt: 'Screenshot of When Networks Die: Bronze Age trade routes linking Egypt, the Hittites, Cyprus, the Levant and Babylon on a relief map.' },
-    linkText: 'Live demo',
-  },
 ]
 
 export const research = {
