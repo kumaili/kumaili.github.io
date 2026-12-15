@@ -26,7 +26,7 @@ const PATH: { when: string; what: React.ReactNode; where: string }[] = [
     what: 'PhD research on the leaf microbiome through winter (thesis submitted 2026, defence expected February–April 2027); taught Microbiome Analysis to M.Sc. students for two years; co-supervised two theses',
     where: 'FSU Jena, IMPRS for Chemical Ecology',
   },
-  { when: '2023', what: 'Organised a plant-microbiome symposium for about 150 people; poster with a travel award at IS-MPMI', where: 'Jena; Rhode Island' },
+  { when: '2023', what: 'Organised a plant-microbiome symposium for about 150 people', where: 'Jena' },
   { when: '2024–', what: 'Artist manager: scheduling and logistics', where: 'SonneMondSterne festival' },
   { when: '2026', what: 'Thesis submitted; freelance software for a manufacturer; Neo4j certification', where: 'Jena' },
 ]
