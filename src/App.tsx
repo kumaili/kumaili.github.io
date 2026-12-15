@@ -127,7 +127,7 @@ function Topbar({ route, motion, toggleMotion }: { route: Route; motion: boolean
             </a>
           ))}
         </nav>
-        <button className="motion-btn" aria-pressed={!motion} onClick={toggleMotion}>
+        <button className="motion-btn" onClick={toggleMotion}>
           {motion ? 'Pause motion' : 'Play motion'}
         </button>
         <button ref={btn} className="menu-btn" aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen(!open)}>

@@ -302,7 +302,8 @@ h1, h2, h3 { text-wrap: balance; }
   .scene-svg .flowing { filter: none; }
   .scene-shade { background: linear-gradient(0deg, rgba(16, 11, 13, 0.95) 0%, rgba(16, 11, 13, 0.82) 55%, rgba(16, 11, 13, 0.3) 80%, rgba(16, 11, 13, 0.6) 100%); }
   .chapter-motif { width: 85vw; right: -30%; opacity: 0.1; }
-  .page-title { font-size: clamp(2.4rem, 13vw, 3.6rem); }
+  /* sized so the longest title, Research, stays inside the gutters from 320px up */
+  .page-title { font-size: clamp(2.2rem, 11.6vw, 3.6rem); }
   .project { padding: 1.1rem 1rem; }
 }
 
@@ -562,3 +563,11 @@ html[data-motion='off'] .ticker-track, html[data-motion='off'] .ticker.ur span {
   .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; max-width: 24rem; }
   .actions .button { width: 100%; }
 }
+
+/* Text links that stand alone: at least 24px tall, and a full 44px under a finger. */
+.dest, .dest a, .home-more { display: inline-flex; align-items: center; min-height: 24px; }
+.dest { display: flex; } /* the same height with or without a link, so cards in a row line up */
+@media (pointer: coarse) { .dest, .dest a, .home-more { min-height: 44px; } }
+
+/* The motion switch also covers the cards and figures that ease in on scroll. */
+html[data-motion='off'] [data-reveal] { opacity: 1; transform: none; transition: none; }

@@ -1,5 +1,7 @@
 # Design plan: kumaili.github.io
 
+> This is a history of the design, oldest first; earlier revisions describe things that have since been replaced, such as the network hero and the handwritten name in Gulzar (`src/data/nastaliq.json` no longer exists). Figure numbers here are the old ones: the site now counts from Fig. 1, so old Fig. 2 is Fig. 1. For the site as it is, see "Where things are" in `README.md`.
+
 **Subject:** Syed Ali Komail Raza works with messy data from complicated systems. Their PhD followed leaf bacteria through winter, and they now build data pipelines and software.
 **Audience:** hiring managers, PIs and collaborators arriving from a CV or LinkedIn.
 **Job:** in 30 seconds, show who they are, what they can build, and what they care about, with links to the evidence.

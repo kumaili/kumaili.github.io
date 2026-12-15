@@ -38,6 +38,11 @@ export function animateOnView(el: Element, duration: number, onFrame: (p: number
     ([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
+      // the site's own motion switch: draw the finished figure straight away
+      if (document.documentElement.dataset.motion === 'off') {
+        onFrame(1)
+        return
+      }
       const t0 = performance.now()
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / duration)

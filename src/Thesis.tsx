@@ -96,7 +96,7 @@ export function StudyMatrix() {
         </table>
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 2</b> Four studies, five factors.{' '}
+        <span className="tag tag-design">study design</span> <b>Fig. 1</b> Four studies, five factors.{' '}
         <span className="mk mk-v" aria-hidden="true" /> varied by design, <span className="mk mk-o" aria-hidden="true" />{' '}
         present but confounded or nested, <span className="mk mk-f" aria-hidden="true" /> held fixed. Each study fills a
         gap the others leave.
@@ -167,7 +167,7 @@ export function SiteMap() {
         </g>
       </svg>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 3</b> Where. Four wild populations grow in sandy
+        <span className="tag tag-design">study design</span> <b>Fig. 2</b> Where. Four wild populations grow in sandy
         soil between cobblestones along the Saale, 0.6 to 3.1 km apart. Filled markers (JT, SW1) and open markers (NG2, Woe) show their two glucosinolate chemotypes. Split rectangles: the two gardens of the soil
         experiment, each holding both soils. Schematic, not to scale.
       </figcaption>
@@ -241,7 +241,7 @@ export function Translocation() {
       </svg>
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 4</b> Separating soil from site. Plants in two
+        <span className="tag tag-design">study design</span> <b>Fig. 3</b> Separating soil from site. Plants in two
         inoculated soils were moved so that each garden held both, then sampled in winter and in spring. The paper asks
         how the balance of soil and site shifts between the two dates.
       </figcaption>
@@ -277,7 +277,7 @@ export function ChamberProgramme() {
         </div>
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 5</b> The chamber programme behind five
+        <span className="tag tag-design">study design</span> <b>Fig. 4</b> The chamber programme behind five
         experiments: two winter severities, natural accessions, hormone mutants, co-cultivation and UV-treated soil.
       </figcaption>
     </figure>
@@ -306,7 +306,7 @@ export function Pipeline() {
         ))}
       </ol>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 6</b> From leaf to model. Most of the work sat in the
+        <span className="tag tag-design">study design</span> <b>Fig. 5</b> From leaf to model. Most of the work sat in the
         sixth step: catching weak plate rows, cross-talk between samples and mislabelled tubes before they became
         findings.
       </figcaption>

@@ -178,7 +178,7 @@ export function FrostRings() {
         ))}
       </div>
       <figcaption>
-        <span className="tag tag-measured">measured</span> <b>Fig. 7</b> Sixty-five winters in Jena. Each ring is one
+        <span className="tag tag-measured">measured</span> <b>Fig. 6</b> Sixty-five winters in Jena. Each ring is one
         winter, 15 October to 20 March, from 1961 at the centre to 2025 at the edge; brighter means more hours below 0 °C
         that day. Gold, in the gap at the top: the five winters I sampled. Dashed spoke: 1 January.
         <span className="readout" aria-live="polite">
@@ -222,7 +222,7 @@ export function StudyWinters() {
         })}
       </ul>
       <figcaption>
-        <span className="tag tag-measured">measured</span> <b>Fig. 8</b> Frost hours, October to March, in the five
+        <span className="tag tag-measured">measured</span> <b>Fig. 7</b> Frost hours, October to March, in the five
         winters I sampled. Teal: before 1 January; pale: after. A winter is named by the year of its spring. All five
         had fewer frost hours than the 1961–1990 average of about 1,330.
       </figcaption>
