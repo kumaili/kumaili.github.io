@@ -25,7 +25,7 @@ const PATH: { when: string; what: React.ReactNode; where: string }[] = [
   { when: '2021', what: 'Technical assistant in natural product biosynthesis', where: 'MPI for Chemical Ecology' },
   {
     when: '2021–2026',
-    what: 'PhD on the leaf microbiome through winter; taught Microbiome Analysis to M.Sc. students for two years; co-supervised two theses',
+    what: 'PhD research on the leaf microbiome through winter (thesis submitted 2026, defence expected February–April 2027); taught Microbiome Analysis to M.Sc. students for two years; co-supervised two theses',
     where: 'FSU Jena, IMPRS for Chemical Ecology',
   },
   { when: '2023', what: 'Organised a plant-microbiome symposium for about 150 people; poster with a travel award at IS-MPMI', where: 'Jena; Rhode Island' },
@@ -39,9 +39,9 @@ export default function Path() {
     <ol className="path">
       {PATH.map((p, i) => (
         <li key={i}>
-          <span className="p-when">{p.when}</span>
-          <span className="p-what">{p.what}</span>
-          <span className="p-where">{p.where}</span>
+          <b>{p.when}</b>
+          <span>{p.what}</span>
+          <span className="soft">{p.where}</span>
         </li>
       ))}
     </ol>

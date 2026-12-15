@@ -1,6 +1,6 @@
 # Design plan: kumaili.github.io
 
-> This is a history of the design, oldest first; earlier revisions describe things that have since been replaced, such as the network hero and the handwritten name in Gulzar (`src/data/nastaliq.json` no longer exists). Figure numbers here are the old ones: the site now counts from Fig. 1, so old Fig. 2 is Fig. 1. For the site as it is, see "Where things are" in `README.md`.
+> This is a history of the design, oldest first; earlier revisions describe things that have since been replaced, such as the network hero and the handwritten name in Gulzar (`src/data/nastaliq.json` no longer exists). Figure numbers here are the old ones: the site now counts from Fig. 1, so old Fig. 2 is Fig. 1. The last revision describes the site as it is.
 
 **Subject:** Syed Ali Komail Raza works with messy data from complicated systems. Their PhD followed leaf bacteria through winter, and they now build data pipelines and software.
 **Audience:** hiring managers, PIs and collaborators arriving from a CV or LinkedIn.
@@ -113,3 +113,16 @@ The hero is a **living co-occurrence network of leaf bacteria**. It is the kind 
 - An earlier try that walked a pen point along each letter's skeleton was dropped: branch order made hairlines and ascenders appear on their own, as stray streaks.
 - The face is Gulzar (SIL Open Font License). `tools/nastaliq_name.py` shapes it once with HarfBuzz, rasterises each word, takes the skeleton of the letters (the centreline) and the ink width along it, and separates dots from letter bodies by size. The result is `src/data/nastaliq.json` (about 29 kB), so visitors never download an Urdu font.
 - Reduced motion leaves the Urdu name out.
+
+## Revision 8: the hang (December 2026)
+
+The owner asked for neo-brutalism that is professional, a broader opening, and a site made the way a visual artist would make it.
+
+- **The idea:** the site is a wall of large, uneven pieces, not a grid of equal cards. The opening hangs four over one another: the name, a photograph, the Urdu name and one sentence.
+- **Photographs:** the owner's own, back from an earlier version: *Preglow* (opening), *Weed* (research), a wet street (contact), the JenTower (About). No generated pictures.
+- **Colour:** all six colours come from *Preglow*: ink #120805, ember #f07a3c, blush #f2b9a4, sky #b7cbca, teal #17565b, paper #f7faf9. Each page stands on one of them. Lowest text contrast: 7.1 to 1.
+- **Type:** Archivo only, at its two extremes. Wide and black for the first line of the name, narrow and black for titles, plain for reading.
+- **Lines:** one weight, 4 px. A hard shadow only on buttons, and it closes when pressed.
+- **Motion:** none of its own. Buttons press, and the frost chart answers the pointer and the arrow keys.
+- **Structure:** real addresses, a page for each project, Climate inside Research, Contact inside About, a CV page that also prints the PDF.
+

@@ -2,12 +2,7 @@
 
 type Mark = 'v' | 'o' | '-'
 
-const STUDIES = [
-  { short: 'Wild plants', long: 'Wild plants, five winters' },
-  { short: 'Soil × site', long: 'Soil and site separated' },
-  { short: 'Chambers', long: 'Winter, genotype and soil in chambers' },
-  { short: 'Synthesis', long: 'Synthesis with published series' },
-]
+const STUDIES = ['Wild plants, five winters', 'Soil and site separated', 'Winter, genotype and soil in chambers', 'Synthesis with published series']
 
 const ROWS: { factor: string; cells: [Mark, string][] }[] = [
   {
@@ -63,43 +58,50 @@ const MARK_LABEL: Record<Mark, string> = {
   '-': 'held fixed or not compared',
 }
 
+const MARK: Record<Mark, string> = { v: '●', o: '○', '-': '–' }
+
+// Wide screens get the plate; phones get one block per study, so nothing scrolls sideways.
 export function StudyMatrix() {
+  const cell = (m: Mark, text: string, factor?: string) => (
+    <>
+      <span aria-label={MARK_LABEL[m]} role="img">{MARK[m]}</span> {factor && <b>{factor}: </b>}
+      {text}
+    </>
+  )
   return (
-    <figure className="figure" data-reveal>
-      <div className="matrix-wrap" tabIndex={0} role="region" aria-label="Study design table (scrolls sideways on small screens)">
-        <table className="matrix">
-          <thead>
-            <tr>
-              <th scope="col">
-                <span className="sr-only">Factor</span>
-              </th>
-              {STUDIES.map((s) => (
-                <th scope="col" key={s.short}>
-                  {s.long}
-                </th>
-              ))}
+    <figure className="figure">
+      <table className="plate">
+        <thead>
+          <tr>
+            <td />
+            {STUDIES.map((s) => <th scope="col" key={s}>{s}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {ROWS.map((r) => (
+            <tr key={r.factor}>
+              <th scope="row">{r.factor}</th>
+              {r.cells.map(([m, text]) => <td key={text} className={`m-${m === '-' ? 'f' : m}`}>{cell(m, text)}</td>)}
             </tr>
-          </thead>
-          <tbody>
-            {ROWS.map((r) => (
-              <tr key={r.factor}>
-                <th scope="row">{r.factor}</th>
-                {r.cells.map(([m, text], i) => (
-                  <td key={i}>
-                    <span className={`mk mk-${m === '-' ? 'f' : m}`} aria-label={MARK_LABEL[m]} role="img" />
-                    {text}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          ))}
+        </tbody>
+      </table>
+      <div className="plate-phone">
+        {STUDIES.map((s, i) => (
+          <div key={s}>
+            <h3>{s}</h3>
+            <ul>
+              {ROWS.map((r) => {
+                const [m, text] = r.cells[i]
+                return <li key={r.factor} className={`m-${m === '-' ? 'f' : m}`}>{cell(m, text, r.factor)}</li>
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 1</b> Four studies, five factors.{' '}
-        <span className="mk mk-v" aria-hidden="true" /> varied by design, <span className="mk mk-o" aria-hidden="true" />{' '}
-        present but confounded or nested, <span className="mk mk-f" aria-hidden="true" /> held fixed. Each study fills a
-        gap the others leave.
+        <span className="tag">study design</span> <b>Fig. 3</b> Four studies, five factors. ● varied by design, ○ present
+        but confounded or nested, – held fixed. Each study fills a gap the others leave.
       </figcaption>
     </figure>
   )
@@ -108,7 +110,7 @@ export function StudyMatrix() {
 // Schematic of the field sites on the Saale in Jena. Positions approximate; distances from the thesis.
 export function SiteMap() {
   return (
-    <figure className="figure" data-reveal>
+    <figure className="figure">
       <svg viewBox="0 0 320 300" className="sitemap" role="img" aria-labelledby="sitemap-t">
         <title id="sitemap-t">
           Schematic of the field sites along the river Saale in Jena: four wild populations, 0.6 to 3.1 km apart, and two
@@ -167,7 +169,7 @@ export function SiteMap() {
         </g>
       </svg>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 2</b> Where. Four wild populations grow in sandy
+        <span className="tag">study design</span> <b>Fig. 4</b> Where. Four wild populations grow in sandy
         soil between cobblestones along the Saale, 0.6 to 3.1 km apart. Filled markers (JT, SW1) and open markers (NG2, Woe) show their two glucosinolate chemotypes. Split rectangles: the two gardens of the soil
         experiment, each holding both soils. Schematic, not to scale.
       </figcaption>
@@ -178,7 +180,7 @@ export function SiteMap() {
 // The reciprocal translocation, as a timeline with the crossing of soils and sites.
 export function Translocation() {
   return (
-    <figure className="figure" data-reveal>
+    <figure className="figure">
       <div className="scroll-x">
       <svg viewBox="0 0 600 180" className="transloc" role="img" aria-labelledby="tl-t">
         <title id="tl-t">
@@ -241,7 +243,7 @@ export function Translocation() {
       </svg>
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 3</b> Separating soil from site. Plants in two
+        <span className="tag">study design</span> <b>Fig. 5</b> Separating soil from site. Plants in two
         inoculated soils were moved so that each garden held both, then sampled in winter and in spring. The paper asks
         how the balance of soil and site shifts between the two dates.
       </figcaption>
@@ -252,7 +254,7 @@ export function Translocation() {
 // The chamber programme: autumn, a short cold winter, spring, and a control without winter.
 export function ChamberProgramme() {
   return (
-    <figure className="figure" data-reveal>
+    <figure className="figure">
       <div className="programme" role="img" aria-label="Chamber programme: autumn for two weeks, then a two-week winter, then spring; a static control stays in autumn conditions.">
         <div className="lane">
           <span className="stage autumn">
@@ -277,7 +279,7 @@ export function ChamberProgramme() {
         </div>
       </div>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 4</b> The chamber programme behind five
+        <span className="tag">study design</span> <b>Fig. 6</b> The chamber programme behind five
         experiments: two winter severities, natural accessions, hormone mutants, co-cultivation and UV-treated soil.
       </figcaption>
     </figure>
@@ -296,7 +298,7 @@ export function Pipeline() {
     { t: 'Models', d: 'mixed, Bayesian and meta-analysis' },
   ]
   return (
-    <figure className="figure" data-reveal>
+    <figure className="figure">
       <ol className="pipeline">
         {steps.map((s) => (
           <li key={s.t}>
@@ -306,7 +308,7 @@ export function Pipeline() {
         ))}
       </ol>
       <figcaption>
-        <span className="tag tag-design">study design</span> <b>Fig. 5</b> From leaf to model. Most of the work sat in the
+        <span className="tag">study design</span> <b>Fig. 7</b> From leaf to model. Most of the work sat in the
         sixth step: catching weak plate rows, cross-talk between samples and mislabelled tubes before they became
         findings.
       </figcaption>
