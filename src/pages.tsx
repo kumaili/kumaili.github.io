@@ -197,7 +197,7 @@ function Research() {
         {research.papers.map((p) => <li key={p.doi}><a href={`https://doi.org/${p.doi}`}>{p.title}</a><span>{p.authors}. {p.venue}.</span></li>)}
       </ul>
       <div className="prose">
-        <p>Climate keeps coming back in my work. My M.Sc. thesis, with the Max Planck Institute for Biogeochemistry, looked at how populations respond to short swings in climate. In 2024 I gave a talk at ASM Microbe on climate-driven ecological change, and I hold a certificate in global energy and climate policy from the University of London.</p>
+        <p>Climate keeps coming back in my work. My M.Sc. thesis, with the Max Planck Institute for Biogeochemistry, looked at how populations respond to short swings in climate. I also hold a certificate in global energy and climate policy from the University of London.</p>
       </div>
     </Shell>
   )

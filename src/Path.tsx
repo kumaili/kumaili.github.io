@@ -27,7 +27,6 @@ const PATH: { when: string; what: React.ReactNode; where: string }[] = [
     where: 'FSU Jena, IMPRS for Chemical Ecology',
   },
   { when: '2023', what: 'Organised a plant-microbiome symposium for about 150 people; poster with a travel award at IS-MPMI', where: 'Jena; Rhode Island' },
-  { when: '2024', what: 'Talk on climate-driven ecological change', where: 'ASM Microbe, Atlanta' },
   { when: '2024–', what: 'Artist manager: scheduling and logistics', where: 'SonneMondSterne festival' },
   { when: '2026', what: 'Thesis submitted; freelance software for a manufacturer; Neo4j certification', where: 'Jena' },
 ]
