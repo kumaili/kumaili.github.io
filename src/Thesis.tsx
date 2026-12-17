@@ -312,7 +312,7 @@ export function Pipeline() {
       </ol>
       <figcaption>
         <span className="tag">study design</span> <b>Fig. 7</b> From leaf to model. Most of the work sat in the
-        sixth step: catching weak plate rows, cross-talk between samples and mislabelled tubes before they became
+        sixth step: catching weak plate rows and cross-talk between samples before they became
         findings.
       </figcaption>
     </figure>

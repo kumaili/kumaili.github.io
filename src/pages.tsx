@@ -72,16 +72,21 @@ function Head({ children, art }: { children: string; art: string }) {
 
 const CUTOUT: Record<string, string> = { quoting: 'desk/box', genome: 'desk/film', murmur: 'desk/tape', macroscope: 'clips/shoes' }
 
+// The highlight that says most about each project, shown on the Work page
+const PROOF: Record<string, number> = { quoting: 2, genome: 0, murmur: 0, macroscope: 1 }
+
 function Wall({ heading: H }: { heading: 'h2' | 'h3' }) {
   return (
     <ul className="wall">
       {projects.map((p, i) => (
         <li key={p.slug} className={`piece piece-${p.slug}`}>
-          <a href={`/work/${p.slug}/`}>
-            <div className="pic"><Picture p={p} sizes="(min-width: 56rem) 60vw, 100vw" eager={H === 'h2' && i === 0} /></div>
-            <H>{p.short}</H>
-          </a>
-          <p>{p.summary}</p>
+          <div className="words">
+            <H><a href={`/work/${p.slug}/`}>{p.short}</a></H>
+            <p>{p.summary}</p>
+            <p className="proof-tag">{p.highlights[PROOF[p.slug]]}</p>
+            <p className="stack">{p.stack}</p>
+          </div>
+          <div className="pic"><Picture p={p} sizes="(min-width: 56rem) 50vw, 100vw" eager={H === 'h2' && i === 0} /></div>
         </li>
       ))}
     </ul>

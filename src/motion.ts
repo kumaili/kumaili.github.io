@@ -81,11 +81,13 @@ export function startCover(root:HTMLElement){
     pupil.setAttribute('transform',px<0||still?'':`translate(${limit((px/W-.7)*86,-29,29)} ${limit((py/H-.6)*54,-14,14)})`)
     sun.style.transform=`scale(${.62+spread*.38+chaos*gap*.18})`
     const slots=narrow?slim:wide
+    // On a short, wide screen the objects get smaller, so they don't crowd the title
+    const squat=narrow?1:Math.min(1,H/W/.42)
     active.forEach((p,i)=>{
       const [u,v,size,tilt]=slots[i]
       const cell=(narrow?[3,0,4,1,2,6,5,7]:[5,0,3,1,4,2,6,7])[i]
       const ox=narrow?12.5+25*(cell%4):cell<4?10:90,oy=narrow?cell<4?13:82:14+cell%4*23
-      const w=W*mix(narrow?18:9.5,size,spread)*(1-chaos*.17)/100
+      const w=W*mix(narrow?18:9.5,size,spread)*(1-chaos*.17)/100*squat
       const a=sample(i*7),b=sample(i*7,1),theta=(i+turn)*Math.PI/4
       let x=mix(ox,u,spread)+chaos*((a-.55)*26+12*(scatter(i+turn)-.5))
       let y=mix(oy,v,spread)+chaos*((b-.55)*32+16*(scatter(i*2+turn)-.5))
