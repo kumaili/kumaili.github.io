@@ -6,7 +6,7 @@ const STUDY = [2019, 2020, 2021, 2022, 2023]
 const MONTHS: [string, number][] = [['Nov', 17], ['Dec', 47], ['Jan', 78], ['Feb', 109], ['Mar', 137]]
 const YEARS = [1961, 1980, 2000, 2020]
 const RAMP = [[44, 104, 108], [70, 138, 141], [121, 178, 179], [185, 213, 211], [245, 250, 249]]
-const EMBER = '#f07a3c'
+const EMBER = '#ff683b'
 
 export function colour(hours: number) {
   const x = (Math.min(hours, 24) / 24) * (RAMP.length - 1)

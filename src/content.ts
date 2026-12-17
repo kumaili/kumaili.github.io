@@ -2,13 +2,13 @@ export const person = {
   name: 'Syed Ali Komail Raza',
   urdu: 'سید علی کمیل رضا',
   intro:
-    'I take messy data from complicated systems and turn it into something people can use. My doctoral research followed the bacteria on wild Arabidopsis through five winters in Jena. Along the way I built software for a packaging manufacturer and worked through a whole human genome. Next I’d like to work on animal feed and soil carbon.',
+    'I take messy data from complicated systems and turn it into something people can use. My doctoral research followed the bacteria on wild Arabidopsis through five winters in Jena. The rest of the time I build things for fun, and fix the ones I broke myself.',
   linkedin: 'https://www.linkedin.com/in/kumaili',
   github: 'https://github.com/kumaili',
   vsco: 'https://vsco.co/kumaili/gallery',
   email: 'kumaili@icloud.com',
   opening: 'I take messy data from complicated systems and turn it into something people can use.',
-  role: 'Scientist and software developer. PhD thesis submitted in 2026, defence expected February–April 2027. Open to data roles in Germany or the EU.',
+  role: 'Scientist. PhD thesis submitted in 2026, defence expected February–April 2027. Open to data roles in Germany or the EU.',
   place: 'Jena, Germany',
 }
 
@@ -30,12 +30,12 @@ export const projects: Project[] = [
   {
     slug: 'quoting',
     short: 'Box in, price out',
-    title: 'Quoting system for a packaging manufacturer',
-    summary: 'A rate book and quoting engine for a packaging manufacturer, checked against their spreadsheets by about 1,500 tests.',
-    what: 'Paid freelance work. The costing rates lived in separate Excel sheets, so I pulled them into one rate book with a source and a date for every number. Now you enter a box size and get back a price, a quote and a production plan. About 1,500 automated tests check the results against the client’s own spreadsheets.',
+    title: 'Simamm Quote',
+    summary: 'An app for Simamm, a packaging factory in Multan. Type in a box size and it draws the box, lays it out and prices it.',
+    what: 'Paid freelance work for Simamm, built by directing AI coding agents and checking what they did. The costing rates lived in separate Excel sheets, so I pulled them into one rate book with a source and a date for every number. Now you enter a box size and get back a price, a quote and a production plan. The person who does the factory’s costing is testing it now.',
     stack: 'Python, FastAPI, SQLite',
-    highlights: ['A source and a date for every number in the rate book', 'A box size in; a price, a quote and a production plan out', 'About 1,500 automated tests against the client’s own spreadsheets'],
-    note: 'The code belongs to the client.',
+    highlights: ['A source and a date for every number in the rate book', 'A box size in; a price, a quote and a production plan out', '10,193 of 10,202 old costings matched to within half a percent'],
+    note: 'Shown with Simamm’s permission. The code and the rates belong to them.',
   },
   {
     slug: 'genome',
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     what: 'A side project. I started with a 94 GB alignment file for one human genome and worked through to population structure. I merged it with the 1000 Genomes reference panel, ran PCA and ADMIXTURE across the genome, and annotated the variants against gnomAD, ClinVar and dbNSFP. The tools had to be built from source on an ARM machine.',
     stack: 'bcftools, samtools, PLINK2, ADMIXTURE, Python',
     highlights: ['Merged with the 1000 Genomes panel; PCA and ADMIXTURE', 'Variants annotated against gnomAD, ClinVar and dbNSFP', 'Tools built from source on an ARM machine'],
-    note: 'Methods only; the data stay private.',
+    note: 'The data stay private, and so does anything about health.',
   },
   {
     slug: 'murmur',
@@ -90,22 +90,10 @@ export const research = {
       venue: 'Current Biology, 2022',
       authors: 'Zhang J, Komail Raza SA, … Hansson BS',
       doi: '10.1016/j.cub.2021.12.021',
+      plain: 'Tobacco hawkmoths prefer to lay their eggs on plants that beetles are already eating. The caterpillars grow more slowly there, but the beetles change how the plant smells, and parasitic wasps avoid it. I worked on this as a research assistant at the Max Planck Institute for Chemical Ecology, 2018–2020.',
     },
   ],
   certification: 'Neo4j Certified Professional, 2026',
 }
 
-export const now = [
-  {
-    topic: 'Animal feed from algae and microbes',
-    text: 'Algae, seaweed and microbial protein as animal feed, and what they do to the microbes in an animal’s gut. Some seaweeds cut methane from cattle by suppressing the microbes that make it.',
-  },
-  {
-    topic: 'Soil carbon',
-    text: 'Whether soil holds on to carbon or breathes it back out depends a lot on its microbes. I’d like to help measure that.',
-  },
-  {
-    topic: 'Pakistan and Germany under stress',
-    text: 'I’m from Pakistan and have lived in Germany for eight years. I keep coming back to how differently the two handled shocks like COVID: blanket lockdowns in one, Pakistan’s targeted “smart lockdown” in the other.',
-  },
-]
+export const next = 'Somewhere that living things, data and people meet. Climate, food, health, cities.'

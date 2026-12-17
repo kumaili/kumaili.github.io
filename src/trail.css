@@ -1,0 +1,22 @@
+.myTrail{margin-bottom:24px;border:var(--line);background:var(--ground);color:var(--ink);box-shadow:5px 5px var(--ink)}
+.myTrail[hidden]{display:none}
+.myTrailHead{display:flex;align-items:stretch;justify-content:space-between;background:var(--gold);border-bottom:var(--line);font:var(--mono);text-transform:uppercase}
+.myTrailHead span{align-self:center;padding:0 12px}
+.noteWall .myTrailHead button{min-width:44px;min-height:44px;border:0;border-left:var(--line);padding:0 16px}
+.myTrailList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;overflow:hidden}
+.myTrailList>div{box-shadow:0 0 0 3px var(--ink)}
+.myTrailList a{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:8px 10px}
+.myTrailList img{flex:none;width:46px;height:46px;object-fit:contain;filter:var(--paperCut);transition:filter .35s}
+.myTrailList span{min-width:0;font:var(--big);font-size:clamp(16px,1.35vw,24px);line-height:1.1;text-transform:uppercase;overflow-wrap:anywhere}
+.myTrailList a:hover{background:var(--gold)}
+.myTrail :is(a,button):focus-visible{position:relative;z-index:1;outline:4px solid var(--blue);outline-offset:-4px;box-shadow:none}
+.noteWall .myTrailHead button:hover:focus-visible{outline-color:var(--gold)}
+.myTrailList a:focus-visible{background:var(--gold)}
+@media(max-width:950px){
+.myTrailList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.myTrailList>div:first-child:nth-last-child(odd){grid-column:1/-1}
+}
+@media(max-width:740px){
+.myTrailList a{min-height:56px;padding:6px 8px;gap:8px}
+.myTrailList img{width:38px;height:38px}
+}

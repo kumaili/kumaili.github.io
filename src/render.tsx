@@ -35,7 +35,7 @@ export function render(path: string) {
     `<meta property="og:image" content="${SITE}/og.jpg" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    `<meta property="og:image:alt" content="${person.name}, in English and Urdu, beside a photograph of bare branches before sunrise." />`,
+    `<meta property="og:image:alt" content="${person.name}, in English and Urdu, above the words Ordered Chaos, among paper cutouts of a raven, a hawkmoth, a moon and a train." />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     page.key === 'home' ? '<link rel="preload" href="/fonts/noto-nastaliq-urdu-bold-name.woff2" as="font" type="font/woff2" crossorigin />' : '',
     page.key === 'home' ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',

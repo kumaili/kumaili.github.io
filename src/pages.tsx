@@ -1,15 +1,18 @@
+import Simamm from './Simamm'
+import Home from './Look'
 import { ART } from './Art'
+import Bar from './Bar'
 import Cv from './Cv'
 import Path from './Path'
 import { ChamberProgramme, Pipeline, SiteMap, StudyMatrix, Translocation } from './Thesis'
-import { now, person, projects, research, type Project } from './content'
+import { next, person, projects, research, type Project } from './content'
+import { notes } from './leaves'
+import Print from './Print'
 import winters from './data/winters.json'
 
 type Page = { path: string; key: string; title: string; description: string; view: () => React.JSX.Element }
 
 const PHOTOS = {
-  preglow: { w: [800, 1600], size: [1600, 2602], alt: 'Bare branches and the edge of a glass balcony in silhouette against an orange and teal sky before sunrise.' },
-  'wet-street': { w: [800, 1600], size: [1600, 902], alt: 'A rain-wet street at night, coloured traffic and shop lights reflected on the asphalt, a cyclist passing.' },
   weed: { w: [800, 1000], size: [1000, 462], alt: 'A small plant flowering in the moss between granite cobblestones.' },
   jentower: { w: [800, 1600], size: [1600, 2844], alt: 'The JenTower in Jena rising behind old houses under a pink dawn sky, bare branches in front.' },
 } as const
@@ -31,18 +34,11 @@ function Picture({ p, sizes, eager }: { p: Project; sizes: string; eager?: boole
   return <img src={f(800)} srcSet={`${f(800)} 800w, ${f(1600)} 1600w`} sizes={sizes} width={1600} height={1000} alt={p.image.alt} loading={eager ? undefined : 'lazy'} decoding="async" />
 }
 
-const NAV = [['Work', '/work/'], ['Research', '/research/'], ['About', '/about/'], ['CV', '/cv/']] as const
-
 function Shell({ at, children }: { at?: string; children: React.ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="bar">
-        <a className="brand" href="/" aria-current={at === '/' ? 'page' : undefined}>{person.name}</a>
-        <nav aria-label="Main">
-          {NAV.map(([label, href]) => <a key={href} href={href} aria-current={at === href ? 'page' : undefined}>{label}</a>)}
-        </nav>
-      </header>
+      <Bar at={at} />
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="foot">
         <p>
@@ -55,6 +51,26 @@ function Shell({ at, children }: { at?: string; children: React.ReactNode }) {
     </>
   )
 }
+
+// A way back to the note that linked here. client.ts shows it when ?from= names that note.
+function Back({ path }: { path: string }) {
+  const from = [...notes, { id: 'origin', title: 'Where are you from?', url: '/work/genome/' }]
+  return from.filter((n) => n.url === path).map((n) => (
+    <a key={n.id} className="back" data-from={n.id} href={`/#${n.id}`} hidden><span aria-hidden="true">←</span> Back to “{n.title}”</a>
+  ))
+}
+
+// The story about a project, for people who came in through the work pages
+function Stories({ path }: { path: string }) {
+  return notes.filter((n) => n.url === path).map((n) => <p key={n.id}><a href={`/#${n.id}`}>The story behind it: “{n.title}”</a></p>)
+}
+
+// The band at the top of a page, with one cutout from the story wall.
+function Head({ children, art }: { children: string; art: string }) {
+  return <div className="head"><h1 className="title">{children}</h1><div className="stamp"><Print art={art} /></div></div>
+}
+
+const CUTOUT: Record<string, string> = { quoting: 'desk/box', genome: 'desk/film', murmur: 'desk/tape', macroscope: 'clips/shoes' }
 
 function Wall({ heading: H }: { heading: 'h2' | 'h3' }) {
   return (
@@ -72,46 +88,10 @@ function Wall({ heading: H }: { heading: 'h2' | 'h3' }) {
   )
 }
 
-function Home() {
-  return (
-    <Shell at="/">
-      <div className="hang">
-        <div className="h-photo"><Photo name="preglow" sizes="(min-width: 56rem) 45vw, 100vw" eager /></div>
-        <h1 className="h-name"><span>Syed Ali</span> <span>Komail Raza</span></h1>
-        <p className="h-urdu" lang="ur" dir="rtl">{person.urdu}</p>
-        <div className="h-say">
-          <p>{person.opening}</p>
-          <p className="acts"><a className="btn" href="/work/">See the work</a> <a className="btn quiet" href="/cv/">Read the CV</a></p>
-        </div>
-      </div>
-      <section aria-labelledby="work-h">
-        <h2 id="work-h" className="sr">Selected work</h2>
-        <Wall heading="h3" />
-      </section>
-      <section className="ground" aria-labelledby="res-h">
-        <Photo name="weed" sizes="100vw" className="ground-photo" />
-        <div className="ground-say">
-          <h2 id="res-h" className="big">Five winters on a leaf</h2>
-          <p>My doctoral research followed the bacteria and fungi on wild Arabidopsis leaves through five winters in Jena, and what decides who ends up there.</p>
-          <p className="acts"><a className="btn" href="/research/">See the research</a></p>
-        </div>
-      </section>
-      <section className="street" aria-labelledby="hi-h">
-        <Photo name="wet-street" sizes="100vw" />
-        <div className="street-say">
-          <h2 id="hi-h" className="big">Say hello</h2>
-          <p>I live in Jena and I’m open to data roles in Germany or the EU.</p>
-          <p className="acts"><a className="btn" href={`mailto:${person.email}`}>{person.email}</a></p>
-        </div>
-      </section>
-    </Shell>
-  )
-}
-
 function Work() {
   return (
     <Shell at="/work/">
-      <h1 className="title">Work</h1>
+      <Head art="desk/box">Work</Head>
       <Wall heading="h2" />
     </Shell>
   )
@@ -121,12 +101,14 @@ function ProjectPage({ p }: { p: Project }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
   return (
     <Shell at="/work/">
+      <Head art={CUTOUT[p.slug]}>{p.short}</Head>
+      <Back path={`/work/${p.slug}/`} />
       <article className={`project project-${p.slug}`}>
-        <h1 className="title">{p.short}</h1>
-        <div className="pic"><Picture p={p} sizes="100vw" eager /></div>
+        {p.slug === 'quoting' ? <Simamm /> : <div className="pic"><Picture p={p} sizes="100vw" eager /></div>}
         <div className="p-text">
           <h2>{p.title}</h2>
           <p>{p.what}</p>
+          <Stories path={`/work/${p.slug}/`} />
           {p.href && <p className="acts"><a className="btn" href={p.href}>{p.linkText ?? 'Open'}</a></p>}
         </div>
         <div className="p-side">
@@ -146,10 +128,9 @@ const MOST = Math.max(...SAMPLED.map((w) => w.frost))
 function Research() {
   return (
     <Shell at="/research/">
-      <div className="opener">
-        <h1 className="title">Research</h1>
-        <Photo name="weed" sizes="100vw" eager />
-      </div>
+      <Head art="desk/leaf">Research</Head>
+      <Back path="/research/" />
+      <div className="opener"><Photo name="weed" sizes="100vw" eager /></div>
       <div className="prose"><p className="lede">{research.summary[0]}</p><p>{research.summary[1]}</p></div>
 
       <h2 id="winters" className="big">65 winters</h2>
@@ -162,7 +143,7 @@ function Research() {
         <div className="months" aria-hidden="true" />
         <p className="read" data-read aria-live="polite">Point at any day to read it.</p>
         <figcaption>
-          <span className="tag">measured</span> <b>Fig. 1</b> Each row is one winter, 15 October to 20 March, from 1961 at the top to 2025. Brighter means more hours below 0 °C that day. Orange marks the five winters I sampled. Data: ERA5-Land hourly 2 m temperature, grid cell 51.0° N 11.5° E.
+          <span className="tag">measured</span> <b>Fig. 1</b> Each row is one winter, 15 October to 20 March, from 1961 at the top to 2025. Brighter means more hours below 0 °C that day. Orange marks the five winters in my study. I collected the plants of 2022 and 2023, and sequenced all of them. Data: ERA5-Land hourly 2 m temperature, grid cell 51.0° N 11.5° E.
         </figcaption>
       </figure>
       <dl className="facts">
@@ -183,18 +164,18 @@ function Research() {
           })}
         </ul>
         <figcaption>
-          <span className="tag">measured</span> <b>Fig. 2</b> Frost hours, October to March, in the five winters I sampled. Teal: before 1 January; orange: after. A winter is named by the year of its spring. All five had fewer frost hours than the 1961–1990 average.
+          <span className="tag">measured</span> <b>Fig. 2</b> Frost hours, October to March, in the five winters of the study. Blue: before 1 January; orange: after. A winter is named by the year of its spring. All five had fewer frost hours than the 1961–1990 average.
         </figcaption>
       </figure>
 
       <h2 className="big">Four studies</h2>
       <StudyMatrix />
-      <div className="duo"><SiteMap /><div><Translocation /><ChamberProgramme /></div></div>
+      <div className="sites"><SiteMap /><div><Translocation /><ChamberProgramme /></div></div>
       <Pipeline />
 
       <h2 className="big">Papers</h2>
       <ul className="papers">
-        {research.papers.map((p) => <li key={p.doi}><a href={`https://doi.org/${p.doi}`}>{p.title}</a><span>{p.authors}. {p.venue}.</span></li>)}
+        {research.papers.map((p) => <li key={p.doi}><a href={`https://doi.org/${p.doi}`}>{p.title}</a><span>{p.authors}. {p.venue}.</span>{p.plain && <span>{p.plain}</span>}</li>)}
       </ul>
       <div className="prose">
         <p>Climate keeps coming back in my work. My M.Sc. thesis, with the Max Planck Institute for Biogeochemistry, looked at how populations respond to short swings in climate. I also hold a certificate in global energy and climate policy from the University of London.</p>
@@ -206,13 +187,13 @@ function Research() {
 function About() {
   return (
     <Shell at="/about/">
+      <Head art="desk/bird">About</Head>
       <div className="about">
-        <h1 className="title">About</h1>
         <Photo name="jentower" sizes="(min-width: 56rem) 42vw, 100vw" eager />
         <div className="about-say">
           <p className="lede">{person.intro}</p>
           <div id="contact">
-            <p>I’m looking for work with data, ideally on food, feed or climate, in Germany or elsewhere in the EU. I live in Jena.</p>
+            <p>I’m looking for work with data, in Germany or elsewhere in the EU. I live in Jena.</p>
             <p className="acts"><a className="btn" href={`mailto:${person.email}`}>{person.email}</a> <a className="btn quiet" href="/cv/">Read the CV</a></p>
           </div>
         </div>
@@ -220,7 +201,7 @@ function About() {
       <h2 className="big">Path</h2>
       <Path />
       <h2 className="big">Next</h2>
-      <dl className="now">{now.map((n) => <div key={n.topic}><dt>{n.topic}</dt><dd>{n.text}</dd></div>)}</dl>
+      <div className="prose"><p className="lede">{next}</p></div>
     </Shell>
   )
 }
@@ -240,7 +221,7 @@ export function Lost() {
 
 export const PAGES: Page[] = [
   { path: '/', key: 'home', title: '', description: person.role, view: Home },
-  { path: '/work/', key: 'work', title: 'Work', description: `Software and data projects: ${projects.map((p) => p.short).join(', ')}.`, view: Work },
+  { path: '/work/', key: 'work', title: 'Work', description: `Things I’ve built: ${projects.map((p) => p.short).join(', ')}.`, view: Work },
   ...projects.map((p) => ({ path: `/work/${p.slug}/`, key: p.slug, title: p.title, description: p.summary, view: () => <ProjectPage p={p} /> })),
   { path: '/research/', key: 'research', title: 'Research', description: 'Doctoral research on the bacteria and fungi that live on wild Arabidopsis leaves, and 65 winters of hourly temperature for Jena.', view: Research },
   { path: '/about/', key: 'about', title: 'About', description: 'The path so far, from Lahore to Jena, what comes next, and how to get in touch.', view: About },

@@ -4,10 +4,12 @@ import { person, research } from './content'
 export const PDF = '/Syed-Ali-Komail-Raza-CV.pdf'
 
 const WORK = [
-  { when: '2026–', what: 'Freelance software developer', text: 'Built a quoting system for a packaging manufacturer: one rate book from separate Excel sheets, and a price, quote and production plan from a box size. About 1,500 automated tests.' },
+  { when: '2026–', what: 'Freelance project, Simamm, Multan', text: 'Built a quoting tool: one rate book from separate Excel sheets, and a price and quote from a box size. Within 0.5% on 10,193 of 10,202 old costings.' },
   { when: '2021–2026', what: 'Doctoral research, Friedrich Schiller University Jena', text: 'Sequenced more than 1,000 plants and combined them with three published studies. Built the pipeline from raw reads to mixed, Bayesian and meta-analysis models. Taught microbiome analysis to M.Sc. students for two years.' },
   { when: '2021', what: 'Technical assistant, Max Planck Institute for Chemical Ecology', text: 'Natural product biosynthesis.' },
   { when: '2018–2020', what: 'Research assistant, Max Planck Institute for Chemical Ecology', text: 'Behavioural ecology; co-author of a Current Biology paper.' },
+  { when: '2017–2018', what: 'Student assistant, Max Planck Institute for the Science of Human History', text: 'Assisted with micro-CT scanning of animal skulls and bones; built 3D models from the scans.' },
+  { when: '2016–2017', what: 'Lecturer, University College Lahore', text: 'Taught Introduction to Communication: academic writing and public speaking. Organised inter-collegiate debate competitions.' },
 ]
 const STUDY = [
   { when: '2021–', what: 'PhD, Microbial Ecology, Friedrich Schiller University Jena', text: 'Thesis submitted 2026, defence expected February–April 2027.' },
@@ -16,7 +18,7 @@ const STUDY = [
 ]
 const SKILLS = [
   ['Data', 'Python, R, SQL (SQLite, DuckDB), Bash; mixed, Bayesian and meta-analysis models'],
-  ['Software', 'FastAPI, Swift and SwiftUI, JavaScript, Git, automated testing'],
+  ['Tools', 'FastAPI, Swift and SwiftUI, JavaScript, Git, automated testing'],
   ['Genomics', 'samtools, bcftools, PLINK2, DADA2, HPC clusters'],
   ['Languages', 'English (fluent), German (B1+)'],
 ]
@@ -34,7 +36,7 @@ export default function Cv() {
       <article className="sheet">
         <header>
           <h1>{person.name}</h1>
-          <p>Scientist and software developer. {person.opening}</p>
+          <p>Scientist. {person.opening}</p>
           <p className="cv-links">{person.place} <a href={`mailto:${person.email}`}>{person.email}</a> <a href="https://kumaili.github.io/">kumaili.github.io</a> <a href={person.linkedin}>linkedin.com/in/kumaili</a></p>
         </header>
         <section><h2>Work</h2><Rows rows={WORK} /></section>
