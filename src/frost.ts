@@ -37,6 +37,17 @@ export function chart(box: HTMLElement) {
   YEARS.forEach((y) => label('.years', String(y), 'top', (y - winters[0].w + 0.5) / n))
 
   let hit: { x: number; y: number } | null = null
+  // The winters are laid down one at a time, the oldest first. Reading the chart puts them all down at once.
+  const LONG = 4200
+  let from = 0
+  let laid = read && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1
+  const lay = (now: number) => {
+    if (laid >= 1) return
+    from ||= now
+    laid = Math.min(1, (now - from) / LONG)
+    draw()
+    if (laid < 1) requestAnimationFrame(lay)
+  }
   const draw = () => {
     const { width, height } = canvas.getBoundingClientRect()
     if (!width) return
@@ -47,12 +58,13 @@ export function chart(box: HTMLElement) {
     const w = width / days
     const h = height / n
     winters.forEach((winter, y) => {
+      const across = Math.max(0, Math.min(1, (laid * (n + 14) - y) / 14)) * days
       winter.d.forEach((hours, x) => {
-        if (!hours) return
+        if (!hours || x >= across) return
         ctx.fillStyle = colour(hours)
         ctx.fillRect(x * w, y * h, w + 0.4, h * 0.84)
       })
-      if (STUDY.includes(winter.w)) {
+      if (STUDY.includes(winter.w) && across >= days) {
         ctx.fillStyle = EMBER
         ctx.fillRect(0, y * h, 10, h * 0.84)
         ctx.fillRect(width - 10, y * h, 10, h * 0.84)
@@ -64,6 +76,7 @@ export function chart(box: HTMLElement) {
     ctx.strokeRect(hit.x * w - 4, hit.y * h - 4, w + 8, h + 8)
   }
   const show = () => {
+    laid = 1
     draw()
     if (!read || !hit) return
     const winter = winters[hit.y]
@@ -88,6 +101,15 @@ export function chart(box: HTMLElement) {
       hit = { x: clamp(from.x + step[0], days), y: clamp(from.y + step[1], n) }
       show()
     })
+  }
+  if (laid < 1) {
+    const watch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      watch.disconnect()
+      requestAnimationFrame(lay)
+    }, { threshold: 0.25 })
+    watch.observe(canvas)
+    addEventListener('beforeprint', () => { laid = 1; draw() })
   }
   new ResizeObserver(draw).observe(canvas)
 }

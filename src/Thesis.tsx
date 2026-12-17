@@ -109,6 +109,7 @@ export function StudyMatrix() {
 export function SiteMap() {
   return (
     <figure className="figure">
+      <div className="onto"><div className="paste" data-collage="sites">
       <svg viewBox="0 0 320 300" className="sitemap" role="img" aria-labelledby="sitemap-t">
         <title id="sitemap-t">
           Schematic of the field sites along the river Saale in Jena: four wild populations, 0.6 to 3.1 km apart, and two
@@ -166,10 +167,11 @@ export function SiteMap() {
           <text x="24" y="276">about 1 km</text>
         </g>
       </svg>
+      </div></div>
       <figcaption>
         <span className="tag">study design</span> <b>Fig. 4</b> Where. Four wild populations grow in sandy
         soil between cobblestones along the Saale, 0.6 to 3.1 km apart. Filled markers (JT, SW1) and open markers (NG2, Woe) show their two glucosinolate chemotypes. Split rectangles: the two gardens of the soil
-        experiment, each holding both soils. Schematic, not to scale.
+        experiment, each holding both soils. Schematic.
       </figcaption>
     </figure>
   )
@@ -179,7 +181,7 @@ export function SiteMap() {
 export function Translocation() {
   return (
     <figure className="figure">
-      <div className="scroll-x">
+      <div className="onto"><div className="paste" data-collage="swap"><div className="scroll-x">
       <svg viewBox="0 0 600 180" className="transloc" role="img" aria-labelledby="tl-t">
         <title id="tl-t">
           Two accessions in two inoculated soils were moved on 28 November 2022 so that each garden held both soils, and
@@ -239,7 +241,7 @@ export function Translocation() {
           two accessions (Col-0, NG2) × two soils × two gardens; 8 plants per tray half
         </text>
       </svg>
-      </div>
+      </div></div></div>
       <figcaption>
         <span className="tag">study design</span> <b>Fig. 5</b> Separating soil from site. Plants in two
         inoculated soils were moved so that each garden held both, then sampled in winter and in spring. The paper asks
@@ -253,6 +255,7 @@ export function Translocation() {
 export function ChamberProgramme() {
   return (
     <figure className="figure">
+      <div className="onto"><div className="paste" data-collage="chamber">
       <div className="programme" role="img" aria-label="Chamber programme: autumn for two weeks, then a two-week winter, then spring; a static control stays in autumn conditions.">
         <div className="lane">
           <span className="stage autumn">
@@ -276,9 +279,10 @@ export function ChamberProgramme() {
           </span>
         </div>
       </div>
+      </div></div>
       <figcaption>
         <span className="tag">study design</span> <b>Fig. 6</b> The chamber programme behind five
-        experiments: two winter severities, natural accessions, hormone mutants, co-cultivation and UV-treated soil.
+        experiments: two winter severities, natural accessions, hormone mutants, co-cultivation and UV-depleted soil.
       </figcaption>
     </figure>
   )
@@ -297,6 +301,7 @@ export function Pipeline() {
   ]
   return (
     <figure className="figure">
+      <div className="onto"><div className="paste wayline" data-collage="bench" /></div>
       <ol className="pipeline">
         {steps.map((s) => (
           <li key={s.t}>

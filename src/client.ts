@@ -9,6 +9,7 @@ for (const back of document.querySelectorAll<HTMLElement>('.back')) back.hidden 
 const charts = document.querySelectorAll<HTMLElement>('[data-frost]')
 const parcel = document.querySelector<HTMLElement>('[data-parcel]')
 if (parcel) import('./boxes').then(({ mount }) => mount(parcel))
+if (document.querySelector('[data-collage]')) import('./lab').then(({ mountLab }) => mountLab(matchMedia('(prefers-reduced-motion: reduce)')))
 if (charts.length) import('./frost').then(({ chart }) => charts.forEach(chart))
 
 import './look.css'

@@ -6,6 +6,8 @@ import {mountOrigin} from './origins'
 import {basant} from './basant'
 import {nile} from './nile'
 import {shade} from './shade'
+import {mountSmall} from './small'
+import {mountBoard} from './board'
 export function start(){
   mountTrail()
   const pages = Array.from(document.querySelectorAll<HTMLElement>('.look > [id]'))
@@ -15,6 +17,8 @@ export function start(){
   startCover(root)
   mountBorders(root,reduce)
   mountOrigin(root,reduce)
+  mountSmall(root,reduce)
+  const board=mountBoard(root,reduce)
   // Each animated story starts the first time its page is opened
   for(const [id,start] of Object.entries({basant,nile,shade})){
     const page=root.querySelector<HTMLElement>('#'+id)!,watch=new ResizeObserver(()=>{if(page.offsetWidth){watch.disconnect();start(page,reduce)}})
@@ -23,12 +27,16 @@ export function start(){
   const wall=pages.find(p=>p.id==='index')!
   const cards=Array.from(wall.querySelectorAll<HTMLElement>('ol > li'))
   const filters=Array.from(wall.querySelectorAll<HTMLButtonElement>('[data-filter]'))
+  const tally=wall.querySelector<HTMLOutputElement>('.tally')!
+  const count=()=>{tally.value=cards.filter(c=>!c.hidden).length+' / '+cards.length}
+  count()
   function arrange(){
     const filter=filters.find(f=>f.getAttribute('aria-pressed')==='true')!.dataset.filter
     for(const card of cards){
       card.hidden=filter!=='-1'&&card.dataset.group!==filter
       if(!card.hidden&&!reduce.matches) card.animate([{translate:'0 16px',opacity:.25},{translate:'0 0',opacity:1}],{duration:280})
     }
+    count()
   }
   // With no pointer to hover, a card turns to colour as it passes the middle of the screen
   if(matchMedia('(hover: none)').matches){
@@ -38,18 +46,6 @@ export function start(){
   for(const filter of filters)filter.onclick=()=>{
     for(const f of filters)f.setAttribute('aria-pressed',String(f===filter))
     arrange()
-  }
-  for(const play of root.querySelectorAll<HTMLButtonElement>('.play')){
-    play.onclick=()=>{
-      const target=play.querySelector('img')!
-      const story=play.closest('article')!.id
-      if(reduce.matches){target.classList.toggle('marked');return}
-      target.getAnimations().forEach(a=>a.cancel())
-      const motion=story==='pinwheel'?[{rotate:'0deg'},{rotate:'1080deg'}]:
-        story==='dig'?[{translate:'0 0'},{translate:'0 110%'},{translate:'0 110%'},{translate:'0 -8%',rotate:'-8deg'},{translate:'0 0'}]:
-        [{scale:1},{scale:1.13,rotate:'-10deg'},{rotate:'6deg'},{scale:1,rotate:'0deg'}]
-      target.animate(motion,{duration:1450,easing:'ease-in-out'})
-    }
   }
   const quotes=root.querySelector<HTMLElement>('.quotes')!
   const rate=quotes.querySelector<HTMLInputElement>('#foilRate')!
@@ -83,6 +79,8 @@ export function start(){
       ticks[i].setAttribute('aria-current',String(i===stop))
     })
     time.querySelector('output')!.value=String(ix+1).padStart(2,'0')+' / '+route.length
+    const tick=ticks[n]
+    rail.scrollTo({left:tick.offsetLeft-rail.offsetLeft-(rail.clientWidth-tick.offsetWidth)/2,behavior:reduce.matches?'auto':'smooth'})
     advance.textContent=(route===leaps?cues[n].textContent:ix===route.length-1?'Back to the beginning':'Next · '+ticks[route[ix+1]].textContent)+' →'
     if(!reduce.matches && !time.hidden){
       stops[n].animate([{opacity:0,translate:'12px 0'},{opacity:1,translate:'0 0'}],{duration:225})
@@ -109,6 +107,7 @@ export function start(){
     spots.forEach((s,i)=>s.hidden=i!==n)
     pins.forEach((p,i)=>p.classList.toggle('here',lights[i].includes(n)))
     names.forEach((b,i)=>b.setAttribute('aria-current',String(i===n)))
+    between.querySelector('output')!.value=between.hidden?'':spots[n].querySelector('h3')!.textContent!
   }
   // Neighbouring places overlap on a small map, so a tap goes to the nearest one.
   pins.forEach(p=>p.addEventListener('click',e=>{
@@ -135,6 +134,9 @@ export function start(){
   pairs.querySelector<HTMLButtonElement>('.nextPair')!.onclick=()=>deal(1)
   deal(0)
   let bookmark=''
+  const name=document.title
+  let thread=-1
+  let cutout:HTMLElement|null=null
   // Going back returns you to where you were on that page. Following a link starts at its top.
   history.scrollRestoration='manual'
   const bar=root.querySelector<HTMLElement>('.bar')!
@@ -146,11 +148,15 @@ export function start(){
     const a=(event.target as Element).closest('a')
     if(!a || event.ctrlKey||event.metaKey||event.shiftKey)return
     if(a.hash&&a.pathname===location.pathname&&a.hash!==location.hash)followed=!a.matches('.detour')
+    const open=a.dataset.open
+    if(open){if(a.hash==='#time')stop=Number(open);else if(a.hash==='#between')stand(Number(open));else if(a.hash==='#pairs')deal(Number(open)-current);else board.pick(open)}
+    thread=Number(a.dataset.thread??-1)
+    cutout=a.closest('footer div')?.querySelector('img')??a.querySelector('img')
     if(a.closest('.twins'))bookmark='pairs'
     else if(a.closest('.ticket'))bookmark='time'
     else if(a.closest('.spot'))bookmark='between'
     else if(a.closest('article footer div+div')&&!bookmark)bookmark=a.closest('article')!.id
-    else if(a.closest('.detour') || a.hash==='#sky'||a.hash==='#index'||a.hash==='#time'||a.hash==='#between'||a.hash==='#pairs')bookmark=''
+    else if(a.closest('.detour') || a.hash==='#sky'||a.hash==='#index'||a.hash==='#time'||a.hash==='#between'||a.hash==='#pairs'||a.hash==='#strings')bookmark=''
   })
   function show(){
     const active = pages.find(p=>'#'+p.id===location.hash) ?? pages[0]
@@ -167,8 +173,13 @@ export function start(){
     active.tabIndex=-1
     active.focus({preventScroll:true})
     bar.hidden=active===pages[0]
-    if(active===wall&&followed)filters[0].click()
+    document.title=active===pages[0]?name:(active.getAttribute('aria-label')??active.querySelector('h2')!.textContent!.replace(/\.$/,''))+' | '+name
+    board.clear()
+    if(active===wall&&followed)filters[thread+1].click()
     window.scrollTo(0,followed?0:left.get(active.id)??0)
+    // All notes takes you back to the card you came from
+    const card=active===wall&&followed&&thread<0&&Array.from(wall.querySelectorAll<HTMLAnchorElement>('ol a')).find(a=>a.hash==='#'+here)
+    if(card){card.scrollIntoView({block:'center'});card.focus({preventScroll:true})}
     here=active.id
     followed=false
     if(active===pages[0]){
@@ -176,11 +187,19 @@ export function start(){
       random.href='#'+stories[Math.floor(Math.random()*stories.length)].id
     }
     if(!reduce.matches){
-      active.querySelectorAll('h2,.spread figure').forEach((el,i)=>el.animate([
+      active.querySelectorAll(cutout?'h2':'h2,.spread figure').forEach((el,i)=>el.animate([
         {opacity:.15,translate:'0 24px',rotate:'-6deg'},{opacity:1,translate:'0 0',rotate:'0deg'}
       ],{duration:320,delay:i*22,fill:'backwards',easing:'cubic-bezier(.15,.88,.34,1.22)'}))
     }
   }
-  window.addEventListener('hashchange',show)
+  // The picture you clicked becomes the picture in the story
+  window.addEventListener('hashchange',()=>{
+    const to=document.getElementById(location.hash.slice(1))?.querySelector<HTMLElement>('.spread .print'),from=cutout
+    if(!to||!from||!followed||reduce.matches||!document.startViewTransition){cutout=null;show();return}
+    from.style.viewTransitionName='cutout'
+    const move=document.startViewTransition(()=>{from.style.viewTransitionName='';show();to.style.viewTransitionName='cutout';cutout=null})
+    move.ready.catch(()=>{/* a second click overtook this one */})
+    move.finished.finally(()=>to.style.viewTransitionName='')
+  })
   show()
 }

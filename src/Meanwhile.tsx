@@ -2,7 +2,7 @@ import {notes} from './leaves'
 import Print from './Print'
 
 // Each memory names the association that leads to the following stop in the second route.
-const stops=[
+export const stops=[
  ['First word','Multan','Look up.','My mother would point out the moon while she fed me. Apparently I took an interest in astronomy before I took an interest in conversation.','dreams','Wait for the moon to set','clips/moon'],
  ['Childhood','Multan','A short career in archaeology.','I supplied the specimens, buried them and lost the site records. The excavation was a tremendous success.','dig','Look inside somebody else’s find'],
  ['Grade 7','Pakistan','One small mistake.','A geography teacher corrected it and let me keep the marks. I wonder if he remembers. I went on thinking about geography.','pinwheel','Switch sides of the classroom'],
@@ -26,15 +26,15 @@ const stops=[
 ]
 export default function Meanwhile(){
  return <section id="time" className="times">
- <nav><a href="#sky">↑ Cover</a><a href="#between">In between ↗</a><a href="#index">All notes ↗</a></nav>
+ <nav><a href="#sky">↑ Cover</a><a href="#between">In between →</a><a href="#index">All notes →</a></nav>
  <div className="tHead"><h2>Meanwhile<span>.</span></h2>
  <div className="tSwitch" role="group" aria-label="Timeline order"><button aria-pressed="true">By year</button><button aria-pressed="false">By association</button></div></div>
  <div className="tRail" aria-label="Jump to a stop">{stops.map(([date],i)=><button key={i} data-stop={i}>{date}</button>)}</div>
- <div className="tBody" aria-live="polite">{stops.map(([date,place,title,copy,id,,art],i)=>{
+ <div className="tBody">{stops.map(([date,place,title,copy,id,,art],i)=>{
  const note=notes.find(n=>n.id===id)!
  return <div key={i} className="ticket" data-group={i%4}>
  <div className="tStamp"><b>{date}</b><Print art={art??note.art}/></div>
- <div className="tCopy"><small>{place}</small><h3>{title}</h3><p>{copy}</p><a href={'#'+id}>Read “{note.title}” ↗</a></div>
+ <div className="tCopy"><small>{place}</small><h3>{title}</h3><p>{copy}</p><a href={'#'+id}>Read “{note.title}” →</a></div>
  </div>})}</div>
  <div className="tNav"><button className="rewind" aria-label="Previous stop">←</button><output/><button className="advance">Next →</button></div>
  <div hidden>{stops.map(row=><span className="cue" key={row[2]}>{row[5]}</span>)}</div>

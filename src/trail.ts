@@ -1,4 +1,10 @@
-const LIMIT=5
+const LIMIT=5,KEY='trail'
+// Kept in this tab only, so that a reload doesn't lose it
+let visited:string[]=[]
+try{const kept:unknown=JSON.parse(sessionStorage.getItem(KEY)??'[]');if(Array.isArray(kept))visited=kept}catch{/* a private window can refuse */}
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(visited))}catch{/* then it lasts until the page is closed */}}
+/** The stories opened so far, in the order they were last opened. */
+export const read=()=>visited.slice().reverse()
 
 /** Adds "My trail" to the note index. Call once, after the page markup exists. */
 export function mountTrail(){
@@ -38,10 +44,10 @@ export function mountTrail(){
   trail.append(head,list)
   choices.before(trail)
 
-  let visited:string[]=[]
-
+  visited=visited.filter(id=>notes.has(id))
   function render(){
-    list.replaceChildren(...visited.map(id=>{
+    for(const card of wall!.querySelectorAll<HTMLAnchorElement>('ol a'))card.classList.toggle('opened',visited.includes(card.hash.slice(1)))
+    list.replaceChildren(...visited.slice(0,LIMIT).map(id=>{
       const {title,art}=notes.get(id)!
       const item=document.createElement('div')
       item.setAttribute('role','listitem')
@@ -62,16 +68,19 @@ export function mountTrail(){
   function record(){
     const id=location.hash.slice(1)
     if(!notes.has(id))return
-    visited=[id,...visited.filter(x=>x!==id)].slice(0,LIMIT)
+    visited=[id,...visited.filter(x=>x!==id)]
+    keep()
     render()
   }
 
   clear.addEventListener('click',()=>{
     visited=[]
+    keep()
     render()
     // The button has just been hidden, so hand keyboard focus to the next control.
     choices.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true})
   })
   window.addEventListener('hashchange',record)
+  render()
   record()
 }

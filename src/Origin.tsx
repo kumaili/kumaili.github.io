@@ -17,14 +17,14 @@ const tale:[when:string,title:string,copy:ReactNode][]=[
 ]
 export default function Origin(){
  return <section id="origin" className="origin">
- <nav><a href="#sky">↑ Cover</a><a href="#home">The address is metadata ↗</a><a href="#index">All notes ↗</a></nav>
+ <nav><a href="#sky">↑ Cover</a><a href="#home">The address is metadata →</a><a href="#index">All notes →</a></nav>
  <div className="tale">
  <div className="theatre" hidden><canvas role="img" aria-label="An animated story told with dots. The words beside it say what happens."/><button type="button" className="teller">▶ Play the story</button></div>
  <div className="told">
  <article className="overture"><h2>Where are you from<span>?</span></h2><p>I’ve had my whole genome read, and I put the question to it. This is the story it tells.</p></article>
  {tale.map(([when,title,copy])=><article key={when}><small>{when}</small><h3>{title}</h3><p>{copy}</p></article>)}
  </div></div>
- <div className="oEnd"><a href="/work/genome/?from=origin" className="lmore">How it was done ↗</a>
+ <div className="oEnd"><a href="/work/genome/?from=origin" className="lmore">How it was done →</a>
  <p className="credits">The history follows <a href="https://doi.org/10.1126/science.aat7487">Narasimhan and others, 2019</a>, <a href="https://doi.org/10.1016/j.cell.2019.08.048">Shinde and others, 2019</a> and <a href="https://doi.org/10.1016/j.ajhg.2013.07.006">Moorjani and others, 2013</a>. The chariots are from <a href="https://doi.org/10.15184/aqy.2020.37">Lindner, 2020</a>. The dots on the old maps show rough areas, not routes or head counts. My 40, 25 and 35 come from comparing me with ancient genomes, and they move if you pick different ones. Which ancestors fade is made up. How many comes from <a href="https://gcbias.org/2013/11/11/how-does-your-number-of-genetic-ancestors-grow-back-over-time/">Graham Coop’s formula</a>. The 2,504 strangers are the <a href="https://www.internationalgenome.org/">1000 Genomes Project</a>, phase 3. Map: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p></div>
  </section>
 }

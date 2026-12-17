@@ -1,8 +1,8 @@
 import { notes } from './leaves'
 import Print from './Print'
 
-const pairs=[
- ['dig','words','Who hid it?','Me. Both times.','I buried a dinosaur and forgot the spot. Years later I wrote down a thought and had to go looking for it in my own notes. Somewhere in Multan and somewhere on my laptop, I’m still conducting excavations.'],
+export const pairs=[
+ ['dig','words','Who hid it?','Me. Both times.','I buried a dinosaur and forgot about it. Years later I wrote down a thought and had to go looking for it in my own notes. Somewhere in Multan and somewhere on my laptop, I’m still conducting excavations.'],
  ['library','shade','Where can you sit all day without buying anything?','A library. Then I run out.','You get a chair, and nobody comes over with a menu. I’d like Multan to have a second place like that, with a tree instead of a ceiling.'],
  ['leaf','home','Who spent the winter here?','I can vouch for myself.','Find me in Jena in November and again in March. Have you proved I was here in January? Good. Now imagine asking the same question about a bacterium.'],
  ['pinwheel','price','What’s missing from both pieces of paper?','The person who made an exception.','A full mark looks the same whether I earned every point or a teacher quietly corrected one. An old invoice can tell me a customer paid less. I still have to ask somebody why.'],
@@ -18,12 +18,12 @@ const pairs=[
 ]
 export default function TwoThings(){
  return <section className="pairs" id="pairs">
-  <nav><a href="#sky">↑ Cover</a><a href="#index">All notes ↗</a></nav>
+  <nav><a href="#sky">↑ Cover</a><a href="#index">All notes →</a></nav>
   <div className="pairHead"><h2>Two things<span>.</span></h2><p>What do they have in common? <br/>Take a guess. I’ll go second.</p></div>
   {pairs.map(([left,right,q,a,body],i)=><div key={left} className="duo" data-group={i%4}>
     <div className="twins">{[left,right].map(id=>{
       const note=notes.find(n=>n.id===id)!
-      return <a key={id} href={'#'+id}><div className="print"><Print art={note.art}/></div><strong>{note.title} ↗</strong></a>
+      return <a key={id} href={'#'+id}><div className="print"><Print art={note.art}/></div><strong>{note.title} →</strong></a>
     })}</div>
     <div className="guess"><small>Pair {String(i+1).padStart(2,'0')} / {pairs.length}</small><h3>{q}</h3>
     <details><summary>My answer</summary><h4>{a}</h4><p>{body}</p></details></div>

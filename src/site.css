@@ -85,6 +85,10 @@ body[data-page='about'], body[data-page='quoting'] { --tone: var(--blush); }
 .foot .fine { font-size: 14px; color: var(--sky); margin-top: 14px; max-width: 80ch; }
 .foot :focus-visible { outline-color: var(--ember); box-shadow: none; }
 
+/* Nothing at this address */
+body[data-page='lost'] { display: flex; flex-direction: column; min-height: 100svh; }
+body[data-page='lost'] main { flex: 1; padding-top: clamp(28px, 6vh, 72px); }
+
 /* Project page */
 .project .pic { margin: 36px var(--gut) 0; box-shadow: 6px 6px 0 var(--ink); }
 .project-quoting .pic { background: var(--blush); padding: 6% 8% 4%; }
@@ -128,8 +132,16 @@ body[data-page='about'], body[data-page='quoting'] { --tone: var(--blush); }
 main:has(> .next) + .foot { margin-top: 0; border-top: 0; }
 
 /* Research */
-.opener img { width: 100%; min-height: 260px; max-height: 60vh; object-fit: cover; border-bottom: var(--line); }
-.opener + .prose { margin-top: 40px; }
+.opener { position: relative; height: max(360px, min(60vh, 46vw)); border-bottom: var(--line); overflow: hidden; } .opener img { width: 100%; height: 100%; object-fit: cover; }
+.onto { position: relative; } .onto + .prose { margin-top: 40px; }
+/* A collage goes down over the plain figure once it can play. The plain one stays for screen readers. */
+.pasted { cursor: pointer; } .pasted > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.paste.pasted { position: relative; width: 100%; border: var(--line); box-shadow: 6px 6px var(--ink); } .paste.pasted > :not(canvas) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); min-width: 0; padding: 0; }
+.wayline:not(.pasted) { display: none; } .onto + .pipeline { margin-top: 22px; }
+.replay { position: absolute; right: 12px; bottom: 12px; min-height: 36px; padding: 6px 10px; font: 700 12px/1 'Space Mono', monospace; text-transform: uppercase; background: var(--ground); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; } .paste + .replay { position: static; display: block; margin: 16px 0 0 auto; } .replay:hover { background: var(--ink); color: var(--ground); }
+@media (pointer: coarse) { .replay { min-height: 44px; } }
+/* On paper, the plain figures */
+@media print { .replay, .paste + .replay, .pasted > canvas, .wayline { display: none; } .paste.pasted { aspect-ratio: auto !important; border: 0; box-shadow: none; } .paste.pasted > :not(canvas) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } }
 .frost { display: grid; grid-template-columns: 54px minmax(0, 1fr); background: var(--ink); color: var(--paper); padding: 20px 0 24px; margin-top: 32px; }
 .frost canvas { width: 100%; height: clamp(300px, 46vw, 640px); cursor: crosshair; touch-action: pan-y; }
 .frost canvas:focus-visible { outline-color: var(--ember); outline-offset: -4px; box-shadow: none; }
@@ -143,7 +155,7 @@ figcaption { font-size: 16px; line-height: 1.45; max-width: 78ch; margin-top: 14
 .facts { display: grid; border-bottom: var(--line); background: var(--paper); } .facts > div { padding: 22px var(--gut); border-top: var(--line); } .facts dd { font-weight: 850; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.12; }
 .figure { margin: 56px var(--gut) 0; min-width: 0; }
 .bars li { display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: var(--line); } .bars li > span:last-child { grid-column: 2; font-size: 16px; }
-.bar-in { display: flex; height: 30px; } .bar-in i { background: var(--teal); } .bar-in i + i { background: var(--ember); }
+.bar-in { display: flex; height: 30px; } .bar-in i { background: var(--teal); transform-origin: left; } .bar-in i + i { background: var(--ember); }
 .plate { display: none; border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 16px; line-height: 1.3; } .plate :is(td, th) { border: var(--line); padding: 12px; text-align: left; vertical-align: top; background: var(--paper); } .plate td:first-child, .plate tr > :first-child { width: 96px; }
 .plate-phone { display: grid; gap: 28px; } .plate-phone h3 { font-size: 24px; line-height: 1.1; margin-bottom: 10px; } .plate-phone ul { border: var(--line); border-bottom: 0; } .plate-phone li { border-bottom: var(--line); padding: 10px 12px; background: var(--paper); font-size: 17px; line-height: 1.35; }
 .plate .m-v, .plate-phone .m-v { background: var(--ember); } .plate .m-o, .plate-phone .m-o { background: var(--blush); }

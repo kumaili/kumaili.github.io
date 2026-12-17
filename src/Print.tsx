@@ -6,6 +6,7 @@ const alts:Record<string,string>={
  railcar:'An old electric train', box:'A folding carton',
  film:'A photograph of a DNA gel, held by a paperclip', pinwheel:'A folded paper pinwheel', glass:'An hourglass', hawkmoth:'A tobacco hawkmoth seen from above, with orange spots along its body', skull:'A fox’s skull in side view', shikara:'An empty wooden boat with a pointed roof, tied to a post on Dal Lake', twocities:'The domed shrine of Shah Rukn-e-Alam in Multan beside the round glass JenTower in Jena', multan:'The domed brick shrine of Shah Rukn-e-Alam in Multan', jena:'The JenTower rising behind a red-roofed house in Jena', stone:'An old boundary stone split down the middle', neem:'A neem tree with a wide crown', ring:'A silver signet ring engraved with a raven', parcel:'A scuffed parcel tied with string, its label blank', datura:'A chewed leaf with two striped beetles on it', frozen:'A pair of flip-flops frozen in a block of ice', textbooks:'Three old textbooks tied with string', bulb:'A bare light bulb, switched off', microphone:'An old chrome stage microphone', fly:'A fruit fly with its wings half open', thermometer:'An old wall thermometer in a gilt frame', kite:'An orange and pink paper kite', 'string-ball':'A ball of pink kite string', nilometer:'A marble column with notches for measuring the Nile', 'music-boat':'A small Nile boat covered in coloured lights, with loudspeakers', earth:'The Earth seen from space, Africa at the top'
 }
-export default function Print({art}:{art:string}){
- return <img alt={alts[art.split('/')[1]]} src={'/'+art+'.webp'} loading="lazy" />
+/** quiet is for a picture beside a link that already says where it goes */
+export default function Print({art,quiet}:{art:string,quiet?:boolean}){
+ return <img alt={quiet?'':alts[art.split('/')[1]]} src={'/'+art+'.webp'} loading="lazy" />
 }

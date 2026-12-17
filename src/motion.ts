@@ -1,3 +1,4 @@
+import {STRING} from './paper'
 import {sets,slim,wide} from './relics'
 
 const START=44
@@ -50,7 +51,7 @@ export function startCover(root:HTMLElement){
   function focus(p:Relic|null){
     hot=p
     pick.classList.toggle('on',!!p)
-    pick.textContent=p?p.a.getAttribute('aria-label')!+' ↗':invitation
+    pick.textContent=p?p.a.getAttribute('aria-label')!+' →':invitation
     for(const o of all)o.node.classList.toggle('hot',o===p)
     wake()
   }
@@ -127,14 +128,15 @@ export function startCover(root:HTMLElement){
     ink.clearRect(0,0,W,H)
     links.forEach(([a,b],i)=>{
       const lit=a===hot||b===hot,cx=(a.x+b.x)/2+gap*W*.12*amount,cy=(a.y+b.y)/2+H*.11*spread*(i%2?1:-1)
-      ink.strokeStyle=lit?'#314aff':`rgba(18,17,15,${.11+.24*amount})`
-      ink.lineWidth=lit?2.5:1
-      ink.setLineDash(lit?[]:[3,5])
-      ink.beginPath();ink.moveTo(a.x,a.y);ink.quadraticCurveTo(cx,cy,b.x,b.y);ink.stroke()
+      const string=(colour:string,wide:number,dash:number[])=>{ink.strokeStyle=colour;ink.lineWidth=wide;ink.setLineDash(dash);ink.beginPath();ink.moveTo(a.x,a.y);ink.quadraticCurveTo(cx,cy,b.x,b.y);ink.stroke()}
+      // Two strands of kite string, the same one that runs through the stories
+      ink.globalAlpha=lit?1:.3+.3*amount
+      string(STRING,lit?5:1.8,[]);string('#ffffff80',lit?1.6:.7,lit?[5,7]:[3,5])
+      ink.globalAlpha=1
       if(!lit)return
       const far=a===hot?b:a
+      ink.setLineDash([]);ink.strokeStyle=STRING;ink.lineWidth=4
       ink.beginPath();ink.arc(far.x,far.y,far.w*.5,0,Math.PI*2);ink.stroke()
-      ink.fillStyle='#ff512a';ink.beginPath();ink.arc((a.x+b.x+2*cx)/4,(a.y+b.y+2*cy)/4,5,0,7);ink.fill()
     })
     if(!still&&amount>0)wake()
   }

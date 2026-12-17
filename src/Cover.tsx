@@ -8,6 +8,7 @@ const title=(id:string)=>notes.find(n=>n.id===id)?.title??'Meanwhile. The timeli
 const near=(id:string)=>{const n=notes.findIndex(x=>x.id===id);return n<0?'dig price':notes[(n+1)%notes.length].id+' '+notes[n].side}
 export default function Cover(){
  return <section className="lsky" id="sky">
+<a className="leap" href="#index">Skip to all {notes.length} stories</a>
 <header><a className="sig" href="#sky"><b>✳</b>{person.name}</a><span lang="ur" dir="rtl">{person.urdu}</span><nav aria-label="Portfolio"><a className="chron" href="#time">Timeline</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/cv/">CV</a></nav></header>
 <div className="cosmos">
 <div className="sun"/><div className="ring"/><canvas className="web" aria-hidden="true"/>
@@ -22,7 +23,7 @@ export default function Cover(){
 <span className="pick">Pick an object to read its story</span>
 </div>
 <div className="opening"><p>I’m a scientist in Jena. I study life on leaves. For fun, I fix things I broke myself. <a href={'mailto:'+person.email}>Write to me</a></p>
-<div className="ways"><a href="#index">All {notes.length} stories <b>↓</b></a><a href="#between">In between ↗</a><a href="#pairs">Two things ↗</a><a className="random" href="#dig">Surprise me ⤨</a></div></div>
+<div className="ways"><a href="#index">All {notes.length} stories <b>↓</b></a><a href="#strings">Strings →</a><a href="#between">In between →</a><a href="#pairs">Two things →</a><a className="random" href="#dig">Surprise me ⤨</a></div></div>
 <div className="dial" hidden><div className="sweep"><button type="button" className="toOrder">Order</button><input type="range" min="0" max="100" defaultValue="44" aria-label="From order to chaos"/><button type="button" className="toChaos">Chaos</button></div><output/>
 <div className="knobs"><button type="button" className="deal">Change objects</button><button type="button" className="pause">Pause</button><button type="button" className="reset">Reset</button><button type="button" className="why">The maths</button></div></div>
 <dialog className="maths" aria-labelledby="mathsTitle"><h2 id="mathsTitle">One ten-thousandth</h2>

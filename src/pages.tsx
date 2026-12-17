@@ -130,7 +130,7 @@ function Research() {
     <Shell at="/research/">
       <Head art="desk/leaf">Research</Head>
       <Back path="/research/" />
-      <div className="opener"><Photo name="weed" sizes="100vw" eager /></div>
+      <div className="onto"><div className="opener" data-collage="opener"><Photo name="weed" sizes="100vw" eager /></div></div>
       <div className="prose"><p className="lede">{research.summary[0]}</p><p>{research.summary[1]}</p></div>
 
       <h2 id="winters" className="big">65 winters</h2>
@@ -175,7 +175,7 @@ function Research() {
 
       <h2 className="big">Papers</h2>
       <ul className="papers">
-        {research.papers.map((p) => <li key={p.doi}><a href={`https://doi.org/${p.doi}`}>{p.title}</a><span>{p.authors}. {p.venue}.</span>{p.plain && <span>{p.plain}</span>}</li>)}
+        {research.papers.map((p) => <li key={p.doi}><a href={`https://doi.org/${p.doi}`}>{p.title}</a><span>{p.authors}. {p.venue}.</span>{p.plain && <span> {p.plain}</span>}</li>)}
       </ul>
       <div className="prose">
         <p>Climate keeps coming back in my work. My M.Sc. thesis, with the Max Planck Institute for Biogeochemistry, looked at how populations respond to short swings in climate. I also hold a certificate in global energy and climate policy from the University of London.</p>
