@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data management plan: fish DNA in the Mulde</title>
+<style>:root{color-scheme:light}body{margin:0;color:#1A2332;font:16px/1.55 Arial,Helvetica,sans-serif}main{max-width:760px;margin:0 auto;padding:32px 20px 60px}h1{font-size:30px;line-height:1.2}h2{font-size:20px;color:#1B5E6B;margin-top:2em}a{color:#1B5E6B}.t{overflow-x:auto}table{border-collapse:collapse;font-size:14.5px;min-width:560px}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #D5DEE1}code{font-size:.92em}</style></head>
+<body><main><p><a href="./">Fish DNA in the Mulde</a></p>
+<h1>Data management plan</h1>
+<p><strong>Project:</strong> Reanalysis of fish eDNA from the river Mulde at Dessau
+<strong>Version:</strong> 1.0, 18 December 2026. A living document: changes are recorded in the history of this repository.
+<strong>Follows:</strong> the DFG checklist "Handling of research data" (21 December 2021). Written with the IGB Research Data Policy of 1 October 2023 in mind (<a href="https://doi.org/10.4126/FRL01-006453563">doi:10.4126/FRL01-006453563</a>). This is an independent work sample, not an IGB project.</p>
+<h2>1. Data description</h2>
+<p>The project creates no new samples. It reuses three open sources and one printed table:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+<th>Size</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw reads, 44 libraries</td>
+<td>ENA, PRJEB45400</td>
+<td>1.2 GB</td>
+<td>FASTQ</td>
+</tr>
+<tr>
+<td>12S reference sequences</td>
+<td>MIDORI2, GenBank release 274</td>
+<td>0.4 GB</td>
+<td>FASTA</td>
+</tr>
+<tr>
+<td>Published species tables S1 to S3</td>
+<td>Macher et al. 2021</td>
+<td>0.4 MB</td>
+<td>XLSX</td>
+</tr>
+<tr>
+<td>Catch table</td>
+<td>Macher et al. 2023, Table 1</td>
+<td>33 rows</td>
+<td>transcribed to TSV</td>
+</tr>
+</tbody>
+</table></div>
+<p>It creates tables of sequence variants, names and species (under 1 MB, TSV and FASTA), three figures (SVG, PNG), an interactive page (HTML), scripts (Python, R, Bash) and metadata (TSV, Markdown, EML). Trimmed and filtered reads (about 2 GB) are intermediate files that the scripts can rebuild.</p>
+<h2>2. Documentation and data quality</h2>
+<p><strong>Description.</strong> The sample sheet uses MIxS field names and ENVO terms. Every column is defined in one machine-readable file, from which both the data dictionary and the EML 2.2.0 metadata are written, so they cannot disagree.</p>
+<p><strong>Quality control.</strong>
+- Each download is checked against an MD5 checksum.
+- Negative controls go through the whole analysis. Reads found in field blanks and first-PCR controls are subtracted from the samples.
+- A detection counts only if both PCR replicates have it.
+- The filter steps must turn the published raw table into the published final table exactly. If they do not, the run stops.
+- <code>scripts/12_check_package.py</code> checks that the tables agree with each other and with the totals printed in both papers.
+- The interactive page applies the same rules in the browser. A test compares its numbers with the results table.
+- Findings and open doubts are written down in <code>results/CHECKS.md</code>.</p>
+<p><strong>Software.</strong> R, Python, cutadapt and DADA2, all free. Versions of the Python tools are fixed in the scripts. Versions of R and its packages are listed in the README.</p>
+<h2>3. Storage and archiving during the project</h2>
+<p>The scripts, tables and documents are under version control with git. The working copy is on one laptop, with one person having access. A second copy in a private git remote is the next step, and until then this is the weak point of the plan. The raw data are not copied into the repository, because ENA and Zenodo already keep them under permanent identifiers. The working copy can be rebuilt with one command.</p>
+<p>Nothing in the data is sensitive in the sense of data protection. Human DNA occurs in all water samples. The marker identifies the species and is not used to look at individuals, and the reads were already public. Precise locations of protected species are not added beyond what the papers print.</p>
+<h2>4. Legal obligations and conditions</h2>
+<ul>
+<li>ENA data are open for reuse. MIDORI2 is CC BY 4.0 and is cited.</li>
+<li>The supplementary tables of the 2021 paper are under ODbL 1.0. Tables derived from them carry the same licence.</li>
+<li>The 2023 article is not open access. Its Table 1 is transcribed in full, as facts with the source named. The authors will be asked before the package is made public. The article is not shared.</li>
+<li>Codes and standards followed: the DFG Guidelines for Safeguarding Good Research Practice (<a href="https://doi.org/10.5281/zenodo.6472827">doi:10.5281/zenodo.6472827</a>), the FAIR principles, and MIxS for sample metadata.</li>
+<li>Code is under MIT and the project's own tables are under CC BY 4.0. LICENSES.md lists every file.</li>
+<li>The people who took and sequenced the samples are named as the source wherever results are shown.</li>
+</ul>
+<h2>5. Data exchange and long-term accessibility</h2>
+<p>The most useful parts for others are the sample sheet, which ENA lacks, the species table per water sample, and the sequence variants, which can be named again whenever the reference improves.</p>
+<p>What is kept follows one rule: everything that cannot be downloaded or rebuilt, and every table that a statement rests on. Intermediate reads are not kept.</p>
+<p>Others can use the data as soon as the package is public. There is no embargo, because the raw reads are already open. If the package is published, the plan is:
+1. a tagged version in a repository listed in re3data that gives a DOI, such as Zenodo;
+2. at IGB, metadata in FRED in any case, as the policy asks, with the EML file as the basis;
+3. a note to the authors of the original study, with an offer to add the sample metadata to their ENA record;
+4. storage for at least ten years after publication.</p>
+<p>All tables are plain text, so no special software is needed to read them.</p>
+<h2>6. Responsibilities and resources</h2>
+<p>S.A.K. Raza is responsible for the data, the documentation and this plan during the project, and for questions afterwards. In a project at IGB the project leader would hold this responsibility and could pass the upkeep of the plan to a data manager.</p>
+<p>After publication the repository keeps the files, and S.A.K. Raza stays the contact for corrections.</p>
+<p>Computing takes about 10 minutes on a laptop with 16 GB of memory. There are no costs for storage or licences. The main resource is working time for the sample sheet, the checks and the documentation. In a new project this belongs in the budget from the start.</p>
+<h2>What the reuse showed</h2>
+<p>The study shared its reads and its tables openly, with every step from reads to names described. This is what made the reanalysis possible. A few points still took time, and they are useful for planning the next project:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>What was missing or unclear</th>
+<th>What it took to settle</th>
+<th>What to set up at the start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENA records have no date, place or environment</td>
+<td>Read from file names and two papers</td>
+<td>Fill in the MIxS water checklist before upload</td>
+</tr>
+<tr>
+<td>Coordinates only for the weir, not for the five sites</td>
+<td>Cannot be settled</td>
+<td>One GPS reading per bottle</td>
+</tr>
+<tr>
+<td>The 2021 text uses the code S4 for two sites, the ladder and 1 km downstream</td>
+<td>Settled with the 2023 paper, which uses S5 for the ladder</td>
+<td>One table of site codes, used by everyone</td>
+</tr>
+<tr>
+<td>Two of four second-PCR controls are not in ENA</td>
+<td>Cannot be settled</td>
+<td>Upload all controls, also the empty ones</td>
+</tr>
+<tr>
+<td>Which controls were subtracted is clear only from the tables</td>
+<td>Worked out by rebuilding the final table</td>
+<td>Share the script or settings file that makes the final table</td>
+</tr>
+<tr>
+<td>Names date from the day of the database search</td>
+<td>Named again with a 2026 reference</td>
+<td>Archive the sequences and the date of the reference, and plan to name them again</td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>
