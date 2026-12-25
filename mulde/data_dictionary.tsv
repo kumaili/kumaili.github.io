@@ -1,0 +1,35 @@
+file	column	type	unit	description
+metadata/samples.tsv	sample_name	text		Library name as deposited in ENA (sample alias)
+metadata/samples.tsv	run_accession	text		ENA run accession
+metadata/samples.tsv	sample_accession	text		ENA/BioSamples accession
+metadata/samples.tsv	read_pairs	integer	number	Raw read pairs. Half of ENA's read_count, which counts both mates
+metadata/samples.tsv	water_sample	text		Water sample, 1A to 5B. First character: site. Second: field replicate. Empty for controls
+metadata/samples.tsv	sample_type	text		water or control
+metadata/samples.tsv	control_type	text		Kind of negative control. Empty for water
+metadata/samples.tsv	site_code	text		S1 to S5. The 2021 paper calls the fish ladder S4 once in its text; the 2023 paper uses S5, as here
+metadata/samples.tsv	site_description	text		Position relative to the weir and the fish ladder, from the 2021 paper
+metadata/samples.tsv	field_replicate	text		A to D: separate 1 L bottles taken at the same site
+metadata/samples.tsv	pcr_replicate	text		a or b: second-step PCR replicates of one water sample
+metadata/samples.tsv	collection_date	text		Day of sampling, ISO 8601, read from the library name and confirmed by the 2023 paper. "not applicable" for PCR controls
+metadata/samples.tsv	project_name	text		MIxS project name
+metadata/samples.tsv	investigation_type	text		MIxS investigation type
+metadata/samples.tsv	env_broad_scale	text		MIxS broad-scale environment, ENVO term
+metadata/samples.tsv	env_local_scale	text		MIxS local environment, ENVO term
+metadata/samples.tsv	env_medium	text		MIxS environmental medium, ENVO term
+metadata/samples.tsv	geo_loc_name	text		Country, state, place and river
+metadata/samples.tsv	lat_lon	text		Decimal degrees, WGS84 assumed. Position of the weir, not of the single sites
+metadata/samples.tsv	lat_lon_note	text		Limits of the position
+metadata/samples.tsv	depth	text		Sampling depth
+metadata/samples.tsv	samp_size	text		Volume of water filtered
+metadata/samples.tsv	samp_mat_process	text		Filtration
+metadata/samples.tsv	nucl_acid_ext	text		DNA extraction, as described in the 2021 paper
+metadata/samples.tsv	target_gene	text		Gene amplified
+metadata/samples.tsv	target_subfragment	text		Primer set
+metadata/samples.tsv	pcr_primers	text		Primer sequences, 5' to 3'
+metadata/samples.tsv	seq_meth	text		Sequencing platform and chemistry
+results/species_by_sample.tsv	water_sample	text		Water sample, as in samples.tsv
+results/species_by_sample.tsv	taxon	text		Species, or all species that share the sequence, or the lowest rank that could be named
+results/species_by_sample.tsv	rank	text		Rank of that name
+results/species_by_sample.tsv	class	text		Class
+results/species_by_sample.tsv	reads	integer	number	Reads after all filters, both PCR replicates added together
+results/species_by_sample.tsv	share_percent	real	percent	Share of the vertebrate reads in that water sample. Not a share of fish or biomass

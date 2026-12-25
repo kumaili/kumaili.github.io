@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kumaili.github.io/sitemap.xml

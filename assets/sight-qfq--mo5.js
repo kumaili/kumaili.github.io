@@ -1,0 +1,1 @@
+function e(e,{threshold:t=0,...n}={}){let r;return new IntersectionObserver(n=>{let i=n[n.length-1],a=i.rootBounds?.height??innerHeight,o=i.isIntersecting&&(i.intersectionRatio>=t||i.intersectionRect.height>=a*.7);o!==r&&(r=o,e({isIntersecting:o,boundingClientRect:i.boundingClientRect}))},{...n,threshold:t?Array.from({length:21},(e,t)=>t/20):0})}export{e as t};
